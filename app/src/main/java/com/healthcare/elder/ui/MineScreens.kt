@@ -8,6 +8,9 @@ import android.os.Build
 import android.provider.Settings
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -120,6 +123,31 @@ fun MineScreen(vm: ElderViewModel, onOpenSharing: () -> Unit, onOpenMembers: () 
         }
 
         SectionCard(title = "当前成员档案（${profile?.avatar ?: ""} ${profile?.name ?: ""}）") {
+            if (profile != null) {
+                Text("头像（点一下立即更换当前成员头像）", style = MaterialTheme.typography.bodyLarge)
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    com.healthcare.elder.data.AVATAR_OPTIONS.forEach { opt ->
+                        val chosen = profile.avatar == opt.emoji
+                        Box(
+                            Modifier.size(56.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                                .background(if (chosen) AppGreen else AVATAR_COLORS[((profile.avatarColor % AVATAR_COLORS.size) + AVATAR_COLORS.size) % AVATAR_COLORS.size])
+                                .clickable { vm.updateMemberAvatar(opt.emoji, profile.avatarColor) },
+                            contentAlignment = Alignment.Center,
+                        ) { Text(opt.emoji, fontSize = 28.sp) }
+                    }
+                }
+                Text("头像底色", style = MaterialTheme.typography.bodyLarge)
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    AVATAR_COLORS.forEachIndexed { idx, c ->
+                        val chosen = profile.avatarColor == idx
+                        Box(
+                            Modifier.size(38.dp).clip(androidx.compose.foundation.shape.CircleShape).background(c)
+                                .then(if (chosen) Modifier.border(3.dp, AppGreen, androidx.compose.foundation.shape.CircleShape) else Modifier)
+                                .clickable { vm.updateMemberAvatar(profile.avatar, idx) }
+                        )
+                    }
+                }
+            }
             OutlinedTextField(nickname, { nickname = it }, label = { Text("称呼（如 爸爸、妈妈）", fontSize = 18.sp) }, textStyle = MaterialTheme.typography.bodyLarge, modifier = Modifier.fillMaxWidth(), singleLine = true)
             OutlinedTextField(birthYear, { birthYear = it.filter { c -> c.isDigit() }.take(4) }, label = { Text("出生年份（选填，如 1952）", fontSize = 18.sp) }, textStyle = MaterialTheme.typography.bodyLarge, modifier = Modifier.fillMaxWidth(), singleLine = true)
             Text("性别", style = MaterialTheme.typography.bodyLarge)

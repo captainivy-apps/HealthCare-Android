@@ -58,32 +58,39 @@ func (a *API) Router() http.Handler {
 	root := chi.NewRouter()
 	root.Use(a.requestID, a.recoverer, a.logRequests)
 
-	sub := chi.NewRouter()
-	sub.Get("/healthz", a.handleHealthz)
-	sub.Get("/readyz", a.handleReadyz)
-	sub.Get("/metrics", a.Metrics.Handler().ServeHTTP)
-	sub.Post("/v1/devices/register", a.handleRegister)
+	buildSub := func() http.Handler {
+		sub := chi.NewRouter()
+		sub.Get("/healthz", a.handleHealthz)
+		sub.Get("/readyz", a.handleReadyz)
+		sub.Get("/metrics", a.Metrics.Handler().ServeHTTP)
+		sub.Post("/v1/devices/register", a.handleRegister)
 
-	sub.Group(func(r chi.Router) {
-		r.Use(a.authenticate)
-		r.Post("/v1/bind-codes", a.handleCreateBindCode)
-		r.Post("/v1/bindings/redeem", a.handleRedeem)
-		r.Get("/v1/bindings", a.handleListBindings)
-		r.Post("/v1/bindings/{id}/confirm", a.handleConfirmBinding)
-		r.Delete("/v1/bindings/{id}", a.handleRevokeBinding)
-		r.Get("/v1/share-settings", a.handleGetShareSettings)
-		r.Put("/v1/share-settings", a.handlePutShareSettings)
-		r.Delete("/v1/elders/me/data", a.handleDeleteElderData)
-		r.Post("/v1/sync/push", a.handlePush)
-		r.Get("/v1/elders/{id}/snapshot", a.handleSnapshot)
-		r.Get("/v1/elders/{id}/changes", a.handleChanges)
-	})
-
-	prefix := ""
-	if a.Cfg.ServerBasePath != "" {
-		prefix = "/" + a.Cfg.ServerBasePath
+		sub.Group(func(r chi.Router) {
+			r.Use(a.authenticate)
+			r.Post("/v1/bind-codes", a.handleCreateBindCode)
+			r.Post("/v1/bindings/redeem", a.handleRedeem)
+			r.Get("/v1/bindings", a.handleListBindings)
+			r.Post("/v1/bindings/{id}/confirm", a.handleConfirmBinding)
+			r.Delete("/v1/bindings/{id}", a.handleRevokeBinding)
+			r.Get("/v1/share-settings", a.handleGetShareSettings)
+			r.Put("/v1/share-settings", a.handlePutShareSettings)
+			r.Delete("/v1/elders/me/data", a.handleDeleteElderData)
+			r.Post("/v1/sync/push", a.handlePush)
+			r.Get("/v1/elders/{id}/snapshot", a.handleSnapshot)
+			r.Get("/v1/elders/{id}/changes", a.handleChanges)
+		})
+		return sub
 	}
-	root.Mount(prefix, sub)
+
+	if a.Cfg.ServerBasePath == "" {
+		root.Mount("/", buildSub())
+	} else {
+		root.Mount("/"+a.Cfg.ServerBasePath, buildSub())
+		if a.Cfg.AllowProxyStrippedPrefix {
+			// Reverse proxy (tfproxy etc.) strips the Entry prefix before forwarding.
+			root.Mount("/", buildSub())
+		}
+	}
 	return root
 }
 
@@ -194,7 +201,7 @@ func (a *API) authenticate(next http.Handler) http.Handler {
 		_ = r.Body.Close()
 		r.Body = io.NopCloser(strings.NewReader(string(body)))
 
-		msg := auth.RequestCanonical(r.Method, r.URL.Path, body, tsRaw, nonce)
+		msg := auth.RequestCanonical(r.Method, a.signingPath(r.URL.Path), body, tsRaw, nonce)
 		if err := auth.Verify(ed25519.PublicKey(dev.Pubkey), msg, sig); err != nil {
 			fail("BAD_SIGNATURE", "设备签名校验失败")
 			return
@@ -349,6 +356,23 @@ func (a *API) StartMaintenance(ctx context.Context) {
 			}
 		}
 	}()
+}
+
+// signingPath returns the public path used by clients when computing request
+// signatures. When a reverse proxy strips the base path (ALLOW_PROXY_STRIPPED_PREFIX),
+// restore it so that signatures made against the public URL still verify.
+func (a *API) signingPath(path string) string {
+	if !a.Cfg.AllowProxyStrippedPrefix || a.Cfg.ServerBasePath == "" {
+		return path
+	}
+	base := "/" + a.Cfg.ServerBasePath
+	if path == base || strings.HasPrefix(path, base+"/") {
+		return path
+	}
+	if path == "" || path == "/" {
+		return base + "/"
+	}
+	return base + path
 }
 
 func parseUint(s string) (uint64, bool) {

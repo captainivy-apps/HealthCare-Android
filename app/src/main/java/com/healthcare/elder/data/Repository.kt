@@ -108,12 +108,12 @@ class ElderRepository(context: Context, val db: AppDatabase) {
     }
 
     // ---- profiles ----
-    suspend fun addProfile(name: String, avatar: String, color: Int, relation: String): String {
+    suspend fun addProfile(name: String, avatar: String, color: Int, relation: String, birthYear: Int? = null): String {
         val id = UUID.randomUUID().toString()
         db.profileDao().upsert(
             ProfileEntity(
                 id = id, name = name.trim().ifBlank { "家人" }, avatar = avatar, avatarColor = color,
-                relation = relation, timezone = ZoneId.systemDefault().id,
+                relation = relation, birthYear = birthYear, timezone = ZoneId.systemDefault().id,
             )
         )
         return id

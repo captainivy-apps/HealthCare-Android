@@ -221,7 +221,7 @@ class ElderViewModel(app: Application) : AndroidViewModel(app) {
     private fun friendly(e: Throwable): String = when (e) {
         is ApiException -> e.message
         is IOException -> "网络不可用，请检查网络后重试"
-        else -> e.message ?: "操作失败，请稍后重试"
+        else -> e.message?.takeIf { it.isNotBlank() } ?: "操作失败（${e.javaClass.simpleName}），请稍后重试"
     }
 
     fun setFontScale(scale: Float) {
@@ -237,13 +237,24 @@ class ElderViewModel(app: Application) : AndroidViewModel(app) {
         activeUser.value = userId
     }
 
-    fun addMember(name: String, avatar: String, color: Int, relation: String, onDone: (String) -> Unit = {}) {
+    fun addMember(name: String, avatar: String, color: Int, relation: String, birthYear: Int? = null, onDone: (String) -> Unit = {}) {
         viewModelScope.launch {
-            val id = repo.addProfile(name, avatar, color, relation)
+            val id = repo.addProfile(name, avatar, color, relation, birthYear)
             profilesFlow.value = repo.ensureProfiles()
             SyncScheduler.requestSync(getApplication())
             updateSyncText()
             withContext(Dispatchers.Main) { onDone(id) }
+        }
+    }
+
+    /** Changes the avatar emoji / background colour of the currently selected member. */
+    fun updateMemberAvatar(avatar: String, color: Int) {
+        val uid = activeUser.value
+        if (uid.isBlank()) return
+        viewModelScope.launch {
+            repo.saveProfile(uid) { it.copy(avatar = avatar, avatarColor = color) }
+            SyncScheduler.requestSync(getApplication())
+            updateSyncText()
         }
     }
 
@@ -449,14 +460,17 @@ class ElderViewModel(app: Application) : AndroidViewModel(app) {
             share.value = share.value.copy(loading = true, error = null)
             try {
                 val baseUrl = BuildConfig.API_BASE_URL.trimEnd('/')
-                if (container.identity.deviceId == null || container.identity.role != "elder" || container.identity.baseUrl != baseUrl) {
-                    container.identity.saveServer(baseUrl)
-                    container.identity.ensureRegistered(container.api, "elder", "长辈设备")
+                val pair = withContext(Dispatchers.IO) {
+                    if (container.identity.deviceId == null || container.identity.role != "elder" || container.identity.baseUrl != baseUrl) {
+                        container.identity.saveServer(baseUrl)
+                        container.identity.ensureRegistered(container.api, "elder", "长辈设备")
+                    }
+                    val s = container.api.getShareSettings()
+                    val b = container.api.getBindings().bindings
+                    s to b
                 }
-                val s = container.api.getShareSettings()
-                repo.cachedSettingsJson = json.encodeToString(ShareSettingsDto.serializer(), s)
-                val b = container.api.getBindings().bindings
-                share.value = share.value.copy(loading = false, bindings = b, settings = s, enabled = true)
+                repo.cachedSettingsJson = json.encodeToString(ShareSettingsDto.serializer(), pair.first)
+                share.value = share.value.copy(loading = false, bindings = pair.second, settings = pair.first, enabled = true)
             } catch (e: Throwable) {
                 share.value = share.value.copy(loading = false, error = friendly(e), settings = initialSettings())
             }
@@ -468,12 +482,16 @@ class ElderViewModel(app: Application) : AndroidViewModel(app) {
             share.value = share.value.copy(busy = true, error = null, notice = null)
             try {
                 val baseUrl = BuildConfig.API_BASE_URL.trimEnd('/')
-                repo.shareEnabled = true
-                container.identity.saveServer(baseUrl)
-                container.identity.ensureRegistered(container.api, "elder", "长辈设备")
-                val saved = container.api.putShareSettings(initialSettings())
+                val settings = initialSettings()
+                val (saved, bindings) = withContext(Dispatchers.IO) {
+                    repo.shareEnabled = true
+                    container.identity.saveServer(baseUrl)
+                    container.identity.ensureRegistered(container.api, "elder", "长辈设备")
+                    val s = container.api.putShareSettings(settings)
+                    val b = container.api.getBindings().bindings
+                    s to b
+                }
                 repo.cachedSettingsJson = json.encodeToString(ShareSettingsDto.serializer(), saved)
-                val bindings = container.api.getBindings().bindings
                 share.value = share.value.copy(enabled = true, busy = false, settings = saved, bindings = bindings, error = null)
                 SyncScheduler.enablePeriodic(getApplication())
                 val r = withContext(Dispatchers.IO) { SyncEngine.sync(getApplication()) }

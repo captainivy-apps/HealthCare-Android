@@ -195,6 +195,12 @@ class FamilyRepository(private val context: Context) {
         val api = ensureRegistered()
         var cache = loadCache(elderId)
         try {
+            // Older versions dropped profile objects from the mirror on incremental
+            // refresh when share_profile was off. Rebuild from a full snapshot once
+            // so existing installs recover every member name/avatar automatically.
+            if (cache != null && cache.objects.none { it.entity == "profile" }) {
+                cache = null
+            }
             if (cache == null) {
                 val snap = api.snapshot(elderId)
                 cache = CachedElder(elderId, snap.latestSeq, snap.shared, snap.objects, System.currentTimeMillis())
@@ -251,9 +257,13 @@ class FamilyRepository(private val context: Context) {
     }
 
     private fun sharedScopeFilter(s: ShareSettingsDto): Set<String> = buildSet {
+        // Profile entities are ALWAYS delivered by the server (sensitive fields
+        // are stripped server-side when share_profile is off) because they carry
+        // the member display name/avatar needed to list every member on the
+        // elder device. Never drop them from the local mirror.
+        add("profile")
         if (s.shareMeds) addAll(listOf("medication", "medication_schedule", "medication_log"))
         if (s.shareFollowups) add("followup")
-        if (s.shareProfile) add("profile")
     }
 
     private fun toElderData(c: CachedElder): ElderData {

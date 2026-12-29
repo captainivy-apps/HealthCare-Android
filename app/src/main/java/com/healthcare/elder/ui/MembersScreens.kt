@@ -118,6 +118,7 @@ fun MembersScreen(vm: ElderViewModel, onBack: () -> Unit) {
     var relation by rememberSaveable { mutableStateOf("") }
     var avatarIdx by rememberSaveable { mutableStateOf(0) }
     var colorIdx by rememberSaveable { mutableStateOf(0) }
+    var birthYear by rememberSaveable { mutableStateOf("") }
     var deleteTarget by remember { mutableStateOf<ProfileEntity?>(null) }
 
     Column(
@@ -164,6 +165,11 @@ fun MembersScreen(vm: ElderViewModel, onBack: () -> Unit) {
             SectionCard(title = "添加家庭成员") {
                 OutlinedTextField(name, { name = it }, label = { Text("称呼（如 爸爸、妈妈）*", fontSize = 18.sp) }, textStyle = MaterialTheme.typography.bodyLarge, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 VoiceInputButton("🎤 说出称呼", onText = { name = it.take(8) })
+                OutlinedTextField(
+                    birthYear, { birthYear = it.filter { c -> c.isDigit() }.take(4) },
+                    label = { Text("出生年份（选填，如 1958）", fontSize = 18.sp) },
+                    textStyle = MaterialTheme.typography.bodyLarge, modifier = Modifier.fillMaxWidth(), singleLine = true,
+                )
                 Text("关系", style = MaterialTheme.typography.bodyLarge)
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("爸爸", "妈妈", "爷爷", "奶奶", "本人", "其他").forEach { r ->
@@ -193,10 +199,10 @@ fun MembersScreen(vm: ElderViewModel, onBack: () -> Unit) {
                 }
                 BigButton("添加并切换到该成员", enabled = name.isNotBlank(), onClick = {
                     val n = name.trim()
-                    vm.addMember(n, AVATAR_OPTIONS[avatarIdx].emoji, colorIdx, relation) { newId ->
+                    vm.addMember(n, AVATAR_OPTIONS[avatarIdx].emoji, colorIdx, relation, birthYear.toIntOrNull()) { newId ->
                         vm.switchUser(newId)
                     }
-                    name = ""; relation = ""; showAdd = false
+                    name = ""; relation = ""; birthYear = ""; showAdd = false
                 })
             }
         } else {

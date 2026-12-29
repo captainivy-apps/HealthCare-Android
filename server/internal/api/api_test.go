@@ -33,6 +33,11 @@ import (
 // Tests are skipped when the variable is empty.
 func newTestServer(t *testing.T) (*httptest.Server, *api.API) {
 	t.Helper()
+	return newTestServerWith(t, nil)
+}
+
+func newTestServerWith(t *testing.T, configure func(*config.Config)) (*httptest.Server, *api.API) {
+	t.Helper()
 	dsn := os.Getenv("TEST_MYSQL_DSN")
 	if dsn == "" {
 		t.Skip("TEST_MYSQL_DSN not set; skipping MySQL integration test")
@@ -58,6 +63,9 @@ func newTestServer(t *testing.T) (*httptest.Server, *api.API) {
 	cfg.BindCodeTTL = 10 * time.Minute
 	cfg.RateLimitPerMinute = 10000
 	cfg.RedeemPerHour = 1000
+	if configure != nil {
+		configure(&cfg)
+	}
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	st := store.New(db)
 	a := api.New(st, cfg, &metrics.Metrics{}, logger)
@@ -692,4 +700,114 @@ func TestQRPayloadAndSettingsDefaults(t *testing.T) {
 	// PUT missing fields rejected.
 	c, b = call(t, srv, elder, "PUT", "/healthcare/v1/share-settings", map[string]bool{"share_meds": true})
 	mustStatus(t, c, b, http.StatusBadRequest)
+}
+
+// callSignedFor sends the request to requestPath while signing the canonical
+// string for signPath, simulating a reverse proxy that strips the base path.
+func callSignedFor(t *testing.T, srv *httptest.Server, d device, method, requestPath, signPath string, body any) (int, []byte) {
+	t.Helper()
+	var raw []byte
+	if body != nil {
+		var err error
+		raw, err = json.Marshal(body)
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	req, _ := http.NewRequest(method, srv.URL+requestPath, bytes.NewReader(raw))
+	req.Header.Set("Content-Type", "application/json")
+	ts := fmt.Sprintf("%d", time.Now().Unix())
+	nonce := randomNonce(t)
+	req.Header.Set(auth.HeaderDeviceID, d.ID)
+	req.Header.Set(auth.HeaderTimestamp, ts)
+	req.Header.Set(auth.HeaderNonce, nonce)
+	msg := auth.RequestCanonical(method, signPath, raw, ts, nonce)
+	req.Header.Set(auth.HeaderSignature, base64.StdEncoding.EncodeToString(ed25519.Sign(d.Priv, msg)))
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	out, _ := io.ReadAll(resp.Body)
+	return resp.StatusCode, out
+}
+
+func TestProxyStrippedPrefix(t *testing.T) {
+	srv, _ := newTestServerWith(t, func(c *config.Config) {
+		c.AllowProxyStrippedPrefix = true
+		c.PublicBaseURL = "https://s.galaxyrover.com"
+	})
+	elder := register(t, srv, "elder", "长辈手机")
+	family := register(t, srv, "family", "家属手机")
+
+	// Health endpoints work both with and without the prefix.
+	for _, p := range []string{"/healthcare/healthz", "/healthz", "/healthcare/readyz", "/readyz"} {
+		resp, err := http.Get(srv.URL + p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp.Body.Close()
+		if resp.StatusCode != 200 {
+			t.Fatalf("%s status %d", p, resp.StatusCode)
+		}
+	}
+
+	// Unsigned registration through the stripped path works.
+	pub, priv, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	msg := auth.RegistrationCanonical("family", "android", "另一台家属手机", pub)
+	raw, _ := json.Marshal(map[string]string{
+		"role": "family", "platform": "android", "name": "另一台家属手机",
+		"public_key": base64.StdEncoding.EncodeToString(pub),
+		"signature":  base64.StdEncoding.EncodeToString(ed25519.Sign(priv, msg)),
+	})
+	resp, err := http.Post(srv.URL+"/v1/devices/register", "application/json", bytes.NewReader(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if resp.StatusCode != http.StatusCreated {
+		t.Fatalf("stripped register status %d", resp.StatusCode)
+	}
+
+	// Signed request: URL is stripped, signature covers the public prefixed path.
+	c, b := callSignedFor(t, srv, elder, "POST", "/v1/bind-codes", "/healthcare/v1/bind-codes", nil)
+	mustStatus(t, c, b, http.StatusCreated)
+	codeResp := decode[struct {
+		Code    string `json:"code"`
+		BaseURL string `json:"base_url"`
+		QR      string `json:"qr_payload"`
+	}](t, b)
+	if codeResp.BaseURL != "https://s.galaxyrover.com/healthcare" {
+		t.Fatalf("unexpected base_url %q", codeResp.BaseURL)
+	}
+	if !strings.Contains(codeResp.QR, "s=https%3A%2F%2Fs.galaxyrover.com%2Fhealthcare") {
+		t.Fatalf("unexpected qr payload %q", codeResp.QR)
+	}
+
+	c, b = callSignedFor(t, srv, family, "POST", "/v1/bindings/redeem", "/healthcare/v1/bindings/redeem", map[string]string{"code": codeResp.Code})
+	mustStatus(t, c, b, http.StatusCreated)
+	redeem := decode[store.RedeemResult](t, b)
+
+	// Snapshot through stripped path with signature on prefixed path.
+	c, b = callSignedFor(t, srv, family, "GET", "/v1/elders/"+redeem.ElderID+"/snapshot", "/healthcare/v1/elders/"+redeem.ElderID+"/snapshot", nil)
+	mustStatus(t, c, b, 200)
+
+	// A signature made over the stripped path must NOT verify (prevents ambiguity).
+	c, b = callSignedFor(t, srv, elder, "GET", "/v1/bindings", "/v1/bindings", nil)
+	mustStatus(t, c, b, http.StatusUnauthorized)
+}
+
+func TestStrippedPrefixDisabledByDefault(t *testing.T) {
+	srv, _ := newTestServer(t)
+	resp, err := http.Get(srv.URL + "/healthz")
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if resp.StatusCode != 404 {
+		t.Fatalf("without flag /healthz should be 404, got %d", resp.StatusCode)
+	}
 }

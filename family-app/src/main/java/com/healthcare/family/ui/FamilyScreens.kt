@@ -165,6 +165,7 @@ fun HomeScreen(vm: FamilyViewModel, onScan: () -> Unit, onOpenElder: (String, St
                 FPrimaryButton("＋ 扫码绑定长辈", onClick = onScan)
             }
         }
+        Text("每次绑定对应一台长辈端设备，绑定一次即可查看该设备上全部成员（如爸爸、妈妈）的数据。", fontSize = 13.sp, color = Color(0xFF777777))
         bindings.forEach { b ->
             val data = elders[b.counterpartId]
             if (b.status == "pending" || data == null) {
@@ -435,7 +436,7 @@ fun ScanScreen(vm: FamilyViewModel, onBack: () -> Unit, onBound: () -> Unit) {
     var message by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var showManual by remember { mutableStateOf(false) }
-    var manualBase by remember { mutableStateOf("http://10.0.2.2:19355/healthcare") }
+    var manualBase by remember { mutableStateOf("https://s.galaxyrover.com/healthcare") }
     var manualCode by remember { mutableStateOf("") }
 
     fun bind(p: ParsedQr) {
@@ -486,7 +487,7 @@ fun ScanScreen(vm: FamilyViewModel, onBack: () -> Unit, onBound: () -> Unit) {
             TextButton(onClick = { showManual = !showManual }) { Text(if (showManual) "收起手动输入" else "无法扫码？手动输入绑定码", fontSize = 15.sp, color = FBlue) }
             if (showManual) {
                 FamilyCard(title = "手动输入") {
-                    OutlinedTextField(manualBase, { manualBase = it }, label = { Text("后台地址（如 http://192.168.1.5:19355/healthcare）") }, modifier = Modifier.fillMaxWidth(), textStyle = MaterialTheme.typography.bodyMedium)
+                    OutlinedTextField(manualBase, { manualBase = it }, label = { Text("后台地址（默认 https://s.galaxyrover.com/healthcare）") }, modifier = Modifier.fillMaxWidth(), textStyle = MaterialTheme.typography.bodyMedium)
                     OutlinedTextField(manualCode, { manualCode = it }, label = { Text("长辈屏幕上的绑定码") }, modifier = Modifier.fillMaxWidth(), textStyle = MaterialTheme.typography.bodyMedium)
                     FPrimaryButton(if (busy) "正在绑定…" else "绑定", enabled = !busy && manualBase.isNotBlank() && manualCode.isNotBlank(), onClick = { bind(ParsedQr(manualBase.trim().trimEnd('/'), manualCode.trim())) })
                 }

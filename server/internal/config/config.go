@@ -21,6 +21,10 @@ type Config struct {
 	// PublicBaseURL is the externally reachable origin (scheme://host[:port]) used
 	// when building QR payloads. When empty, it is derived from the incoming request.
 	PublicBaseURL string
+	// AllowProxyStrippedPrefix makes the API also reachable with the base path
+	// stripped by a reverse proxy (e.g. tfproxy forwards /healthcare/healthz as
+	// /healthz). Signature verification still uses the public /<base>/... path.
+	AllowProxyStrippedPrefix bool
 
 	MySQLHost     string
 	MySQLPort     string
@@ -42,25 +46,26 @@ type Config struct {
 
 func Load() Config {
 	c := Config{
-		Env:                get("APP_ENV", "production"),
-		Port:               get("HTTP_PORT", "8080"),
-		ServerBasePath:     NormalizeBasePath(get("SERVER_BASE_PATH", "healthcare")),
-		PublicBaseURL:      strings.TrimRight(get("PUBLIC_BASE_URL", ""), "/"),
-		MySQLHost:          get("MYSQL_HOST", "127.0.0.1"),
-		MySQLPort:          get("MYSQL_PORT", "3306"),
-		MySQLUser:          get("MYSQL_USER", "healthcare"),
-		MySQLPassword:      get("MYSQL_PASSWORD", "healthcare"),
-		MySQLDatabase:      get("MYSQL_DATABASE", "healthcare"),
-		MySQLDSN:           get("MYSQL_DSN", ""),
-		BindCodeTTL:        getDuration("BIND_CODE_TTL", 10*time.Minute),
-		SignMaxSkew:        getDuration("SIGN_MAX_SKEW", 5*time.Minute),
-		NonceTTL:           getDuration("NONCE_TTL", 10*time.Minute),
-		RateLimitPerMinute: getInt("RATE_LIMIT_PER_MINUTE", 120),
-		RedeemPerHour:      getInt("BIND_REDEEM_PER_HOUR", 10),
-		ChangesRetention:   getDuration("CHANGES_RETENTION", 90*24*time.Hour),
-		MaxBodyBytes:       int64(getInt("MAX_BODY_BYTES", 1<<20)),
-		ReadTimeout:        getDuration("HTTP_READ_TIMEOUT", 15*time.Second),
-		WriteTimeout:       getDuration("HTTP_WRITE_TIMEOUT", 20*time.Second),
+		Env:                      get("APP_ENV", "production"),
+		Port:                     get("HTTP_PORT", "8080"),
+		ServerBasePath:           NormalizeBasePath(get("SERVER_BASE_PATH", "healthcare")),
+		PublicBaseURL:            strings.TrimRight(get("PUBLIC_BASE_URL", ""), "/"),
+		AllowProxyStrippedPrefix: getBool("ALLOW_PROXY_STRIPPED_PREFIX", false),
+		MySQLHost:                get("MYSQL_HOST", "127.0.0.1"),
+		MySQLPort:                get("MYSQL_PORT", "3306"),
+		MySQLUser:                get("MYSQL_USER", "healthcare"),
+		MySQLPassword:            get("MYSQL_PASSWORD", "healthcare"),
+		MySQLDatabase:            get("MYSQL_DATABASE", "healthcare"),
+		MySQLDSN:                 get("MYSQL_DSN", ""),
+		BindCodeTTL:              getDuration("BIND_CODE_TTL", 10*time.Minute),
+		SignMaxSkew:              getDuration("SIGN_MAX_SKEW", 5*time.Minute),
+		NonceTTL:                 getDuration("NONCE_TTL", 10*time.Minute),
+		RateLimitPerMinute:       getInt("RATE_LIMIT_PER_MINUTE", 120),
+		RedeemPerHour:            getInt("BIND_REDEEM_PER_HOUR", 10),
+		ChangesRetention:         getDuration("CHANGES_RETENTION", 90*24*time.Hour),
+		MaxBodyBytes:             int64(getInt("MAX_BODY_BYTES", 1<<20)),
+		ReadTimeout:              getDuration("HTTP_READ_TIMEOUT", 15*time.Second),
+		WriteTimeout:             getDuration("HTTP_WRITE_TIMEOUT", 20*time.Second),
 	}
 	if c.MySQLDSN == "" {
 		c.MySQLDSN = fmt.Sprintf(
@@ -111,6 +116,20 @@ func (c Config) DSNAddrOnly() string {
 func get(k, def string) string {
 	if v, ok := os.LookupEnv(k); ok {
 		return v
+	}
+	return def
+}
+
+func getBool(k string, def bool) bool {
+	v, ok := os.LookupEnv(k)
+	if !ok {
+		return def
+	}
+	switch strings.ToLower(strings.TrimSpace(v)) {
+	case "1", "true", "yes", "on":
+		return true
+	case "0", "false", "no", "off":
+		return false
 	}
 	return def
 }

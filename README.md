@@ -470,6 +470,7 @@ curl http://<服务器IP>:19355/healthcare/healthz
   | `HOST_PORT` / `HTTP_PORT` | 19355 / 8080 | 宿主机发布端口（默认 19355）/ 容器内服务监听端口 |
   | `SERVER_BASE_PATH` | `healthcare` | API 路由前缀 |
   | `PUBLIC_BASE_URL` | 空 | 对外可访问的源地址（协议+域名，不含 base path），用于生成二维码 |
+  | `ALLOW_PROXY_STRIPPED_PREFIX` | `false` | 反向代理（如 tfproxy `EntryPass`）转发时会剥掉 `/healthcare` 前缀，设为 `true` 后后端同时挂载根路径，并在验签时自动补回 `/<SERVER_BASE_PATH>`；未开启、`SERVER_BASE_PATH=/` 或路径已带前缀时行为不变 |
   | `MYSQL_HOST` / `MYSQL_PORT` | 127.0.0.1 / 3306 | 本地 `go run` 时的连接地址；compose 中 `MYSQL_HOST` 会被覆盖为 `mysql`，`MYSQL_PORT` 保持 3306 |
 | `MYSQL_DATABASE` / `MYSQL_USER` / `MYSQL_PASSWORD` / `MYSQL_ROOT_PASSWORD` | healthcare / … | MySQL 容器首次初始化数据卷时创建；修改后仅对新卷生效 |
   | `MYSQL_DSN` | 空 | 可选，填写后完全覆盖上面的 MySQL 连接配置（用于外部数据库；此时仍会启动 mysql 容器但服务不连它） |
@@ -589,14 +590,14 @@ TEST_MYSQL_DSN='root@tcp(127.0.0.1:3306)/healthcare_test?parseTime=true&multiSta
 
 ### 13.3 Android：构建与安装
 ```bash
-# 长辈端默认连接模拟器宿主机 http://10.0.2.2:19355/healthcare；真机/局域网用 -P 指定：
-./gradlew :app:assembleDebug -Phealthcare.apiBase=http://192.168.1.10:19355/healthcare
+# 长辈端默认连接线上服务 https://s.galaxyrover.com/healthcare；如需改地址用 -P 指定：
+./gradlew :app:assembleDebug -Phealthcare.apiBase=https://s.galaxyrover.com/healthcare
 ./gradlew :family-app:assembleDebug
 # 产物：app/build/outputs/apk/debug/app-debug.apk
 #       family-app/build/outputs/apk/debug/family-app-debug.apk
 ```
-- 长辈端 API 地址在构建时写入 `BuildConfig.API_BASE_URL`，默认 `http://10.0.2.2:19355/healthcare`。
-- 家属端无需预置后台地址：扫长辈端二维码时从二维码的 `s` 参数获取完整后台地址（含 base path），也支持在扫码页手动输入。
+- 长辈端 API 地址在构建时写入 `BuildConfig.API_BASE_URL`，默认 `https://s.galaxyrover.com/healthcare`（构建时可用 `-Phealthcare.apiBase=...` 覆盖）。
+- 家属端无需预置后台地址：扫长辈端二维码时从二维码的 `s` 参数获取完整后台地址（含 base path）；手动输入时的默认地址为 `https://s.galaxyrover.com/healthcare`。
 - 联调流程：启动 server → 安装并打开长辈端（录入用药 → 我的 → 开启家属查看 → 生成二维码）→ 安装并打开家属端 → 扫码 → 确认绑定 → 查看长辈今日用药、依从率、复查、余药和药单。
 - 当前为开发构建：允许明文 HTTP 以方便局域网联调；正式发布需配置 HTTPS、关闭明文流量、配置签名与正式隐私政策。
 

@@ -20,3 +20,6 @@ app/release/baselineProfiles/0/app-release.dm
 app/release/baselineProfiles/1/app-release.dm
 app/release/output-metadata.json
 /server/vendor
+keystore.properties
+keystore/
+
