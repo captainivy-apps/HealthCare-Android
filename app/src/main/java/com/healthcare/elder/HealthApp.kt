@@ -19,7 +19,7 @@ class AppContainer(app: Application) {
     val db: AppDatabase = AppDatabase.create(app)
     val repository = ElderRepository(app, db)
     val identity = DeviceIdentity(app)
-    val api = ApiClient(BuildConfig.API_BASE_URL, identity)
+    fun api(): ApiClient = ApiClient(repository.serverUrl.trim().trimEnd('/'), identity)
     val scheduler = ReminderScheduler(app, db)
     val content: ContentPack by lazy {
         val raw = app.assets.open("content.json").buffered().reader(Charsets.UTF_8).use { it.readText() }

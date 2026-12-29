@@ -11,7 +11,6 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.healthcare.core.network.PushChangeDto
-import com.healthcare.elder.BuildConfig
 import com.healthcare.elder.HealthApp
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObjectBuilder
@@ -28,17 +27,21 @@ object SyncEngine {
         val c = app.container
         val repo = c.repository
         if (!repo.shareEnabled) return SyncResult(true, "未开启家属查看")
+        val baseUrl = repo.serverUrl.trim().trimEnd('/')
+        if (!baseUrl.startsWith("https://") && !baseUrl.startsWith("http://")) {
+            repo.lastSyncMessage = "请先在“我的”中设置服务器地址"
+            return SyncResult(false, repo.lastSyncMessage)
+        }
         try {
             repo.ensureProfiles()
-            val baseUrl = BuildConfig.API_BASE_URL.trimEnd('/')
+            val api = c.api()
             if (c.identity.deviceId == null || c.identity.role != "elder" || c.identity.baseUrl != baseUrl) {
-                c.identity.saveServer(baseUrl)
-                c.identity.ensureRegistered(c.api, "elder", "长辈设备")
+                c.identity.ensureRegistered(api, "elder", "长辈设备")
             }
             val changes = buildChanges(c)
             if (changes.isNotEmpty()) {
                 changes.chunked(200).forEach { chunk ->
-                    c.api.push(chunk)
+                    api.push(chunk)
                 }
             }
             val now = System.currentTimeMillis()

@@ -8,11 +8,11 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.healthcare.core.content.ContentPack
+import com.healthcare.core.network.ApiClient
 import com.healthcare.core.network.ApiException
 import com.healthcare.core.network.BindCodeResponse
 import com.healthcare.core.network.BindingDto
 import com.healthcare.core.network.ShareSettingsDto
-import com.healthcare.elder.BuildConfig
 import com.healthcare.elder.HealthApp
 import com.healthcare.elder.data.BackupManager
 import com.healthcare.elder.data.FollowupEntity
@@ -98,6 +98,7 @@ class ElderViewModel(app: Application) : AndroidViewModel(app) {
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
     val fontScale = MutableStateFlow(repo.fontScale)
+    val serverUrl = MutableStateFlow(repo.serverUrl)
     val syncText = MutableStateFlow("")
     val share = MutableStateFlow(ShareState(enabled = repo.shareEnabled))
     val ocrResult = MutableStateFlow<ParsedOcr?>(null)
@@ -230,6 +231,26 @@ class ElderViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setGraceHours(hours: Int) { repo.graceHours = hours }
+
+    /** Saves the backend base URL configured in "我的 → 服务器地址". No URL is hardcoded in the app. */
+    fun setServerUrl(raw: String) {
+        val url = raw.trim().trimEnd('/')
+        if (url.isNotEmpty() && !url.startsWith("https://") && !url.startsWith("http://")) {
+            message.value = "服务器地址需以 http:// 或 https:// 开头"
+            return
+        }
+        if (repo.shareEnabled && repo.serverUrl.isNotBlank()) {
+            message.value = "请先关闭家属查看，再修改服务器地址"
+            return
+        }
+        repo.serverUrl = url
+        container.identity.saveServer(url)
+        container.identity.clearRegistration()
+        repo.cachedSettingsJson = ""
+        serverUrl.value = url
+        share.value = ShareState(enabled = false)
+        message.value = if (url.isEmpty()) "已清空服务器地址" else "服务器地址已保存：$url"
+    }
 
     // ---- profiles (multi-user) ----
     fun switchUser(userId: String) {
@@ -454,19 +475,24 @@ class ElderViewModel(app: Application) : AndroidViewModel(app) {
             runCatching { json.decodeFromString(ShareSettingsDto.serializer(), it) }.getOrNull()
         } ?: ShareSettingsDto()
 
+    private fun currentApiOrNull(): ApiClient? {
+        val u = repo.serverUrl.trim().trimEnd('/')
+        if (!u.startsWith("https://") && !u.startsWith("http://")) return null
+        return container.api()
+    }
+
     private fun refreshSharing() {
         if (!repo.shareEnabled) return
         viewModelScope.launch {
             share.value = share.value.copy(loading = true, error = null)
             try {
-                val baseUrl = BuildConfig.API_BASE_URL.trimEnd('/')
                 val pair = withContext(Dispatchers.IO) {
-                    if (container.identity.deviceId == null || container.identity.role != "elder" || container.identity.baseUrl != baseUrl) {
-                        container.identity.saveServer(baseUrl)
-                        container.identity.ensureRegistered(container.api, "elder", "长辈设备")
+                    val api = currentApiOrNull() ?: throw ApiException("NO_SERVER", "请先在“我的”中设置服务器地址", 0)
+                    if (container.identity.deviceId == null || container.identity.role != "elder" || container.identity.baseUrl != api.baseUrl) {
+                        container.identity.ensureRegistered(api, "elder", "长辈设备")
                     }
-                    val s = container.api.getShareSettings()
-                    val b = container.api.getBindings().bindings
+                    val s = api.getShareSettings()
+                    val b = api.getBindings().bindings
                     s to b
                 }
                 repo.cachedSettingsJson = json.encodeToString(ShareSettingsDto.serializer(), pair.first)
@@ -479,16 +505,19 @@ class ElderViewModel(app: Application) : AndroidViewModel(app) {
 
     fun enableSharing() {
         viewModelScope.launch {
+            if (currentApiOrNull() == null) {
+                share.value = share.value.copy(enabled = false, busy = false, error = "请先在“我的”中设置服务器地址")
+                return@launch
+            }
             share.value = share.value.copy(busy = true, error = null, notice = null)
             try {
-                val baseUrl = BuildConfig.API_BASE_URL.trimEnd('/')
                 val settings = initialSettings()
                 val (saved, bindings) = withContext(Dispatchers.IO) {
+                    val api = currentApiOrNull() ?: throw ApiException("NO_SERVER", "请先在“我的”中设置服务器地址", 0)
                     repo.shareEnabled = true
-                    container.identity.saveServer(baseUrl)
-                    container.identity.ensureRegistered(container.api, "elder", "长辈设备")
-                    val s = container.api.putShareSettings(settings)
-                    val b = container.api.getBindings().bindings
+                    container.identity.ensureRegistered(api, "elder", "长辈设备")
+                    val s = api.putShareSettings(settings)
+                    val b = api.getBindings().bindings
                     s to b
                 }
                 repo.cachedSettingsJson = json.encodeToString(ShareSettingsDto.serializer(), saved)
@@ -508,7 +537,11 @@ class ElderViewModel(app: Application) : AndroidViewModel(app) {
     fun disableSharing() {
         viewModelScope.launch {
             share.value = share.value.copy(busy = true, error = null, notice = null)
-            runCatching { withContext(Dispatchers.IO) { container.api.deleteElderData() } }
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    currentApiOrNull()?.deleteElderData()
+                }
+            }
             repo.shareEnabled = false
             repo.cachedSettingsJson = ""
             SyncScheduler.disablePeriodic(getApplication())
@@ -519,10 +552,14 @@ class ElderViewModel(app: Application) : AndroidViewModel(app) {
 
     fun generateBindCode() {
         viewModelScope.launch {
+            if (currentApiOrNull() == null) {
+                share.value = share.value.copy(busy = false, error = "请先在“我的”中设置服务器地址")
+                return@launch
+            }
             share.value = share.value.copy(busy = true, error = null, notice = null)
             try {
-                val code = withContext(Dispatchers.IO) { container.api.createBindCode() }
-                val bindings = runCatching { withContext(Dispatchers.IO) { container.api.getBindings().bindings } }.getOrDefault(share.value.bindings)
+                val code = withContext(Dispatchers.IO) { container.api().createBindCode() }
+                val bindings = runCatching { withContext(Dispatchers.IO) { container.api().getBindings().bindings } }.getOrDefault(share.value.bindings)
                 share.value = share.value.copy(busy = false, bindCode = code, bindings = bindings)
             } catch (e: Throwable) {
                 share.value = share.value.copy(busy = false, error = friendly(e))
@@ -532,9 +569,13 @@ class ElderViewModel(app: Application) : AndroidViewModel(app) {
 
     fun updateShareSettings(newSettings: ShareSettingsDto) {
         viewModelScope.launch {
+            if (currentApiOrNull() == null) {
+                share.value = share.value.copy(busy = false, error = "请先在“我的”中设置服务器地址")
+                return@launch
+            }
             share.value = share.value.copy(busy = true, error = null, notice = null)
             try {
-                val saved = withContext(Dispatchers.IO) { container.api.putShareSettings(newSettings.copy(updatedAt = 0)) }
+                val saved = withContext(Dispatchers.IO) { container.api().putShareSettings(newSettings.copy(updatedAt = 0)) }
                 repo.cachedSettingsJson = json.encodeToString(ShareSettingsDto.serializer(), saved)
                 share.value = share.value.copy(busy = false, settings = saved, notice = "共享范围已更新")
                 SyncScheduler.requestSync(getApplication())
@@ -548,8 +589,11 @@ class ElderViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             share.value = share.value.copy(busy = true, error = null, notice = null)
             try {
-                withContext(Dispatchers.IO) { container.api.revokeBinding(id) }
-                val bindings = withContext(Dispatchers.IO) { container.api.getBindings().bindings }
+                val bindings = withContext(Dispatchers.IO) {
+                    val api = container.api()
+                    api.revokeBinding(id)
+                    api.getBindings().bindings
+                }
                 share.value = share.value.copy(busy = false, bindings = bindings, notice = "已解除该家属的绑定")
             } catch (e: Throwable) {
                 share.value = share.value.copy(busy = false, error = friendly(e))
@@ -561,8 +605,11 @@ class ElderViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             share.value = share.value.copy(busy = true, error = null, notice = null)
             try {
-                withContext(Dispatchers.IO) { container.api.confirmBinding(id, approve) }
-                val bindings = withContext(Dispatchers.IO) { container.api.getBindings().bindings }
+                val bindings = withContext(Dispatchers.IO) {
+                    val api = container.api()
+                    api.confirmBinding(id, approve)
+                    api.getBindings().bindings
+                }
                 share.value = share.value.copy(busy = false, bindings = bindings, notice = if (approve) "已允许家属查看" else "已拒绝该绑定请求")
             } catch (e: Throwable) {
                 share.value = share.value.copy(busy = false, error = friendly(e))
@@ -574,7 +621,7 @@ class ElderViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             share.value = share.value.copy(busy = true, error = null, notice = null)
             try {
-                withContext(Dispatchers.IO) { container.api.deleteElderData() }
+                withContext(Dispatchers.IO) { container.api().deleteElderData() }
                 repo.shareEnabled = false
                 repo.cachedSettingsJson = ""
                 SyncScheduler.disablePeriodic(getApplication())

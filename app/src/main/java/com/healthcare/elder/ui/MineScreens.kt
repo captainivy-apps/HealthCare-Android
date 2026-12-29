@@ -61,9 +61,14 @@ fun MineScreen(vm: ElderViewModel, onOpenSharing: () -> Unit, onOpenMembers: () 
     val fontScale by vm.fontScale.collectAsStateWithLifecycle()
     val share by vm.share.collectAsStateWithLifecycle()
     val syncText by vm.syncText.collectAsStateWithLifecycle()
+    val serverUrl by vm.serverUrl.collectAsStateWithLifecycle()
+    val vmMessage by vm.message.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val profile = ui.activeProfile
     var exportMsg by remember { mutableStateOf("") }
+    // Intentionally never pre-filled from the saved/default value: the user types
+    // the server address themselves each time they configure or change it.
+    var serverInput by rememberSaveable { mutableStateOf("") }
 
     var nickname by rememberSaveable { mutableStateOf("") }
     var birthYear by rememberSaveable { mutableStateOf("") }
@@ -110,6 +115,28 @@ fun MineScreen(vm: ElderViewModel, onOpenSharing: () -> Unit, onOpenMembers: () 
             BigOutlineButton("复查报告归档（拍照保存）", onClick = onOpenReports)
             SpacerH(4)
             BigOutlineButton("加密备份 / 换机恢复", onClick = onOpenBackup)
+        }
+
+        SectionCard(title = "服务器地址") {
+            Text("应用不预置服务器地址，请向管理员获取后台服务地址后自行填写（以 http:// 或 https:// 开头，含路径前缀如 /healthcare，末尾不要加 /）。", style = MaterialTheme.typography.bodyMedium, color = Color(0xFF555555))
+            if (serverUrl.isNotBlank()) {
+                Text("当前已保存：$serverUrl", style = MaterialTheme.typography.bodyMedium, color = AppGreenDark)
+            } else {
+                Text("当前尚未设置服务器地址", style = MaterialTheme.typography.bodyMedium, color = AppRed)
+            }
+            OutlinedTextField(
+                serverInput, { serverInput = it },
+                label = { Text("请填写服务器地址（留空以清除已保存地址）", fontSize = 18.sp) },
+                textStyle = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.fillMaxWidth(), singleLine = true,
+            )
+            if (share.enabled) {
+                Text("当前已开启家属查看，如需修改服务器地址请先关闭家属查看。", style = MaterialTheme.typography.bodyMedium, color = AppAmber)
+            }
+            vmMessage?.let { msg ->
+                Text(msg, style = MaterialTheme.typography.bodyLarge, color = if (msg.contains("失败") || msg.contains("请先") || msg.contains("需以")) AppRed else AppGreenDark, modifier = Modifier.clickable { vm.consumeMessage() })
+            }
+            BigButton("保存服务器地址", enabled = !share.enabled, onClick = { vm.setServerUrl(serverInput) })
         }
 
         SectionCard(title = "家属查看") {

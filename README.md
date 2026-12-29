@@ -590,14 +590,14 @@ TEST_MYSQL_DSN='root@tcp(127.0.0.1:3306)/healthcare_test?parseTime=true&multiSta
 
 ### 13.3 Android：构建与安装
 ```bash
-# 长辈端默认连接线上服务 https://s.galaxyrover.com/healthcare；如需改地址用 -P 指定：
-./gradlew :app:assembleDebug -Phealthcare.apiBase=https://s.galaxyrover.com/healthcare
+# 应用内不预置服务器地址：首次使用请在长辈端“我的 → 服务器地址”中填写后台地址
+./gradlew :app:assembleDebug
 ./gradlew :family-app:assembleDebug
 # 产物：app/build/outputs/apk/debug/app-debug.apk
 #       family-app/build/outputs/apk/debug/family-app-debug.apk
 ```
-- 长辈端 API 地址在构建时写入 `BuildConfig.API_BASE_URL`，默认 `https://s.galaxyrover.com/healthcare`（构建时可用 `-Phealthcare.apiBase=...` 覆盖）。
-- 家属端无需预置后台地址：扫长辈端二维码时从二维码的 `s` 参数获取完整后台地址（含 base path）；手动输入时的默认地址为 `https://s.galaxyrover.com/healthcare`。
+- 长辈端不再在代码或 BuildConfig 中硬编码服务器地址：用户在“我的 → 服务器地址”中填写后台地址（如 `https://你的域名/healthcare`），保存在本机并用于注册设备、家属共享与同步；地址保存在偏好设置中，修改后需重新开启家属查看。
+- 家属端同样不预置后台地址：扫长辈端二维码时从二维码的 `s` 参数获取完整后台地址（含 base path），手动输入时由用户自行填写。
 - 联调流程：启动 server → 安装并打开长辈端（录入用药 → 我的 → 开启家属查看 → 生成二维码）→ 安装并打开家属端 → 扫码 → 确认绑定 → 查看长辈今日用药、依从率、复查、余药和药单。
 - 当前为开发构建：允许明文 HTTP 以方便局域网联调；正式发布需配置 HTTPS、关闭明文流量、配置签名与正式隐私政策。
 

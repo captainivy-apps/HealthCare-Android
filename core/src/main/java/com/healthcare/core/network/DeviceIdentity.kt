@@ -52,6 +52,12 @@ class DeviceIdentity(context: Context) {
 
     /** Registers this device with the server if not registered yet. Returns the device id. */
     fun ensureRegistered(api: ApiClient, role: String, name: String, platform: String = "android"): String {
+        // Device IDs are issued per server. Switching the server URL invalidates
+        // the previous registration, so register the same key again.
+        if (baseUrl != api.baseUrl) {
+            saveServer(api.baseUrl)
+            clearRegistration()
+        }
         deviceId?.let { if (this.role == role) return it }
         val pub = publicKeyBase64()
         val msg = registrationCanonical(role, platform, name, pub)

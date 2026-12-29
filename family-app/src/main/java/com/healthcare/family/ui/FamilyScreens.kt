@@ -436,7 +436,7 @@ fun ScanScreen(vm: FamilyViewModel, onBack: () -> Unit, onBound: () -> Unit) {
     var message by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var showManual by remember { mutableStateOf(false) }
-    var manualBase by remember { mutableStateOf("https://s.galaxyrover.com/healthcare") }
+    var manualBase by remember { mutableStateOf("") }
     var manualCode by remember { mutableStateOf("") }
 
     fun bind(p: ParsedQr) {
@@ -487,7 +487,7 @@ fun ScanScreen(vm: FamilyViewModel, onBack: () -> Unit, onBound: () -> Unit) {
             TextButton(onClick = { showManual = !showManual }) { Text(if (showManual) "收起手动输入" else "无法扫码？手动输入绑定码", fontSize = 15.sp, color = FBlue) }
             if (showManual) {
                 FamilyCard(title = "手动输入") {
-                    OutlinedTextField(manualBase, { manualBase = it }, label = { Text("后台地址（默认 https://s.galaxyrover.com/healthcare）") }, modifier = Modifier.fillMaxWidth(), textStyle = MaterialTheme.typography.bodyMedium)
+                    OutlinedTextField(manualBase, { manualBase = it }, label = { Text("后台地址（如 https://你的域名/healthcare）") }, modifier = Modifier.fillMaxWidth(), textStyle = MaterialTheme.typography.bodyMedium)
                     OutlinedTextField(manualCode, { manualCode = it }, label = { Text("长辈屏幕上的绑定码") }, modifier = Modifier.fillMaxWidth(), textStyle = MaterialTheme.typography.bodyMedium)
                     FPrimaryButton(if (busy) "正在绑定…" else "绑定", enabled = !busy && manualBase.isNotBlank() && manualCode.isNotBlank(), onClick = { bind(ParsedQr(manualBase.trim().trimEnd('/'), manualCode.trim())) })
                 }

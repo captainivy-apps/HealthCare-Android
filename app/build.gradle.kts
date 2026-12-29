@@ -7,10 +7,6 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
-val apiBase: String = (project.findProperty("healthcare.apiBase") as String?)
-    ?: System.getenv("HEALTHCARE_API_BASE_URL")
-    ?: "https://s.galaxyrover.com/healthcare"
-
 val keystorePropsFile = rootProject.file("keystore.properties")
 val keystoreProps = Properties().apply {
     if (keystorePropsFile.exists()) keystorePropsFile.inputStream().use { load(it) }
@@ -25,7 +21,6 @@ android {
         targetSdk = 34
         versionCode = 4
         versionName = "1.0.3"
-        buildConfigField("String", "API_BASE_URL", "\"$apiBase\"")
     }
     signingConfigs {
         create("release") {

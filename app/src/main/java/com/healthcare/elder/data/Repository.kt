@@ -74,6 +74,11 @@ class ElderRepository(context: Context, val db: AppDatabase) {
         get() = prefs.getString("share_settings", "") ?: ""
         set(v) = prefs.edit().putString("share_settings", v).apply()
 
+    /** Backend base URL configured by the user in "我的 → 服务器地址" (no hardcoded URL). */
+    var serverUrl: String
+        get() = prefs.getString("server_url", "") ?: ""
+        set(v) = prefs.edit().putString("server_url", v.trim().trimEnd('/')).apply()
+
     var activeUserId: String
         get() = prefs.getString("active_user_id", "") ?: ""
         set(v) = prefs.edit().putString("active_user_id", v).apply()

@@ -735,7 +735,7 @@ func callSignedFor(t *testing.T, srv *httptest.Server, d device, method, request
 func TestProxyStrippedPrefix(t *testing.T) {
 	srv, _ := newTestServerWith(t, func(c *config.Config) {
 		c.AllowProxyStrippedPrefix = true
-		c.PublicBaseURL = "https://s.galaxyrover.com"
+		c.PublicBaseURL = "https://api.example.test"
 	})
 	elder := register(t, srv, "elder", "长辈手机")
 	family := register(t, srv, "family", "家属手机")
@@ -780,10 +780,10 @@ func TestProxyStrippedPrefix(t *testing.T) {
 		BaseURL string `json:"base_url"`
 		QR      string `json:"qr_payload"`
 	}](t, b)
-	if codeResp.BaseURL != "https://s.galaxyrover.com/healthcare" {
+	if codeResp.BaseURL != "https://api.example.test/healthcare" {
 		t.Fatalf("unexpected base_url %q", codeResp.BaseURL)
 	}
-	if !strings.Contains(codeResp.QR, "s=https%3A%2F%2Fs.galaxyrover.com%2Fhealthcare") {
+	if !strings.Contains(codeResp.QR, "s=https%3A%2F%2Fapi.example.test%2Fhealthcare") {
 		t.Fatalf("unexpected qr payload %q", codeResp.QR)
 	}
 
