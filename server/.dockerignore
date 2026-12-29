@@ -1,0 +1,6 @@
+.env
+bin/
+*.md
+bin/
+tmp/
+.git

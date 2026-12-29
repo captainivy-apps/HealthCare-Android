@@ -1,0 +1,319 @@
+openapi: 3.0.3
+info:
+  title: Healthcare Cloud API
+  version: 1.0.0
+  description: |
+    Account-less sync backend for the Healthcare elder app and family app.
+    All routes are mounted under /<SERVER_BASE_PATH> (default: /healthcare).
+    Except for device registration and health endpoints, every request must be
+    signed with the device's Ed25519 key:
+
+      X-Device-Id:  server assigned device UUID
+      X-Timestamp:  unix seconds (skew <= SIGN_MAX_SKEW, default 300s)
+      X-Nonce:      random single-use token (8..64 chars, [A-Za-z0-9_-])
+      X-Signature:  base64( Ed25519( METHOD + "\n" + PATH + "\n" + sha256hex(body) + "\n" + timestamp + "\n" + nonce ) )
+
+    PATH is the URL path including the base path and excluding the query string.
+servers:
+  - url: http://localhost:8080/healthcare
+    description: Default local all-in-one deployment (SERVER_BASE_PATH=healthcare)
+security:
+  - DeviceSignature: []
+paths:
+  /healthz:
+    get:
+      security: []
+      summary: Liveness probe
+      responses:
+        "200": { description: OK }
+  /readyz:
+    get:
+      security: []
+      summary: Readiness probe (pings MySQL)
+      responses:
+        "200": { description: Ready }
+        "503": { description: Database unavailable }
+  /metrics:
+    get:
+      security: []
+      summary: Prometheus text metrics
+      responses:
+        "200": { description: Metrics }
+  /v1/devices/register:
+    post:
+      security: []
+      summary: Register a device public key (idempotent per key)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [role, platform, name, public_key, signature]
+              properties:
+                role: { type: string, enum: [elder, family] }
+                platform: { type: string, maxLength: 32 }
+                name: { type: string, maxLength: 64 }
+                public_key: { type: string, description: base64 raw Ed25519 public key }
+                signature: { type: string, description: "base64 Ed25519 over: register\\n{role}\\n{platform}\\n{name}\\n{public_key}" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  device_id: { type: string, format: uuid }
+                  role: { type: string }
+        "200": { description: Already registered (same role) }
+        "400": { description: Invalid request }
+        "409": { description: Key registered with another role }
+  /v1/bind-codes:
+    post:
+      summary: Elder creates a one-time QR binding code (10 minute TTL, single use; invalidates previous codes)
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: { type: string }
+                  base_url: { type: string, description: Full API base URL including base path }
+                  qr_payload: { type: string, example: "healthcare://bind?v=1&s=http%3A%2F%2Fhost%3A8080%2Fhealthcare&c=CODE" }
+                  expires_at: { type: string, format: date-time }
+                  ttl_seconds: { type: integer }
+        "403": { description: Elder device required }
+  /v1/bindings/redeem:
+    post:
+      summary: Family redeems a binding code scanned from the elder's QR code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code]
+              properties:
+                code: { type: string }
+      responses:
+        "201":
+          description: Bound (status active, or pending when elder enabled require_confirm)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RedeemResult"
+        "404": { description: BIND_CODE_INVALID }
+        "409": { description: ALREADY_BOUND }
+        "410": { description: BIND_CODE_USED or BIND_CODE_EXPIRED }
+        "429": { description: RATE_LIMITED }
+  /v1/bindings:
+    get:
+      summary: List non-revoked bindings (elder sees family devices, family sees elders)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  bindings:
+                    type: array
+                    items: { $ref: "#/components/schemas/Binding" }
+                  server_time: { type: string }
+  /v1/bindings/{id}/confirm:
+    post:
+      summary: Elder approves or rejects a pending binding
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [approve]
+              properties:
+                approve: { type: boolean }
+      responses:
+        "200": { description: OK }
+        "404": { description: BINDING_NOT_FOUND }
+        "409": { description: INVALID_STATE }
+  /v1/bindings/{id}:
+    delete:
+      summary: Revoke a binding (either party)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "404": { description: BINDING_NOT_FOUND }
+  /v1/share-settings:
+    get:
+      summary: Elder reads sharing settings
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ShareSettings" }
+    put:
+      summary: Elder updates sharing settings (all boolean fields required)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShareSettings" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ShareSettings" }
+        "400": { description: Missing fields }
+  /v1/elders/me/data:
+    delete:
+      summary: Elder deletes all cloud data and revokes every binding
+      responses:
+        "200": { description: OK }
+  /v1/sync/push:
+    post:
+      summary: Elder pushes upserted entities; versions not greater than stored ones are skipped (idempotent)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [changes]
+              properties:
+                changes:
+                  type: array
+                  minItems: 1
+                  maxItems: 200
+                  items:
+                    type: object
+                    required: [entity, entity_id, version, deleted, payload]
+                    properties:
+                      entity: { type: string, enum: [profile, medication, medication_schedule, medication_log, followup] }
+                      entity_id: { type: string, maxLength: 64 }
+                      version: { type: integer, minimum: 1 }
+                      deleted: { type: boolean }
+                      payload: { type: object, description: "Entity JSON (<= 64KB); {} when deleted" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accepted: { type: integer }
+                  skipped: { type: integer }
+                  latest_seq: { type: integer }
+                  server_time: { type: string }
+        "400": { description: Validation error }
+  /v1/elders/{id}/snapshot:
+    get:
+      summary: Family fetches all currently shared objects for a bound elder
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  elder_id: { type: string }
+                  latest_seq: { type: integer }
+                  shared: { $ref: "#/components/schemas/ShareSettings" }
+                  objects:
+                    type: array
+                    items: { $ref: "#/components/schemas/SyncObject" }
+                  server_time: { type: string }
+        "403": { description: NOT_BOUND }
+  /v1/elders/{id}/changes:
+    get:
+      summary: Family incrementally pulls shared changes after a sequence cursor
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: since_seq, in: query, schema: { type: integer, default: 0 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 500, default: 200 } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        seq: { type: integer }
+                        entity: { type: string }
+                        entity_id: { type: string }
+                        version: { type: integer }
+                        deleted: { type: boolean }
+                        payload: { type: object }
+                  next_seq: { type: integer }
+                  has_more: { type: boolean }
+                  shared: { $ref: "#/components/schemas/ShareSettings" }
+                  server_time: { type: string }
+        "403": { description: NOT_BOUND }
+        "410": { description: CURSOR_EXPIRED - client must fetch /snapshot again }
+components:
+  securitySchemes:
+    DeviceSignature:
+      type: apiKey
+      in: header
+      name: X-Signature
+      description: |
+        Requests also carry X-Device-Id, X-Timestamp and X-Nonce. See the API
+        description for the canonical signing string.
+  schemas:
+    ShareSettings:
+      type: object
+      properties:
+        share_meds: { type: boolean, default: true }
+        share_followups: { type: boolean, default: true }
+        share_stock: { type: boolean, default: true }
+        share_profile: { type: boolean, default: false }
+        share_diet: { type: boolean, default: false }
+        require_confirm: { type: boolean, default: false }
+        updated_at: { type: integer, description: epoch millis }
+    RedeemResult:
+      type: object
+      properties:
+        binding_id: { type: string }
+        elder_id: { type: string }
+        family_id: { type: string }
+        status: { type: string, enum: [active, pending] }
+        share_settings: { $ref: "#/components/schemas/ShareSettings" }
+    Binding:
+      type: object
+      properties:
+        id: { type: string }
+        elder_id: { type: string }
+        family_id: { type: string }
+        counterpart_id: { type: string }
+        counterpart_name: { type: string }
+        status: { type: string, enum: [pending, active] }
+        created_at: { type: string, format: date-time }
+        counterpart_last_seen_at: { type: string, format: date-time }
+        elder_label: { type: string }
+    SyncObject:
+      type: object
+      properties:
+        entity: { type: string }
+        entity_id: { type: string }
+        version: { type: integer }
+        deleted: { type: boolean }
+        payload: { type: object }
+        updated_at: { type: string, format: date-time }

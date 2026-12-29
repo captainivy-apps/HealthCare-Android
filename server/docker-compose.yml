@@ -1,0 +1,63 @@
+# Two containers: the Go API server and MySQL 8.4.
+# All options come from .env (copy .env.example to .env and adjust).
+#   docker compose up -d --build
+services:
+  mysql:
+    # Tencent Cloud domestic mirror by default; override DOCKER_IMAGE_REGISTRY in .env
+    # (e.g. docker.io/library) when the mirror is unreachable.
+    image: ${DOCKER_IMAGE_REGISTRY:-mirror.ccs.tencentyun.com/library}/mysql:8.4
+    container_name: healthcare-mysql
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-healthcare}
+      MYSQL_USER: ${MYSQL_USER:-healthcare}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      TZ: ${TZ:-Asia/Shanghai}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - healthcare_mysql_data:/var/lib/mysql
+    # MySQL is only reachable on the internal compose network. Uncomment to
+    # expose it on the host loopback when you need a local DB client:
+    # ports:
+    #   - "127.0.0.1:${MYSQL_PUBLISH_PORT:-3306}:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+
+  healthcare:
+    build:
+      context: .
+      args:
+        IMAGE_REGISTRY: ${DOCKER_IMAGE_REGISTRY:-mirror.ccs.tencentyun.com/library}
+    image: healthcare-server:latest
+    container_name: healthcare-server
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Inside the compose network the database is reachable as "mysql".
+      MYSQL_HOST: mysql
+      MYSQL_PORT: ${MYSQL_PORT:-3306}
+    ports:
+      - "${HOST_PORT:-19355}:${HTTP_PORT:-8080}"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:${HTTP_PORT:-8080}/${SERVER_BASE_PATH:-healthcare}/healthz || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  healthcare_mysql_data:
+    name: healthcare_mysql_data

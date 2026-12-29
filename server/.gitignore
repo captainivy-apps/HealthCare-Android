@@ -1,0 +1,3 @@
+# Local deployment env (contains secrets). Keep .env.example in git.
+.env
+bin/

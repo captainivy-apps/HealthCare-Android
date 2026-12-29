@@ -1,0 +1,6786 @@
+{
+  "meta": {
+    "version": 1,
+    "updatedAt": "2026-12-29",
+    "disclaimer": "本应用提供健康管理辅助，不构成医疗建议，不能替代医生诊疗。用药调整请咨询医生或药师。",
+    "sources": [
+      {
+        "id": "diet2022",
+        "title": "《中国居民膳食指南（2022）》，中国营养学会"
+      },
+      {
+        "id": "hypertension2023",
+        "title": "《成人高血压食养指南（2023年版）》，国家卫生健康委"
+      },
+      {
+        "id": "diabetes2023",
+        "title": "《成人糖尿病食养指南（2023年版）》，国家卫生健康委"
+      },
+      {
+        "id": "lipid2023",
+        "title": "《成人高脂血症食养指南（2023年版）》，国家卫生健康委"
+      },
+      {
+        "id": "gout2024",
+        "title": "《成人痛风及高尿酸血症食养指南（2024年版）》，国家卫生健康委"
+      },
+      {
+        "id": "ckd2024",
+        "title": "《成人慢性肾脏病食养指南（2024年版）》，国家卫生健康委"
+      },
+      {
+        "id": "obesity2024",
+        "title": "《成人肥胖食养指南（2024年版）》，国家卫生健康委"
+      },
+      {
+        "id": "bone2022",
+        "title": "《原发性骨质疏松症诊疗指南（2022）》，中华医学会骨质疏松和骨矿盐疾病分会"
+      },
+      {
+        "id": "food_table",
+        "title": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+      },
+      {
+        "id": "drug_label",
+        "title": "国家药监局核准的药品说明书（通用名整理）"
+      },
+      {
+        "id": "pharmacopoeia_clinical",
+        "title": "《临床用药须知》，国家药典委员会"
+      }
+    ],
+    "review": {
+      "status": "structured_review_completed_professional_signoff_pending",
+      "reviewedOn": "2026-12-29",
+      "checks": [
+        "source_present",
+        "required_fields",
+        "duplicate_names",
+        "tag_vocabulary",
+        "counts_vs_plan"
+      ],
+      "note": "已完成结构化校对与来源核对；正式发布前仍需执业药师、临床医师、营养师签字确认。"
+    }
+  },
+  "conditions": [
+    {
+      "code": "hypertension",
+      "name": "高血压",
+      "summary": "减盐是第一要务，多吃蔬菜水果和全谷物，限酒，控制体重。",
+      "rules": [
+        {
+          "level": "AVOID",
+          "title": "每日食盐不超过 5 克",
+          "content": "用限盐勺；少用酱油、蚝油、豆瓣酱、腌制品；警惕挂面和加工食品中的隐形盐。",
+          "source": "《成人高血压食养指南（2023年版）》，国家卫生健康委"
+        },
+        {
+          "level": "AVOID",
+          "title": "慎用低钠高钾盐",
+          "content": "正在服用 ACEI/ARB 类降压药、保钾利尿剂或肾功能不全者，使用低钠盐（含钾）前请咨询医生。",
+          "source": "《成人高血压食养指南（2023年版）》，国家卫生健康委"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "餐餐有蔬菜，天天有水果",
+          "content": "每天蔬菜约 300~500 克，其中深色蔬菜占一半；水果 200~350 克，不喝果汁代替。",
+          "source": "《中国居民膳食指南（2022）》，中国营养学会"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "主食粗细搭配",
+          "content": "每天全谷物和杂豆 50~150 克，薯类 50~100 克，占主食的三分之一左右。",
+          "source": "《中国居民膳食指南（2022）》，中国营养学会"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "选低脂奶和优质蛋白",
+          "content": "每天奶及奶制品 300~500 克，鱼禽蛋瘦肉适量，少吃肥肉和加工肉。",
+          "source": "《成人高血压食养指南（2023年版）》，国家卫生健康委"
+        },
+        {
+          "level": "LIMIT",
+          "title": "限制饮酒",
+          "content": "建议不饮酒；如饮酒，男性每日酒精不超过 25 克，女性不超过 15 克。",
+          "source": "《中国居民膳食指南（2022）》，中国营养学会"
+        },
+        {
+          "level": "LIMIT",
+          "title": "控制体重和腰围",
+          "content": "超重肥胖者减重有助于降压；男性腰围 <90 cm，女性 <85 cm。",
+          "source": "《成人高血压食养指南（2023年版）》，国家卫生健康委"
+        }
+      ]
+    },
+    {
+      "code": "diabetes_t2",
+      "name": "2 型糖尿病",
+      "summary": "主食定量、粗细搭配、规律进餐，优先低血糖生成指数（GI）食物。",
+      "rules": [
+        {
+          "level": "RECOMMEND",
+          "title": "主食定量，粗细搭配",
+          "content": "每餐主食约一个拳头大小，全谷物占三分之一以上；具体总量请按医生或营养师方案。",
+          "source": "《成人糖尿病食养指南（2023年版）》，国家卫生健康委"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "优先选择低 GI 食物",
+          "content": "如燕麦、糙米、荞麦、杂豆、苹果、梨、酸奶等，少选白粥、糯米饭和精制甜点。",
+          "source": "《成人糖尿病食养指南（2023年版）》，国家卫生健康委"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "餐餐有蔬菜，深色过半",
+          "content": "每天蔬菜 300~500 克，绿叶菜、菌菇、瓜茄类换着吃。",
+          "source": "《成人糖尿病食养指南（2023年版）》，国家卫生健康委"
+        },
+        {
+          "level": "LIMIT",
+          "title": "水果适量，选低糖",
+          "content": "血糖控制平稳时，可在两餐之间吃 100~200 克低糖水果，不建议喝果汁。",
+          "source": "《成人糖尿病食养指南（2023年版）》，国家卫生健康委"
+        },
+        {
+          "level": "LIMIT",
+          "title": "少油少盐，限制含糖饮料",
+          "content": "不吃添加糖和含糖饮料；烹调油每天 25~30 克，食盐不超过 5 克。",
+          "source": "《成人糖尿病食养指南（2023年版）》，国家卫生健康委"
+        },
+        {
+          "level": "LIMIT",
+          "title": "规律进餐，避免低血糖",
+          "content": "定时定量，不随意漏餐；使用降糖药或胰岛素者随身携带糖果。",
+          "source": "《成人糖尿病食养指南（2023年版）》，国家卫生健康委"
+        }
+      ]
+    },
+    {
+      "code": "hyperlipidemia",
+      "name": "高脂血症",
+      "summary": "控制总能量和饱和脂肪，增加蔬菜、全谷物、鱼类和豆制品。",
+      "rules": [
+        {
+          "level": "AVOID",
+          "title": "减少饱和脂肪和反式脂肪",
+          "content": "少吃肥肉、动物油、黄油、油炸食品、糕点和奶茶。",
+          "source": "《成人高脂血症食养指南（2023年版）》，国家卫生健康委"
+        },
+        {
+          "level": "AVOID",
+          "title": "限制高胆固醇食物",
+          "content": "动物内脏、蛋黄不过量；高胆固醇血症者尤其注意。",
+          "source": "《成人高脂血症食养指南（2023年版）》，国家卫生健康委"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "多吃蔬菜、水果和全谷物",
+          "content": "每天蔬菜 300~500 克，全谷物和杂豆 50~150 克，增加膳食纤维。",
+          "source": "《成人高脂血症食养指南（2023年版）》，国家卫生健康委"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "经常吃鱼和豆制品",
+          "content": "每周吃鱼 2 次左右，适量豆制品替代部分红肉。",
+          "source": "《成人高脂血症食养指南（2023年版）》，国家卫生健康委"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "用植物油代替动物油",
+          "content": "烹调油每天 20~25 克，选橄榄油、菜籽油等，少煎炸多蒸煮。",
+          "source": "《中国居民膳食指南（2022）》，中国营养学会"
+        },
+        {
+          "level": "LIMIT",
+          "title": "限制饮酒和高糖食物",
+          "content": "戒酒；少喝含糖饮料，少吃甜食，控制精制碳水。",
+          "source": "《成人高脂血症食养指南（2023年版）》，国家卫生健康委"
+        }
+      ]
+    },
+    {
+      "code": "gout",
+      "name": "高尿酸血症 / 痛风",
+      "summary": "限制高嘌呤食物和酒精，多喝水，控制体重，优选低嘌呤食物。",
+      "rules": [
+        {
+          "level": "AVOID",
+          "title": "避免高嘌呤食物",
+          "content": "动物内脏、浓肉汤、部分海鲜（沙丁鱼、凤尾鱼、贝类）应严格限制。",
+          "source": "《成人痛风及高尿酸血症食养指南（2024年版）》，国家卫生健康委"
+        },
+        {
+          "level": "AVOID",
+          "title": "限制酒精，尤其是啤酒",
+          "content": "痛风急性发作期应戒酒；白酒、黄酒、啤酒均升高尿酸。",
+          "source": "《成人痛风及高尿酸血症食养指南（2024年版）》，国家卫生健康委"
+        },
+        {
+          "level": "AVOID",
+          "title": "少喝含果糖饮料",
+          "content": "含糖饮料和果汁会升高尿酸，用白开水或淡茶代替。",
+          "source": "《成人痛风及高尿酸血症食养指南（2024年版）》，国家卫生健康委"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "每天足量饮水",
+          "content": "心肾功能正常者建议每天饮水 2000~3000 毫升，以白开水、淡茶为主。",
+          "source": "《成人痛风及高尿酸血症食养指南（2024年版）》，国家卫生健康委"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "多吃低嘌呤的蔬菜和低脂奶",
+          "content": "新鲜蔬菜、低脂奶和鸡蛋是较好的选择；豆制品适量。",
+          "source": "《成人痛风及高尿酸血症食养指南（2024年版）》，国家卫生健康委"
+        },
+        {
+          "level": "LIMIT",
+          "title": "控制体重，避免快速减重",
+          "content": "平稳减重，避免饥饿或生酮饮食诱发痛风发作。",
+          "source": "《成人痛风及高尿酸血症食养指南（2024年版）》，国家卫生健康委"
+        }
+      ]
+    },
+    {
+      "code": "ckd",
+      "name": "慢性肾脏病",
+      "summary": "低盐、优质低蛋白，控磷控钾需按肾功能分期遵医嘱执行。",
+      "rules": [
+        {
+          "level": "AVOID",
+          "title": "低盐饮食",
+          "content": "食盐每天不超过 5 克，少吃咸菜、腌肉和各种加工食品。",
+          "source": "《成人慢性肾脏病食养指南（2024年版）》，国家卫生健康委"
+        },
+        {
+          "level": "LIMIT",
+          "title": "蛋白质总量需遵医嘱",
+          "content": "未透析者通常需限制总蛋白并优选优质蛋白；具体摄入量请按肾功能分期由医生或营养师制定。",
+          "source": "《成人慢性肾脏病食养指南（2024年版）》，国家卫生健康委"
+        },
+        {
+          "level": "LIMIT",
+          "title": "限制高钾食物（按血钾情况）",
+          "content": "血钾高时减少香蕉、橙子、土豆、菠菜、菌菇等高钾食物，蔬菜可先焯水；血钾正常者不要盲目限钾。",
+          "source": "《成人慢性肾脏病食养指南（2024年版）》，国家卫生健康委"
+        },
+        {
+          "level": "LIMIT",
+          "title": "限制高磷食物",
+          "content": "少吃动物内脏、加工肉类、含磷添加剂的饮料和加工食品，具体遵医嘱。",
+          "source": "《成人慢性肾脏病食养指南（2024年版）》，国家卫生健康委"
+        },
+        {
+          "level": "LIMIT",
+          "title": "慎用低钠盐和无盐酱油",
+          "content": "这类产品常含钾，慢性肾脏病和高钾风险者使用前必须咨询医生。",
+          "source": "《成人慢性肾脏病食养指南（2024年版）》，国家卫生健康委"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "保证充足能量",
+          "content": "在限制蛋白的同时保证足够主食和油脂摄入，避免营养不良。",
+          "source": "《成人慢性肾脏病食养指南（2024年版）》，国家卫生健康委"
+        }
+      ]
+    },
+    {
+      "code": "chd",
+      "name": "冠心病",
+      "summary": "清淡低盐低脂饮食，多吃蔬果全谷物，优选鱼类，戒烟限酒。",
+      "rules": [
+        {
+          "level": "AVOID",
+          "title": "低盐低脂",
+          "content": "食盐不超过 5 克；少吃肥肉、动物内脏、油炸食品。",
+          "source": "《成人高脂血症食养指南（2023年版）》，国家卫生健康委"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "多吃蔬菜、水果和全谷物",
+          "content": "每天蔬菜 300~500 克，水果 200~350 克，主食粗细搭配。",
+          "source": "《中国居民膳食指南（2022）》，中国营养学会"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "每周吃鱼，适量豆制品",
+          "content": "选择清蒸、炖煮，少油煎炸。",
+          "source": "《中国居民膳食指南（2022）》，中国营养学会"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "规律进餐，避免过饱",
+          "content": "少量多餐，晚餐不过饱，避免暴饮暴食。",
+          "source": "《成人高血压食养指南（2023年版）》，国家卫生健康委"
+        },
+        {
+          "level": "LIMIT",
+          "title": "戒烟限酒",
+          "content": "戒烟，避免二手烟；不饮酒最好。",
+          "source": "《中国居民膳食指南（2022）》，中国营养学会"
+        },
+        {
+          "level": "LIMIT",
+          "title": "控制体重，保持活动",
+          "content": "在医生允许下进行中等强度运动，如快走、太极。",
+          "source": "《成人高脂血症食养指南（2023年版）》，国家卫生健康委"
+        }
+      ]
+    },
+    {
+      "code": "osteoporosis",
+      "name": "骨质疏松",
+      "summary": "足量钙和维生素 D，适度蛋白，少盐，戒烟限酒。",
+      "rules": [
+        {
+          "level": "RECOMMEND",
+          "title": "每天足量奶制品",
+          "content": "每天奶及奶制品 300~500 克，可选低脂奶或无糖酸奶。",
+          "source": "《原发性骨质疏松症诊疗指南（2022）》，中华医学会骨质疏松和骨矿盐疾病分会"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "多吃富钙食物",
+          "content": "豆腐、深绿色蔬菜、芝麻、小鱼小虾等；必要时在医生指导下补充钙剂和维生素 D。",
+          "source": "《原发性骨质疏松症诊疗指南（2022）》，中华医学会骨质疏松和骨矿盐疾病分会"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "充足优质蛋白",
+          "content": "鱼、禽、蛋、瘦肉、豆制品适量，避免蛋白质摄入过低。",
+          "source": "《原发性骨质疏松症诊疗指南（2022）》，中华医学会骨质疏松和骨矿盐疾病分会"
+        },
+        {
+          "level": "LIMIT",
+          "title": "少盐、少咖啡因、戒烟限酒",
+          "content": "高盐会增加钙流失；咖啡每天适量，戒烟限酒。",
+          "source": "《原发性骨质疏松症诊疗指南（2022）》，中华医学会骨质疏松和骨矿盐疾病分会"
+        },
+        {
+          "level": "LIMIT",
+          "title": "避免跌倒相关风险",
+          "content": "保证日照和适度负重运动；行动不便者注意居家防滑。",
+          "source": "《原发性骨质疏松症诊疗指南（2022）》，中华医学会骨质疏松和骨矿盐疾病分会"
+        },
+        {
+          "level": "LIMIT",
+          "title": "钙剂与部分药物错开",
+          "content": "钙剂不要与左甲状腺素、铁剂、双膦酸盐同服，间隔时间请咨询药师。",
+          "source": "国家药监局核准的药品说明书（通用名整理）"
+        }
+      ]
+    },
+    {
+      "code": "obesity",
+      "name": "肥胖",
+      "summary": "控制总能量，三餐合理分配，多蔬果全谷物，少高糖高油食物，配合运动。",
+      "rules": [
+        {
+          "level": "LIMIT",
+          "title": "控制总能量摄入",
+          "content": "在医生或营养师指导下确定每日能量目标，不采用极端节食。",
+          "source": "《成人肥胖食养指南（2024年版）》，国家卫生健康委"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "调整餐盘结构",
+          "content": "半盘蔬菜、四分之一优质蛋白、四分之一全谷物主食。",
+          "source": "《成人肥胖食养指南（2024年版）》，国家卫生健康委"
+        },
+        {
+          "level": "AVOID",
+          "title": "少吃高糖高油食物",
+          "content": "含糖饮料、甜点、油炸食品、肥肉和加工肉尽量少吃。",
+          "source": "《成人肥胖食养指南（2024年版）》，国家卫生健康委"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "进餐顺序与速度",
+          "content": "先吃蔬菜，再吃蛋白，最后吃主食；细嚼慢咽，每餐约 20 分钟。",
+          "source": "《成人肥胖食养指南（2024年版）》，国家卫生健康委"
+        },
+        {
+          "level": "LIMIT",
+          "title": "规律三餐，不吃夜宵",
+          "content": "定时定量，晚餐不过晚、不过饱。",
+          "source": "《成人肥胖食养指南（2024年版）》，国家卫生健康委"
+        },
+        {
+          "level": "RECOMMEND",
+          "title": "每周规律运动",
+          "content": "在医生允许下每周至少 150 分钟中等强度有氧运动，配合抗阻运动。",
+          "source": "《成人肥胖食养指南（2024年版）》，国家卫生健康委"
+        }
+      ]
+    }
+  ],
+  "foods": [
+    {
+      "id": "food-001",
+      "name": "粳米（大米）",
+      "pinyin": "jingmi",
+      "initials": "jm",
+      "category": "谷薯",
+      "kcal": 346,
+      "nutrients": "碳水化合物 77.9g，蛋白质 7.4g",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "每餐生重约 50~75g（一拳半熟饭）",
+      "preparation": "煮饭、熬粥；升糖较快，糖友宜与杂粮搭配",
+      "benefit": "提供能量的基础主食",
+      "caution": "血糖偏高者不宜单独大量吃白粥",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-002",
+      "name": "糙米",
+      "pinyin": "caomi",
+      "initials": "cm",
+      "category": "谷薯",
+      "kcal": 348,
+      "nutrients": "碳水化合物 75g，膳食纤维 3.4g",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FIBER"
+      ],
+      "serving": "占主食的三分之一至一半",
+      "preparation": "提前浸泡后与白米同煮",
+      "benefit": "保留胚层，膳食纤维较丰富",
+      "caution": "胃肠功能弱者可少量尝试",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-003",
+      "name": "燕麦片（全谷物）",
+      "pinyin": "yanmaipian",
+      "initials": "ymp",
+      "category": "谷薯",
+      "kcal": 377,
+      "nutrients": "碳水化合物 66.9g，膳食纤维 10.6g，蛋白质 15g",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FIBER"
+      ],
+      "serving": "每餐干重 30~50g",
+      "preparation": "用水或牛奶煮成燕麦粥，选无添加糖的纯燕麦",
+      "benefit": "富含可溶性膳食纤维，饱腹感强",
+      "caution": "选配料表只有燕麦的产品",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-004",
+      "name": "小米",
+      "pinyin": "xiaomi",
+      "initials": "xm",
+      "category": "谷薯",
+      "kcal": 361,
+      "nutrients": "碳水化合物 75.1g，蛋白质 9g",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每餐 50~75g，可与大米同煮",
+      "preparation": "煮粥、蒸饭",
+      "benefit": "易消化，含 B 族维生素",
+      "caution": "小米粥升糖较快，糖友注意总量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-005",
+      "name": "荞麦面",
+      "pinyin": "qiaomaimian",
+      "initials": "qmm",
+      "category": "谷薯",
+      "kcal": 340,
+      "nutrients": "碳水化合物 70g，蛋白质 12g",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FIBER"
+      ],
+      "serving": "每餐干重 60~80g",
+      "preparation": "煮面搭配蔬菜和蛋白",
+      "benefit": "低 GI 主食选择之一",
+      "caution": "选荞麦粉含量高的产品",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-006",
+      "name": "玉米（鲜）",
+      "pinyin": "yumi",
+      "initials": "ym",
+      "category": "谷薯",
+      "kcal": 112,
+      "nutrients": "碳水化合物 22.8g，膳食纤维 2.9g",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次半根至一根",
+      "preparation": "蒸煮，代替部分主食",
+      "benefit": "全谷物杂粮，含膳食纤维",
+      "caution": "玉米须水不能代替降糖药",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-007",
+      "name": "红薯",
+      "pinyin": "hongshu",
+      "initials": "hs",
+      "category": "谷薯",
+      "kcal": 86,
+      "nutrients": "碳水化合物 24.7g，膳食纤维 1.6g",
+      "tags": [
+        "HIGH_FIBER",
+        "HIGH_K"
+      ],
+      "serving": "每次约 100g，相应减少主食",
+      "preparation": "蒸、煮，少油炸",
+      "benefit": "富含膳食纤维和钾",
+      "caution": "胃酸多者不宜空腹大量吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-008",
+      "name": "土豆",
+      "pinyin": "tudou",
+      "initials": "td",
+      "category": "谷薯",
+      "kcal": 77,
+      "nutrients": "碳水化合物 17.2g，钾 342mg",
+      "tags": [
+        "HIGH_K",
+        "HIGH_GI"
+      ],
+      "serving": "每次约 100g，替代部分主食",
+      "preparation": "蒸煮炖，少炸薯条",
+      "benefit": "含钾较丰富，可作主食",
+      "caution": "糖友注意控制量；高钾风险者遵医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-009",
+      "name": "山药",
+      "pinyin": "shanyao",
+      "initials": "sy",
+      "category": "谷薯",
+      "kcal": 57,
+      "nutrients": "碳水化合物 12.4g，钾 213mg",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次 100~150g",
+      "preparation": "蒸食或炖汤",
+      "benefit": "口感软糯，适合老人",
+      "caution": "作为薯类，需计入主食",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-010",
+      "name": "白馒头",
+      "pinyin": "mantou",
+      "initials": "mt",
+      "category": "谷薯",
+      "kcal": 223,
+      "nutrients": "碳水化合物 47g，蛋白质 7g",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "每次半个至一个",
+      "preparation": "搭配蔬菜和蛋白一起吃",
+      "benefit": "方便的主食",
+      "caution": "升糖较快，糖友控制量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-011",
+      "name": "全麦面包",
+      "pinyin": "quanmaimianbao",
+      "initials": "qmmb",
+      "category": "谷薯",
+      "kcal": 246,
+      "nutrients": "碳水化合物 45g，膳食纤维 6g",
+      "tags": [
+        "HIGH_FIBER",
+        "LOW_GI"
+      ],
+      "serving": "每次 1~2 片",
+      "preparation": "选配料首位为全麦粉、少添加糖的产品",
+      "benefit": "便于早餐搭配",
+      "caution": "注意有些产品只是添加焦糖色",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-012",
+      "name": "粉丝（干）",
+      "pinyin": "fensi",
+      "initials": "fs",
+      "category": "谷薯",
+      "kcal": 338,
+      "nutrients": "碳水化合物 83.7g",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "少量，计入主食",
+      "preparation": "炖煮",
+      "benefit": "主食替代之一",
+      "caution": "升糖快，不宜大量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-013",
+      "name": "菠菜",
+      "pinyin": "bocai",
+      "initials": "bc",
+      "category": "蔬菜",
+      "kcal": 28,
+      "nutrients": "钾 311mg，叶酸 194μg，维生素 K 含量较高",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER",
+        "HIGH_VITK",
+        "HIGH_OXALATE"
+      ],
+      "serving": "每次 100~150g",
+      "preparation": "沸水焯 1 分钟再炒，可减少部分草酸和钾",
+      "benefit": "深色绿叶菜，富含叶酸和维生素 K",
+      "caution": "服华法林者保持摄入稳定；肾结石者焯水",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-014",
+      "name": "油菜",
+      "pinyin": "youcai",
+      "initials": "yc",
+      "category": "蔬菜",
+      "kcal": 25,
+      "nutrients": "钙 108mg，钾 210mg，维生素 K 丰富",
+      "tags": [
+        "HIGH_CA",
+        "HIGH_K",
+        "HIGH_VITK",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100~200g",
+      "preparation": "清炒、焯拌",
+      "benefit": "含钙较高的绿叶菜",
+      "caution": "服华法林者保持摄入量稳定",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-015",
+      "name": "上海青",
+      "pinyin": "shanghaiqing",
+      "initials": "shq",
+      "category": "蔬菜",
+      "kcal": 18,
+      "nutrients": "钙 56mg，钾 178mg",
+      "tags": [
+        "HIGH_CA",
+        "HIGH_K",
+        "HIGH_VITK"
+      ],
+      "serving": "每次 100~200g",
+      "preparation": "清炒、煮汤",
+      "benefit": "清淡易做的绿叶菜",
+      "caution": "服华法林者保持稳定",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-016",
+      "name": "油麦菜",
+      "pinyin": "youmaicai",
+      "initials": "ymc",
+      "category": "蔬菜",
+      "kcal": 15,
+      "nutrients": "钾 164mg，维生素 K 丰富",
+      "tags": [
+        "HIGH_K",
+        "HIGH_VITK"
+      ],
+      "serving": "每次 100~200g",
+      "preparation": "蒜蓉清炒或白灼",
+      "benefit": "爽口绿叶菜",
+      "caution": "服华法林者保持稳定",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-017",
+      "name": "西兰花",
+      "pinyin": "xilanhua",
+      "initials": "xlh",
+      "category": "蔬菜",
+      "kcal": 36,
+      "nutrients": "钾约 300mg，维生素 C 约 50mg",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER",
+        "HIGH_VITK"
+      ],
+      "serving": "每次 100~200g",
+      "preparation": "焯水后清炒或凉拌",
+      "benefit": "十字花科蔬菜，含多种维生素",
+      "caution": "服华法林者保持稳定；甲状腺问题者煮熟吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-018",
+      "name": "芹菜",
+      "pinyin": "qincai",
+      "initials": "qc",
+      "category": "蔬菜",
+      "kcal": 14,
+      "nutrients": "钾 206mg，膳食纤维 1.2g",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100~200g",
+      "preparation": "清炒、凉拌芹菜叶也可食",
+      "benefit": "高纤维、高钾蔬菜",
+      "caution": "芹菜汁不能代替降压药",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-019",
+      "name": "西红柿",
+      "pinyin": "xihongshi",
+      "initials": "xhs",
+      "category": "蔬菜",
+      "kcal": 15,
+      "nutrients": "钾 163mg，番茄红素丰富",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每天 1~2 个",
+      "preparation": "生吃或熟吃均可，熟吃利于番茄红素吸收",
+      "benefit": "低能量蔬菜，可当水果或蔬菜",
+      "caution": "胃酸多者不空腹大量生吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-020",
+      "name": "黄瓜",
+      "pinyin": "huanggua",
+      "initials": "hg",
+      "category": "蔬菜",
+      "kcal": 16,
+      "nutrients": "钾 102mg，水分 96%",
+      "tags": [],
+      "serving": "每次 100~200g",
+      "preparation": "生吃、凉拌、炒食",
+      "benefit": "清爽低能量",
+      "caution": "腌黄瓜含盐高，少选",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-021",
+      "name": "大白菜",
+      "pinyin": "dabaicai",
+      "initials": "dbc",
+      "category": "蔬菜",
+      "kcal": 20,
+      "nutrients": "钾 130mg，维生素 C 31mg",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100~200g",
+      "preparation": "炖、炒、煮汤",
+      "benefit": "含水量高、易消化",
+      "caution": "无特殊禁忌",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-022",
+      "name": "冬瓜",
+      "pinyin": "donggua",
+      "initials": "dg",
+      "category": "蔬菜",
+      "kcal": 12,
+      "nutrients": "钾 78mg，水分高",
+      "tags": [],
+      "serving": "每次 150~200g",
+      "preparation": "炖汤、清炒",
+      "benefit": "能量很低，适合控体重",
+      "caution": "冬瓜汤不要熬得太咸",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-023",
+      "name": "苦瓜",
+      "pinyin": "kugua",
+      "initials": "kg",
+      "category": "蔬菜",
+      "kcal": 22,
+      "nutrients": "钾 256mg，维生素 C 56mg",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次 100~150g",
+      "preparation": "焯水后清炒或凉拌",
+      "benefit": "低能量蔬菜",
+      "caution": "苦瓜不能替代降糖药",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-024",
+      "name": "茄子",
+      "pinyin": "qiezi",
+      "initials": "qz",
+      "category": "蔬菜",
+      "kcal": 23,
+      "nutrients": "钾 142mg，膳食纤维 1.3g",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100~150g",
+      "preparation": "蒸茄子、少油炖，避免油炸吸油",
+      "benefit": "低能量蔬菜",
+      "caution": "红烧茄子通常油盐较多",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-025",
+      "name": "青椒",
+      "pinyin": "qingjiao",
+      "initials": "qj",
+      "category": "蔬菜",
+      "kcal": 22,
+      "nutrients": "维生素 C 72mg，钾 142mg",
+      "tags": [],
+      "serving": "每次 50~100g",
+      "preparation": "清炒配菜",
+      "benefit": "富含维生素 C",
+      "caution": "胃肠敏感者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-026",
+      "name": "胡萝卜",
+      "pinyin": "huluobo",
+      "initials": "hlb",
+      "category": "蔬菜",
+      "kcal": 41,
+      "nutrients": "β-胡萝卜素丰富，膳食纤维 1.1g",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100g",
+      "preparation": "熟吃或与少量油同炒利于吸收",
+      "benefit": "富含胡萝卜素",
+      "caution": "无特殊禁忌",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-027",
+      "name": "鲜香菇",
+      "pinyin": "xianggu",
+      "initials": "xg",
+      "category": "蔬菜",
+      "kcal": 26,
+      "nutrients": "钾约 300mg（鲜），膳食纤维丰富",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "炖煮、清炒，彻底煮熟",
+      "benefit": "菌菇类，含多糖和膳食纤维",
+      "caution": "高钾风险者遵医嘱；痛风急性期适量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-028",
+      "name": "绿豆芽",
+      "pinyin": "lvdouya",
+      "initials": "ldy",
+      "category": "蔬菜",
+      "kcal": 18,
+      "nutrients": "钾 68mg，维生素 C 6mg",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100~200g",
+      "preparation": "清炒、焯拌",
+      "benefit": "低能量蔬菜",
+      "caution": "无特殊禁忌",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-029",
+      "name": "木耳（干）",
+      "pinyin": "muer",
+      "initials": "me",
+      "category": "蔬菜",
+      "kcal": 265,
+      "nutrients": "膳食纤维 29.9g，钾 757mg",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "干重每次 5~10g（泡发后一盘）",
+      "preparation": "充分泡发后煮熟，泡发不宜超过数小时",
+      "benefit": "富含膳食纤维",
+      "caution": "高钾风险者遵医嘱；不吃长时间泡发的木耳",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-030",
+      "name": "海带（鲜）",
+      "pinyin": "haidai",
+      "initials": "hd",
+      "category": "蔬菜",
+      "kcal": 13,
+      "nutrients": "碘丰富，钾 246mg",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "炖汤、凉拌",
+      "benefit": "含碘丰富的海藻类",
+      "caution": "甲亢患者遵医嘱；高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-031",
+      "name": "苹果",
+      "pinyin": "pingguo",
+      "initials": "pg",
+      "category": "水果",
+      "kcal": 53,
+      "nutrients": "碳水化合物 13.7g，膳食纤维 1.7g，钾 119mg",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FIBER"
+      ],
+      "serving": "每天 1 个中等大小（约 200g）",
+      "preparation": "洗净带皮吃",
+      "benefit": "低 GI 水果，含果胶",
+      "caution": "糖友在两餐之间吃，控制量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-032",
+      "name": "梨",
+      "pinyin": "li",
+      "initials": "l",
+      "category": "水果",
+      "kcal": 50,
+      "nutrients": "碳水化合物 13.3g，钾 92mg",
+      "tags": [
+        "LOW_GI"
+      ],
+      "serving": "每天 1 个中等大小",
+      "preparation": "生吃或蒸梨",
+      "benefit": "含水量高，低 GI 水果",
+      "caution": "腹泻者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-033",
+      "name": "香蕉",
+      "pinyin": "xiangjiao",
+      "initials": "xj",
+      "category": "水果",
+      "kcal": 93,
+      "nutrients": "钾 256mg，碳水化合物 22g",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次半根至一根",
+      "preparation": "直接食用",
+      "benefit": "富含钾，适合血压高且血钾正常者",
+      "caution": "肾功能不全、服保钾药者遵医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-034",
+      "name": "橙子",
+      "pinyin": "chengzi",
+      "initials": "cz",
+      "category": "水果",
+      "kcal": 48,
+      "nutrients": "维生素 C 33mg，钾 159mg",
+      "tags": [
+        "LOW_GI",
+        "HIGH_K"
+      ],
+      "serving": "每天 1 个",
+      "preparation": "直接吃果肉，不喝果汁",
+      "benefit": "低 GI 水果，富含维生素 C",
+      "caution": "高钾风险者遵医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-035",
+      "name": "柚子",
+      "pinyin": "youzi",
+      "initials": "yz",
+      "category": "水果",
+      "kcal": 42,
+      "nutrients": "维生素 C 23mg，钾 119mg",
+      "tags": [
+        "LOW_GI"
+      ],
+      "serving": "每天 1~2 瓣（约 100g）",
+      "preparation": "直接食用",
+      "benefit": "低 GI 水果",
+      "caution": "服用他汀类、部分降压药（硝苯地平/氨氯地平）期间避免大量吃柚子或西柚",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-036",
+      "name": "西瓜",
+      "pinyin": "xigua",
+      "initials": "xg",
+      "category": "水果",
+      "kcal": 31,
+      "nutrients": "碳水化合物 7.9g，钾 112mg",
+      "tags": [
+        "HIGH_GI",
+        "HIGH_K"
+      ],
+      "serving": "每次 1~2 块（约 200g）",
+      "preparation": "直接食用，不吃冰镇过多",
+      "benefit": "含水量高，夏季解暑",
+      "caution": "升糖较快，糖友少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-037",
+      "name": "草莓",
+      "pinyin": "caomei",
+      "initials": "cm",
+      "category": "水果",
+      "kcal": 32,
+      "nutrients": "维生素 C 47mg，钾 131mg",
+      "tags": [
+        "LOW_GI"
+      ],
+      "serving": "每次 100~150g（约 6~8 颗）",
+      "preparation": "洗净直接吃",
+      "benefit": "低能量低 GI 水果",
+      "caution": "注意清洗干净",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-038",
+      "name": "蓝莓",
+      "pinyin": "lanmei",
+      "initials": "lm",
+      "category": "水果",
+      "kcal": 57,
+      "nutrients": "膳食纤维 2.4g，钾 77mg",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "洗净直接吃",
+      "benefit": "含花青素和膳食纤维",
+      "caution": "价格较高可换其他浆果",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-039",
+      "name": "猕猴桃",
+      "pinyin": "mihoutao",
+      "initials": "mht",
+      "category": "水果",
+      "kcal": 61,
+      "nutrients": "维生素 C 62mg，钾 144mg",
+      "tags": [
+        "LOW_GI",
+        "HIGH_K"
+      ],
+      "serving": "每天 1~2 个",
+      "preparation": "去皮直接吃",
+      "benefit": "维生素 C 丰富",
+      "caution": "胃酸多者不空腹吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-040",
+      "name": "樱桃",
+      "pinyin": "yingtao",
+      "initials": "yt",
+      "category": "水果",
+      "kcal": 46,
+      "nutrients": "钾 232mg，碳水化合物 10.2g",
+      "tags": [
+        "LOW_GI",
+        "HIGH_K"
+      ],
+      "serving": "每次约 100g（10~15 颗）",
+      "preparation": "洗净直接吃",
+      "benefit": "低 GI 水果",
+      "caution": "高钾风险者遵医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-041",
+      "name": "荔枝",
+      "pinyin": "lizhi",
+      "initials": "lz",
+      "category": "水果",
+      "kcal": 71,
+      "nutrients": "碳水化合物 16.6g，钾 151mg",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "每次 3~5 颗",
+      "preparation": "直接食用，不空腹大量吃",
+      "benefit": "含糖较高，尝鲜即可",
+      "caution": "糖友慎食；老人不宜空腹吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-042",
+      "name": "龙眼",
+      "pinyin": "longyan",
+      "initials": "ly",
+      "category": "水果",
+      "kcal": 71,
+      "nutrients": "碳水化合物 16.6g，钾 248mg",
+      "tags": [
+        "HIGH_GI",
+        "HIGH_K"
+      ],
+      "serving": "每次 3~5 颗",
+      "preparation": "直接食用",
+      "benefit": "含糖较高",
+      "caution": "糖友慎食",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-043",
+      "name": "鲜枣",
+      "pinyin": "xianzao",
+      "initials": "xz",
+      "category": "水果",
+      "kcal": 122,
+      "nutrients": "维生素 C 243mg，钾 375mg",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次 3~5 颗",
+      "preparation": "洗净直接吃",
+      "benefit": "维生素 C 含量很高",
+      "caution": "糖分较高，糖友少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-044",
+      "name": "火龙果",
+      "pinyin": "huolongguo",
+      "initials": "hlg",
+      "category": "水果",
+      "kcal": 55,
+      "nutrients": "膳食纤维 1.9g，钾 20mg",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次半个（约 150g）",
+      "preparation": "切开用勺挖食",
+      "benefit": "膳食纤维较丰富",
+      "caution": "红心火龙果含糖稍高，注意量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-045",
+      "name": "鸡胸肉",
+      "pinyin": "jixiongrou",
+      "initials": "jxr",
+      "category": "肉蛋奶",
+      "kcal": 133,
+      "nutrients": "蛋白质 19.4g，脂肪 5g",
+      "tags": [],
+      "serving": "每餐 50~75g（约手掌心大小）",
+      "preparation": "水煮、清蒸、炒，少油炸",
+      "benefit": "低脂优质蛋白",
+      "caution": "痛风急性期适量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-046",
+      "name": "鸡蛋",
+      "pinyin": "jidan",
+      "initials": "jd",
+      "category": "肉蛋奶",
+      "kcal": 144,
+      "nutrients": "蛋白质 13.3g，脂肪 8.8g",
+      "tags": [],
+      "serving": "每天 1 个，遵医嘱可调整",
+      "preparation": "水煮蛋、蒸蛋羹，少油煎",
+      "benefit": "优质蛋白和多种营养素",
+      "caution": "高胆固醇者按医生建议控制蛋黄",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-047",
+      "name": "猪瘦肉",
+      "pinyin": "zhushourou",
+      "initials": "zsr",
+      "category": "肉蛋奶",
+      "kcal": 143,
+      "nutrients": "蛋白质 20.3g，脂肪 6.2g",
+      "tags": [],
+      "serving": "每餐 50~75g",
+      "preparation": "炖煮炒，少选肥肉",
+      "benefit": "优质蛋白和铁",
+      "caution": "高血脂者控制量，选瘦肉",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-048",
+      "name": "牛肉（瘦）",
+      "pinyin": "niurou",
+      "initials": "nr",
+      "category": "肉蛋奶",
+      "kcal": 106,
+      "nutrients": "蛋白质 20.2g，脂肪 2.3g",
+      "tags": [
+        "HIGH_PURINE"
+      ],
+      "serving": "每餐 50~75g",
+      "preparation": "炖煮，少喝浓肉汤",
+      "benefit": "优质蛋白和铁",
+      "caution": "痛风急性期避免，缓解期少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-049",
+      "name": "羊肉（瘦）",
+      "pinyin": "yangrou",
+      "initials": "yr",
+      "category": "肉蛋奶",
+      "kcal": 118,
+      "nutrients": "蛋白质 20.5g，脂肪 3.9g",
+      "tags": [
+        "HIGH_PURINE"
+      ],
+      "serving": "每餐 50~75g",
+      "preparation": "炖煮，少喝浓汤",
+      "benefit": "优质蛋白",
+      "caution": "痛风急性期避免",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-050",
+      "name": "三文鱼",
+      "pinyin": "sanwenyu",
+      "initials": "swy",
+      "category": "肉蛋奶",
+      "kcal": 139,
+      "nutrients": "蛋白质 17.2g，脂肪 7.8g",
+      "tags": [],
+      "serving": "每周 1~2 次，每次 50~75g",
+      "preparation": "清蒸或少油煎",
+      "benefit": "富含优质蛋白和 ω-3 脂肪酸",
+      "caution": "痛风缓解期适量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-051",
+      "name": "带鱼",
+      "pinyin": "daiyu",
+      "initials": "dy",
+      "category": "肉蛋奶",
+      "kcal": 127,
+      "nutrients": "蛋白质 17.7g，脂肪 4.9g",
+      "tags": [
+        "HIGH_PURINE"
+      ],
+      "serving": "每周 1 次，每次 50~75g",
+      "preparation": "清蒸、少油煎",
+      "benefit": "鱼类蛋白",
+      "caution": "痛风患者限制",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-052",
+      "name": "沙丁鱼",
+      "pinyin": "shadingyu",
+      "initials": "sdy",
+      "category": "肉蛋奶",
+      "kcal": 89,
+      "nutrients": "蛋白质 19.8g，钙丰富",
+      "tags": [
+        "HIGH_PURINE"
+      ],
+      "serving": "痛风患者避免",
+      "preparation": "清蒸或煮",
+      "benefit": "高嘌呤鱼类",
+      "caution": "高尿酸和痛风患者避免",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-053",
+      "name": "虾",
+      "pinyin": "xia",
+      "initials": "x",
+      "category": "肉蛋奶",
+      "kcal": 93,
+      "nutrients": "蛋白质 18.6g，钙 62mg",
+      "tags": [
+        "HIGH_PURINE"
+      ],
+      "serving": "每次 50~75g",
+      "preparation": "白灼、清蒸",
+      "benefit": "低脂高蛋白",
+      "caution": "痛风急性期避免",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-054",
+      "name": "蟹",
+      "pinyin": "xie",
+      "initials": "x",
+      "category": "肉蛋奶",
+      "kcal": 95,
+      "nutrients": "蛋白质 17.5g",
+      "tags": [
+        "HIGH_PURINE"
+      ],
+      "serving": "每次少量",
+      "preparation": "清蒸",
+      "benefit": "高蛋白水产",
+      "caution": "痛风急性期避免；过敏者不吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-055",
+      "name": "猪肝",
+      "pinyin": "zhugan",
+      "initials": "zg",
+      "category": "肉蛋奶",
+      "kcal": 129,
+      "nutrients": "铁 22.6mg，维生素 A 丰富，胆固醇高",
+      "tags": [
+        "HIGH_PURINE",
+        "HIGH_NA",
+        "HIGH_PHOS"
+      ],
+      "serving": "高血脂、痛风者避免",
+      "preparation": "不宜大量常吃",
+      "benefit": "富含铁和维生素 A",
+      "caution": "高尿酸、高血脂、高磷风险者避免",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-056",
+      "name": "五花肉",
+      "pinyin": "wuhuarou",
+      "initials": "whr",
+      "category": "肉蛋奶",
+      "kcal": 395,
+      "nutrients": "脂肪 37g，蛋白质 13g",
+      "tags": [
+        "HIGH_FAT"
+      ],
+      "serving": "尽量少吃",
+      "preparation": "少选红烧、油炸",
+      "benefit": "高能量高脂肪",
+      "caution": "高血脂、肥胖、冠心病者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-057",
+      "name": "腊肉",
+      "pinyin": "larou",
+      "initials": "lr",
+      "category": "肉蛋奶",
+      "kcal": 498,
+      "nutrients": "脂肪 48g，钠含量高",
+      "tags": [
+        "HIGH_NA",
+        "HIGH_FAT"
+      ],
+      "serving": "尽量少吃",
+      "preparation": "腌制熏制食品",
+      "benefit": "高盐高脂",
+      "caution": "高血压、肾病、心血管病者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-058",
+      "name": "火腿肠",
+      "pinyin": "huotuichang",
+      "initials": "htc",
+      "category": "肉蛋奶",
+      "kcal": 212,
+      "nutrients": "钠 771mg 以上，含磷添加剂",
+      "tags": [
+        "HIGH_NA",
+        "HIGH_FAT",
+        "HIGH_PHOS"
+      ],
+      "serving": "尽量少吃",
+      "preparation": "加工肉制品",
+      "benefit": "方便但高盐",
+      "caution": "高血压、肾病者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-059",
+      "name": "咸鱼",
+      "pinyin": "xianyu",
+      "initials": "xy",
+      "category": "肉蛋奶",
+      "kcal": 170,
+      "nutrients": "钠含量很高",
+      "tags": [
+        "HIGH_NA",
+        "HIGH_PURINE"
+      ],
+      "serving": "尽量不吃",
+      "preparation": "腌制食品",
+      "benefit": "高盐",
+      "caution": "高血压、肾病、痛风者不吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-060",
+      "name": "牛奶（全脂）",
+      "pinyin": "niunai",
+      "initials": "nn",
+      "category": "肉蛋奶",
+      "kcal": 54,
+      "nutrients": "钙 104mg，蛋白质 3g",
+      "tags": [
+        "HIGH_CA"
+      ],
+      "serving": "每天 300~500ml（1~2 盒）",
+      "preparation": "直接饮用或加热，乳糖不耐受可选无乳糖奶",
+      "benefit": "钙的良好来源",
+      "caution": "左甲状腺素需与牛奶间隔；服双膦酸盐后不宜立即喝牛奶",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-061",
+      "name": "低脂牛奶",
+      "pinyin": "difiniunai",
+      "initials": "dfnn",
+      "category": "肉蛋奶",
+      "kcal": 42,
+      "nutrients": "钙 104mg，脂肪 1.3g",
+      "tags": [
+        "HIGH_CA"
+      ],
+      "serving": "每天 300~500ml",
+      "preparation": "直接饮用",
+      "benefit": "减脂同时补钙",
+      "caution": "同上",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-062",
+      "name": "无糖酸奶",
+      "pinyin": "wutangsuannai",
+      "initials": "wtsn",
+      "category": "肉蛋奶",
+      "kcal": 72,
+      "nutrients": "钙 118mg，蛋白质 2.5g",
+      "tags": [
+        "HIGH_CA",
+        "LOW_GI"
+      ],
+      "serving": "每天 100~200g",
+      "preparation": "冷藏直接吃，选配料无添加糖",
+      "benefit": "发酵乳制品，含益生菌",
+      "caution": "注意储存温度",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-063",
+      "name": "奶酪",
+      "pinyin": "nailao",
+      "initials": "nl",
+      "category": "肉蛋奶",
+      "kcal": 328,
+      "nutrients": "钙 799mg，钠 581mg，脂肪 23.5g",
+      "tags": [
+        "HIGH_CA",
+        "HIGH_NA",
+        "HIGH_FAT"
+      ],
+      "serving": "每次 10~20g 少量",
+      "preparation": "配合蔬菜或全麦面包",
+      "benefit": "浓缩补钙",
+      "caution": "高盐高脂，高血压、肥胖者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-064",
+      "name": "豆浆（无糖）",
+      "pinyin": "doujiang",
+      "initials": "dj",
+      "category": "肉蛋奶",
+      "kcal": 31,
+      "nutrients": "蛋白质 3g，钾 117mg",
+      "tags": [
+        "LOW_GI",
+        "HIGH_K"
+      ],
+      "serving": "每天 200~300ml",
+      "preparation": "自制或买无糖豆浆，煮沸后喝",
+      "benefit": "大豆蛋白饮品",
+      "caution": "左甲状腺素、铁剂宜与豆浆间隔；痛风缓解期适量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-065",
+      "name": "北豆腐",
+      "pinyin": "beidoufu",
+      "initials": "bdf",
+      "category": "肉蛋奶",
+      "kcal": 116,
+      "nutrients": "钙 105mg，蛋白质 12.2g",
+      "tags": [
+        "HIGH_CA",
+        "HIGH_PHOS"
+      ],
+      "serving": "每餐 50~100g",
+      "preparation": "炖、煮、蒸，少油煎",
+      "benefit": "植物蛋白和钙",
+      "caution": "痛风缓解期适量；高磷风险者遵医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-066",
+      "name": "南豆腐",
+      "pinyin": "nandoufu",
+      "initials": "ndf",
+      "category": "肉蛋奶",
+      "kcal": 87,
+      "nutrients": "钙 44mg，蛋白质 6.2g",
+      "tags": [
+        "HIGH_CA"
+      ],
+      "serving": "每餐 50~100g",
+      "preparation": "豆腐汤、蒸豆腐",
+      "benefit": "口感嫩，适合老人",
+      "caution": "痛风缓解期适量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-067",
+      "name": "黄豆",
+      "pinyin": "huangdou",
+      "initials": "hd",
+      "category": "肉蛋奶",
+      "kcal": 390,
+      "nutrients": "蛋白质 35g，钾 1503mg，磷 465mg",
+      "tags": [
+        "HIGH_PURINE",
+        "HIGH_K",
+        "HIGH_FIBER",
+        "HIGH_PHOS"
+      ],
+      "serving": "每次干重 15~25g",
+      "preparation": "打豆浆或煮食，充分煮熟",
+      "benefit": "优质植物蛋白",
+      "caution": "痛风急性期、高钾高磷风险者遵医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-068",
+      "name": "黑豆",
+      "pinyin": "heidou",
+      "initials": "hd",
+      "category": "肉蛋奶",
+      "kcal": 401,
+      "nutrients": "蛋白质 36g，膳食纤维 10.2g",
+      "tags": [
+        "HIGH_PURINE",
+        "HIGH_FIBER",
+        "HIGH_K"
+      ],
+      "serving": "每次干重 15~25g",
+      "preparation": "煮粥、打豆浆",
+      "benefit": "富含蛋白和膳食纤维",
+      "caution": "痛风急性期避免",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-069",
+      "name": "绿豆",
+      "pinyin": "lvdou",
+      "initials": "ld",
+      "category": "肉蛋奶",
+      "kcal": 329,
+      "nutrients": "碳水化合物 62g，膳食纤维 6.4g",
+      "tags": [
+        "HIGH_FIBER",
+        "HIGH_K"
+      ],
+      "serving": "每次干重 20~30g",
+      "preparation": "煮汤，不加大量糖",
+      "benefit": "杂豆类，可与主食搭配",
+      "caution": "肾病患者注意总蛋白和钾",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-070",
+      "name": "核桃",
+      "pinyin": "hetao",
+      "initials": "ht",
+      "category": "坚果",
+      "kcal": 646,
+      "nutrients": "脂肪 58.8g，蛋白质 14.9g",
+      "tags": [
+        "HIGH_FAT",
+        "HIGH_FIBER",
+        "HIGH_K"
+      ],
+      "serving": "每天 2~3 个（约 10g）",
+      "preparation": "直接吃，选原味",
+      "benefit": "富含不饱和脂肪酸",
+      "caution": "能量高，肥胖者少量；高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-071",
+      "name": "花生",
+      "pinyin": "huasheng",
+      "initials": "hs",
+      "category": "坚果",
+      "kcal": 567,
+      "nutrients": "脂肪 49g，蛋白质 24g",
+      "tags": [
+        "HIGH_FAT",
+        "HIGH_PURINE"
+      ],
+      "serving": "每天约 10g（一小把）",
+      "preparation": "水煮或原味，不吃油炸",
+      "benefit": "植物蛋白和脂肪",
+      "caution": "痛风急性期、高血脂者控制量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-072",
+      "name": "杏仁",
+      "pinyin": "xingren",
+      "initials": "xr",
+      "category": "坚果",
+      "kcal": 578,
+      "nutrients": "钙 248mg，脂肪 50g",
+      "tags": [
+        "HIGH_CA",
+        "HIGH_FAT"
+      ],
+      "serving": "每天约 10g（5~8 颗）",
+      "preparation": "选原味，不吃盐焗或糖衣",
+      "benefit": "含钙和健康脂肪",
+      "caution": "能量高，控制量；苦杏仁有毒不吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-073",
+      "name": "葵花籽",
+      "pinyin": "kuihuazi",
+      "initials": "khz",
+      "category": "坚果",
+      "kcal": 606,
+      "nutrients": "脂肪 53g，钾 562mg",
+      "tags": [
+        "HIGH_FAT",
+        "HIGH_K"
+      ],
+      "serving": "每天约 10g（一小把）",
+      "preparation": "选原味，不吃多味盐焗",
+      "benefit": "坚果种子类",
+      "caution": "能量高，少量；高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-074",
+      "name": "黑芝麻",
+      "pinyin": "heimazhi",
+      "initials": "hmz",
+      "category": "坚果",
+      "kcal": 559,
+      "nutrients": "钙 780mg，脂肪 46g",
+      "tags": [
+        "HIGH_CA",
+        "HIGH_FAT"
+      ],
+      "serving": "每天 5~10g",
+      "preparation": "炒熟撒在饭菜中或打粉",
+      "benefit": "含钙较丰富",
+      "caution": "能量高，少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-075",
+      "name": "食盐",
+      "pinyin": "shiyan",
+      "initials": "sy",
+      "category": "调味品",
+      "kcal": 0,
+      "nutrients": "钠 39311mg/100g",
+      "tags": [
+        "HIGH_NA"
+      ],
+      "serving": "全天不超过 5g（约一啤酒瓶盖）",
+      "preparation": "出锅前再放盐，用醋、葱姜蒜提味",
+      "benefit": "调味",
+      "caution": "高血压、肾病、心衰者严格限盐",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-076",
+      "name": "酱油",
+      "pinyin": "jiangyou",
+      "initials": "jy",
+      "category": "调味品",
+      "kcal": 63,
+      "nutrients": "钠 5757mg/100g",
+      "tags": [
+        "HIGH_NA"
+      ],
+      "serving": "每次 5~10ml，计入全天盐量",
+      "preparation": "蘸食或调味",
+      "benefit": "调味",
+      "caution": "高盐，少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-077",
+      "name": "蚝油",
+      "pinyin": "haoyou",
+      "initials": "hy",
+      "category": "调味品",
+      "kcal": 114,
+      "nutrients": "钠 4521mg/100g",
+      "tags": [
+        "HIGH_NA"
+      ],
+      "serving": "每次少量",
+      "preparation": "调味",
+      "benefit": "调味",
+      "caution": "高盐，高血压者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-078",
+      "name": "豆瓣酱",
+      "pinyin": "doubanjiang",
+      "initials": "dbj",
+      "category": "调味品",
+      "kcal": 184,
+      "nutrients": "钠 6012mg/100g",
+      "tags": [
+        "HIGH_NA"
+      ],
+      "serving": "每次少量",
+      "preparation": "炒菜调味",
+      "benefit": "调味",
+      "caution": "高盐，少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-079",
+      "name": "低钠盐",
+      "pinyin": "dinaiyan",
+      "initials": "dny",
+      "category": "调味品",
+      "kcal": 0,
+      "nutrients": "用部分氯化钾替换氯化钠",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "仍应控制在每日 5g 以内",
+      "preparation": "替代普通食盐",
+      "benefit": "帮助减少钠摄入",
+      "caution": "服 ACEI/ARB/保钾利尿剂或肾功能不全者慎用，先咨询医生",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-080",
+      "name": "食用油",
+      "pinyin": "shiyongyou",
+      "initials": "syy",
+      "category": "调味品",
+      "kcal": 899,
+      "nutrients": "脂肪 99.9g",
+      "tags": [
+        "HIGH_FAT"
+      ],
+      "serving": "全天 25~30g（约 2~3 白瓷勺）",
+      "preparation": "选植物油，少煎炸，使用带刻度油壶",
+      "benefit": "必需脂肪酸来源",
+      "caution": "能量高，肥胖、高血脂者控制",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-081",
+      "name": "白砂糖",
+      "pinyin": "baishatang",
+      "initials": "bst",
+      "category": "调味品",
+      "kcal": 400,
+      "nutrients": "碳水化合物 99.9g",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "尽量少吃",
+      "preparation": "少加糖，警惕隐形糖",
+      "benefit": "调味",
+      "caution": "糖友避免；肥胖者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-082",
+      "name": "蜂蜜",
+      "pinyin": "fengmi",
+      "initials": "fm",
+      "category": "调味品",
+      "kcal": 321,
+      "nutrients": "碳水化合物 75.6g",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "尽量少吃",
+      "preparation": "温水冲服也不降糖",
+      "benefit": "天然甜味剂",
+      "caution": "糖友不宜；1 岁内婴儿禁食",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-083",
+      "name": "含糖饮料",
+      "pinyin": "hantangyinliao",
+      "initials": "htyl",
+      "category": "饮品",
+      "kcal": 43,
+      "nutrients": "每 500ml 约含糖 50g",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "尽量不喝",
+      "preparation": "用白开水、淡茶替代",
+      "benefit": "解渴",
+      "caution": "糖友、肥胖、痛风者避免",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-084",
+      "name": "啤酒",
+      "pinyin": "pijiu",
+      "initials": "pj",
+      "category": "饮品",
+      "kcal": 43,
+      "nutrients": "酒精 3.6g/100ml，嘌呤较高",
+      "tags": [],
+      "serving": "痛风、脂肪肝者不喝",
+      "preparation": "—",
+      "benefit": "含酒精饮品",
+      "caution": "痛风、服二甲双胍/磺脲类/阿司匹林者避免",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-085",
+      "name": "浓肉汤",
+      "pinyin": "nongroutang",
+      "initials": "nrt",
+      "category": "饮品",
+      "kcal": 60,
+      "nutrients": "嘌呤和钠较高",
+      "tags": [
+        "HIGH_PURINE",
+        "HIGH_NA"
+      ],
+      "serving": "痛风者不喝",
+      "preparation": "吃肉不喝汤",
+      "benefit": "传统滋补",
+      "caution": "高尿酸、痛风、高血压者避免",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-086",
+      "name": "白开水",
+      "pinyin": "baikaishui",
+      "initials": "bks",
+      "category": "饮品",
+      "kcal": 0,
+      "nutrients": "—",
+      "tags": [],
+      "serving": "每天 1500~1700ml，尿酸高者遵医嘱可更多",
+      "preparation": "少量多次饮用",
+      "benefit": "最好的补水方式",
+      "caution": "心衰、肾病限水者遵医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-087",
+      "name": "淡茶",
+      "pinyin": "dancha",
+      "initials": "dc",
+      "category": "饮品",
+      "kcal": 0,
+      "nutrients": "含茶多酚和咖啡因",
+      "tags": [],
+      "serving": "适量，不喝浓茶",
+      "preparation": "白天饮用，睡前少喝",
+      "benefit": "补水同时摄入茶多酚",
+      "caution": "缺铁性贫血者不随餐喝浓茶；服铁剂间隔",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-088",
+      "name": "咖啡（无糖）",
+      "pinyin": "kafei",
+      "initials": "kf",
+      "category": "饮品",
+      "kcal": 2,
+      "nutrients": "咖啡因约 40mg/100ml",
+      "tags": [],
+      "serving": "每天 1~2 杯，不加糖和奶精",
+      "preparation": "黑咖啡或加少量牛奶",
+      "benefit": "提神",
+      "caution": "骨质疏松者适量；胃病者不空腹喝",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-089",
+      "name": "黑米",
+      "pinyin": "heimi",
+      "initials": "hm",
+      "category": "谷薯",
+      "kcal": 341,
+      "nutrients": "碳水化合物 72g，膳食纤维 3.9g",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FIBER"
+      ],
+      "serving": "占主食 1/3~1/2",
+      "preparation": "与白米同煮",
+      "benefit": "全谷物，含花青素和膳食纤维",
+      "caution": "需提前浸泡",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-090",
+      "name": "紫米",
+      "pinyin": "zimi",
+      "initials": "zm",
+      "category": "谷薯",
+      "kcal": 343,
+      "nutrients": "碳水化合物 70g，膳食纤维 4g",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "占主食 1/3",
+      "preparation": "与大米同煮",
+      "benefit": "全谷物杂粮",
+      "caution": "消化弱少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-091",
+      "name": "小米面",
+      "pinyin": "xiaomimian",
+      "initials": "xmm",
+      "category": "谷薯",
+      "kcal": 357,
+      "nutrients": "碳水化合物 73g，蛋白质 9g",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 50g",
+      "preparation": "蒸窝头、摊煎饼",
+      "benefit": "杂粮主食",
+      "caution": "糖友注意总量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-092",
+      "name": "高粱米",
+      "pinyin": "gaoliangmi",
+      "initials": "glm",
+      "category": "谷薯",
+      "kcal": 351,
+      "nutrients": "碳水化合物 74g，膳食纤维 4.3g",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 30~50g",
+      "preparation": "煮粥或蒸饭",
+      "benefit": "粗粮",
+      "caution": "不易消化，老人少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-093",
+      "name": "薏米",
+      "pinyin": "yimi",
+      "initials": "ym",
+      "category": "谷薯",
+      "kcal": 357,
+      "nutrients": "碳水化合物 71g，蛋白质 12g",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 30g",
+      "preparation": "煮粥、煲汤",
+      "benefit": "杂粮",
+      "caution": "孕妇慎用；不能替代药物",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-094",
+      "name": "大麦",
+      "pinyin": "damai",
+      "initials": "dm",
+      "category": "谷薯",
+      "kcal": 307,
+      "nutrients": "碳水化合物 63g，膳食纤维 9.9g",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 30~50g",
+      "preparation": "煮粥或替代部分米饭",
+      "benefit": "富含 β-葡聚糖",
+      "caution": "胃胀者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-095",
+      "name": "藜麦",
+      "pinyin": "limai",
+      "initials": "lm",
+      "category": "谷薯",
+      "kcal": 368,
+      "nutrients": "蛋白质 14g，膳食纤维 7g",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 30~50g",
+      "preparation": "与大米同煮",
+      "benefit": "优质蛋白的杂粮",
+      "caution": "价格较高",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-096",
+      "name": "玉米面",
+      "pinyin": "yumimian",
+      "initials": "ymm",
+      "category": "谷薯",
+      "kcal": 341,
+      "nutrients": "碳水化合物 73g，膳食纤维 5.6g",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 50g",
+      "preparation": "蒸窝头、煮粥",
+      "benefit": "粗粮主食",
+      "caution": "糖友控制量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-097",
+      "name": "荞麦米",
+      "pinyin": "qiaomaimi",
+      "initials": "qmm",
+      "category": "谷薯",
+      "kcal": 337,
+      "nutrients": "碳水化合物 70g，膳食纤维 6g",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 30~50g",
+      "preparation": "与米同煮",
+      "benefit": "低 GI 杂粮",
+      "caution": "胃寒者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-098",
+      "name": "杂豆饭",
+      "pinyin": "zadoufan",
+      "initials": "zdf",
+      "category": "谷薯",
+      "kcal": 330,
+      "nutrients": "碳水化合物 60g，蛋白质 12g，膳食纤维 8g",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FIBER",
+        "HIGH_K"
+      ],
+      "serving": "替换 1/3 主食",
+      "preparation": "红豆绿豆等与米同煮",
+      "benefit": "粗细搭配",
+      "caution": "高钾风险者遵医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-099",
+      "name": "年糕",
+      "pinyin": "niangao",
+      "initials": "ng",
+      "category": "谷薯",
+      "kcal": 154,
+      "nutrients": "碳水化合物 34g",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "蒸煮，少油炸",
+      "benefit": "节日食物",
+      "caution": "升糖快、不易消化，糖友和老人少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-100",
+      "name": "糯米",
+      "pinyin": "nuomi",
+      "initials": "nm",
+      "category": "谷薯",
+      "kcal": 348,
+      "nutrients": "碳水化合物 78g",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "少量",
+      "preparation": "包粽子、煮粥",
+      "benefit": "黏性主食",
+      "caution": "升糖快，老人和糖友少食",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-101",
+      "name": "米粉（干）",
+      "pinyin": "mifen",
+      "initials": "mf",
+      "category": "谷薯",
+      "kcal": 349,
+      "nutrients": "碳水化合物 80g",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "每次 50~75g 干重",
+      "preparation": "煮粉配蔬菜和蛋白",
+      "benefit": "方便主食",
+      "caution": "升糖较快，搭配蔬菜",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-102",
+      "name": "油条",
+      "pinyin": "youtiao",
+      "initials": "yt",
+      "category": "谷薯",
+      "kcal": 386,
+      "nutrients": "脂肪 17.6g，碳水化合物 51g",
+      "tags": [
+        "HIGH_FAT",
+        "HIGH_GI"
+      ],
+      "serving": "尽量少吃",
+      "preparation": "油炸食品",
+      "benefit": "高油高能量",
+      "caution": "高血脂、肥胖者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-103",
+      "name": "白粥",
+      "pinyin": "baizhou",
+      "initials": "bz",
+      "category": "谷薯",
+      "kcal": 46,
+      "nutrients": "碳水化合物 9.9g",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "一小碗，搭配蛋白和蔬菜",
+      "preparation": "大米熬粥",
+      "benefit": "易消化",
+      "caution": "升糖很快，糖友不单独喝白粥",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-104",
+      "name": "窝头",
+      "pinyin": "wotou",
+      "initials": "wt",
+      "category": "谷薯",
+      "kcal": 228,
+      "nutrients": "碳水化合物 45g，膳食纤维 4g",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 1 个",
+      "preparation": "玉米面或杂粮面蒸制",
+      "benefit": "粗粮主食",
+      "caution": "搭配蔬菜和蛋白",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-105",
+      "name": "土豆粉",
+      "pinyin": "tudoufen",
+      "initials": "tdf",
+      "category": "谷薯",
+      "kcal": 338,
+      "nutrients": "碳水化合物 83g",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "少量",
+      "preparation": "煮粉",
+      "benefit": "主食替代",
+      "caution": "升糖快",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-106",
+      "name": "山药豆",
+      "pinyin": "shanyaodou",
+      "initials": "syd",
+      "category": "谷薯",
+      "kcal": 63,
+      "nutrients": "碳水化合物 14g，钾 300mg",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "蒸煮",
+      "benefit": "薯类",
+      "caution": "计入主食",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-107",
+      "name": "芋头",
+      "pinyin": "yutou",
+      "initials": "yt",
+      "category": "谷薯",
+      "kcal": 81,
+      "nutrients": "碳水化合物 18g，钾 378mg",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 80~100g，替代主食",
+      "preparation": "蒸煮，少蘸糖",
+      "benefit": "高钾薯类",
+      "caution": "高钾风险者遵医嘱；计入主食",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-108",
+      "name": "藕粉",
+      "pinyin": "oufen",
+      "initials": "of",
+      "category": "谷薯",
+      "kcal": 373,
+      "nutrients": "碳水化合物 93g",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "每次 15~20g",
+      "preparation": "开水冲调",
+      "benefit": "易消化",
+      "caution": "升糖快，糖友少喝",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-109",
+      "name": "生菜",
+      "pinyin": "shengcai",
+      "initials": "sc",
+      "category": "蔬菜",
+      "kcal": 15,
+      "nutrients": "钾 170mg，膳食纤维 0.7g",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100~200g",
+      "preparation": "白灼、清炒、夹馍",
+      "benefit": "低能量绿叶菜",
+      "caution": "彻底洗净",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-110",
+      "name": "茼蒿",
+      "pinyin": "tonghao",
+      "initials": "th",
+      "category": "蔬菜",
+      "kcal": 21,
+      "nutrients": "钾 220mg，胡萝卜素丰富",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100~150g",
+      "preparation": "清炒、涮煮",
+      "benefit": "深绿色蔬菜",
+      "caution": "含钾较高",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-111",
+      "name": "韭菜",
+      "pinyin": "jiucai",
+      "initials": "jc",
+      "category": "蔬菜",
+      "kcal": 26,
+      "nutrients": "钾 247mg，膳食纤维 1.4g",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "清炒、做馅",
+      "benefit": "含膳食纤维",
+      "caution": "胃肠不适者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-112",
+      "name": "白菜",
+      "pinyin": "baicai",
+      "initials": "bc",
+      "category": "蔬菜",
+      "kcal": 17,
+      "nutrients": "钾 130mg，维生素 C 28mg",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100~200g",
+      "preparation": "炖煮、清炒",
+      "benefit": "清淡易消化",
+      "caution": "无特殊禁忌",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-113",
+      "name": "圆白菜（卷心菜）",
+      "pinyin": "yuonbaicai",
+      "initials": "ybc",
+      "category": "蔬菜",
+      "kcal": 22,
+      "nutrients": "钾 124mg，维生素 C 40mg",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100~200g",
+      "preparation": "清炒、凉拌",
+      "benefit": "十字花科蔬菜",
+      "caution": "腹胀者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-114",
+      "name": "菜花",
+      "pinyin": "caihua",
+      "initials": "ch",
+      "category": "蔬菜",
+      "kcal": 24,
+      "nutrients": "钾 200mg，维生素 C 61mg",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100~150g",
+      "preparation": "焯水后清炒",
+      "benefit": "低能量蔬菜",
+      "caution": "无特殊禁忌",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-115",
+      "name": "莴笋",
+      "pinyin": "wosun",
+      "initials": "ws",
+      "category": "蔬菜",
+      "kcal": 15,
+      "nutrients": "钾 212mg，膳食纤维 0.6g",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次 100~150g",
+      "preparation": "清炒、凉拌",
+      "benefit": "清爽蔬菜",
+      "caution": "高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-116",
+      "name": "芦笋",
+      "pinyin": "lusun",
+      "initials": "ls",
+      "category": "蔬菜",
+      "kcal": 19,
+      "nutrients": "钾 213mg，叶酸较多",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次 100g",
+      "preparation": "白灼、清炒",
+      "benefit": "低能量蔬菜",
+      "caution": "痛风急性期适量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-117",
+      "name": "空心菜",
+      "pinyin": "kongxincai",
+      "initials": "kxc",
+      "category": "蔬菜",
+      "kcal": 23,
+      "nutrients": "钾 243mg，维生素 K 丰富",
+      "tags": [
+        "HIGH_K",
+        "HIGH_VITK",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100~150g",
+      "preparation": "蒜蓉清炒",
+      "benefit": "绿叶菜",
+      "caution": "服华法林者保持稳定",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-118",
+      "name": "苋菜",
+      "pinyin": "xiancai",
+      "initials": "xc",
+      "category": "蔬菜",
+      "kcal": 25,
+      "nutrients": "钾 207mg，钙 187mg",
+      "tags": [
+        "HIGH_K",
+        "HIGH_CA",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100g",
+      "preparation": "焯水后炒",
+      "benefit": "钙含量较高的绿叶菜",
+      "caution": "肾结石者焯水",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-119",
+      "name": "豌豆苗",
+      "pinyin": "wandoumiao",
+      "initials": "wdm",
+      "category": "蔬菜",
+      "kcal": 34,
+      "nutrients": "钾 222mg，维生素 C 67mg",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100g",
+      "preparation": "清炒、煮汤",
+      "benefit": "嫩芽蔬菜",
+      "caution": "无特殊禁忌",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-120",
+      "name": "西洋菜",
+      "pinyin": "xiyangcai",
+      "initials": "xyc",
+      "category": "蔬菜",
+      "kcal": 11,
+      "nutrients": "钾 330mg，维生素 K 丰富",
+      "tags": [
+        "HIGH_K",
+        "HIGH_VITK"
+      ],
+      "serving": "每次 100g",
+      "preparation": "煮汤、清炒",
+      "benefit": "绿叶蔬菜",
+      "caution": "服华法林者保持稳定",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-121",
+      "name": "芥蓝",
+      "pinyin": "jielan",
+      "initials": "jl",
+      "category": "蔬菜",
+      "kcal": 22,
+      "nutrients": "钙 128mg，钾 290mg，维生素 C 76mg",
+      "tags": [
+        "HIGH_CA",
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100~150g",
+      "preparation": "白灼、清炒",
+      "benefit": "富钙绿叶菜",
+      "caution": "服华法林者保持稳定",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-122",
+      "name": "芥菜",
+      "pinyin": "jieca",
+      "initials": "jc",
+      "category": "蔬菜",
+      "kcal": 24,
+      "nutrients": "钾 280mg，钙 100mg",
+      "tags": [
+        "HIGH_K",
+        "HIGH_CA"
+      ],
+      "serving": "每次 100g",
+      "preparation": "清炒、煮汤",
+      "benefit": "十字花科绿叶菜",
+      "caution": "腌芥菜含盐高，高血压者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-123",
+      "name": "萝卜",
+      "pinyin": "luobo",
+      "initials": "lb",
+      "category": "蔬菜",
+      "kcal": 16,
+      "nutrients": "钾 173mg，维生素 C 21mg",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次 100~200g",
+      "preparation": "炖汤、凉拌",
+      "benefit": "低能量蔬菜",
+      "caution": "服人参等补品时的说法缺证据，无需刻意忌口",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-124",
+      "name": "胡萝卜缨",
+      "pinyin": "huluoboying",
+      "initials": "hlby",
+      "category": "蔬菜",
+      "kcal": 31,
+      "nutrients": "钾 190mg，钙 350mg",
+      "tags": [
+        "HIGH_K",
+        "HIGH_CA"
+      ],
+      "serving": "每次 100g",
+      "preparation": "焯拌、蒸菜",
+      "benefit": "含钙较高的菜叶",
+      "caution": "草酸较高，焯水",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-125",
+      "name": "南瓜",
+      "pinyin": "nangua",
+      "initials": "ng",
+      "category": "蔬菜",
+      "kcal": 23,
+      "nutrients": "碳水化合物 5.3g，钾 145mg，胡萝卜素丰富",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次 100~200g",
+      "preparation": "蒸食、煮粥",
+      "benefit": "含胡萝卜素",
+      "caution": "糖友作为主食的一部分计入",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-126",
+      "name": "丝瓜",
+      "pinyin": "sigua",
+      "initials": "sg",
+      "category": "蔬菜",
+      "kcal": 20,
+      "nutrients": "钾 115mg，维生素 C 5mg",
+      "tags": [],
+      "serving": "每次 100~200g",
+      "preparation": "清炒、煮汤",
+      "benefit": "低能量瓜类",
+      "caution": "无特殊禁忌",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-127",
+      "name": "西葫芦",
+      "pinyin": "xihulu",
+      "initials": "xhl",
+      "category": "蔬菜",
+      "kcal": 19,
+      "nutrients": "钾 92mg，维生素 C 6mg",
+      "tags": [],
+      "serving": "每次 100~200g",
+      "preparation": "清炒、做馅",
+      "benefit": "低能量蔬菜",
+      "caution": "无特殊禁忌",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-128",
+      "name": "冬瓜皮",
+      "pinyin": "dongguapi",
+      "initials": "dgp",
+      "category": "蔬菜",
+      "kcal": 10,
+      "nutrients": "钾 80mg",
+      "tags": [],
+      "serving": "煮水或煲汤少量",
+      "preparation": "煲汤",
+      "benefit": "传统食材",
+      "caution": "不能代替利尿药",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-129",
+      "name": "佛手瓜",
+      "pinyin": "foshougua",
+      "initials": "fsg",
+      "category": "蔬菜",
+      "kcal": 16,
+      "nutrients": "钾 126mg，膳食纤维 1.2g",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100~150g",
+      "preparation": "清炒、凉拌",
+      "benefit": "低能量瓜类",
+      "caution": "无特殊禁忌",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-130",
+      "name": "秋葵",
+      "pinyin": "qiukui",
+      "initials": "qk",
+      "category": "蔬菜",
+      "kcal": 25,
+      "nutrients": "钾 299mg，膳食纤维 3.9g",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100g",
+      "preparation": "白灼、清炒",
+      "benefit": "膳食纤维较丰富",
+      "caution": "高钾风险者遵医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-131",
+      "name": "四季豆",
+      "pinyin": "sijidou",
+      "initials": "sjd",
+      "category": "蔬菜",
+      "kcal": 31,
+      "nutrients": "钾 123mg，膳食纤维 1.5g",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100~150g",
+      "preparation": "充分加热炒熟",
+      "benefit": "豆类蔬菜",
+      "caution": "必须炒熟，避免中毒",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-132",
+      "name": "扁豆",
+      "pinyin": "biandou",
+      "initials": "bd",
+      "category": "蔬菜",
+      "kcal": 37,
+      "nutrients": "钾 178mg，蛋白质 2.7g",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100g",
+      "preparation": "充分加热煮熟",
+      "benefit": "豆类蔬菜",
+      "caution": "必须熟透",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-133",
+      "name": "豌豆",
+      "pinyin": "wandou",
+      "initials": "wd",
+      "category": "蔬菜",
+      "kcal": 111,
+      "nutrients": "碳水化合物 21g，蛋白质 7g，钾 332mg",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "煮食或炒菜",
+      "benefit": "淀粉类蔬菜，含植物蛋白",
+      "caution": "糖友计入主食；高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-134",
+      "name": "毛豆",
+      "pinyin": "maodou",
+      "initials": "md",
+      "category": "蔬菜",
+      "kcal": 131,
+      "nutrients": "蛋白质 13g，钾 478mg，膳食纤维 4g",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER",
+        "HIGH_PURINE"
+      ],
+      "serving": "每次 50~75g",
+      "preparation": "水煮少盐",
+      "benefit": "植物蛋白丰富",
+      "caution": "痛风急性期和高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-135",
+      "name": "荷兰豆",
+      "pinyin": "helandou",
+      "initials": "hld",
+      "category": "蔬菜",
+      "kcal": 30,
+      "nutrients": "钾 116mg，膳食纤维 1.4g",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100g",
+      "preparation": "清炒",
+      "benefit": "豆类蔬菜",
+      "caution": "炒熟食用",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-136",
+      "name": "蒜薹",
+      "pinyin": "suantai",
+      "initials": "st",
+      "category": "蔬菜",
+      "kcal": 61,
+      "nutrients": "钾 161mg，膳食纤维 2.5g",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "炒食",
+      "benefit": "含膳食纤维",
+      "caution": "胃肠敏感者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-137",
+      "name": "洋葱",
+      "pinyin": "yangcong",
+      "initials": "yc",
+      "category": "蔬菜",
+      "kcal": 40,
+      "nutrients": "钾 147mg，含硫化合物",
+      "tags": [],
+      "serving": "每次 50~100g",
+      "preparation": "清炒、凉拌",
+      "benefit": "常见调味蔬菜",
+      "caution": "胃肠不适者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-138",
+      "name": "大蒜",
+      "pinyin": "dasuan",
+      "initials": "ds",
+      "category": "蔬菜",
+      "kcal": 128,
+      "nutrients": "钾 302mg，大蒜素前体",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次 1~3 瓣作调味",
+      "preparation": "拍碎生食或炒菜",
+      "benefit": "调味蔬菜",
+      "caution": "胃病者少量；不能代替抗菌药",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-139",
+      "name": "生姜",
+      "pinyin": "shengjiang",
+      "initials": "sj",
+      "category": "蔬菜",
+      "kcal": 46,
+      "nutrients": "钾 295mg",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次 2~3 片作调味",
+      "preparation": "去腥提味",
+      "benefit": "调味",
+      "caution": "服抗凝药者无需刻意避免，但不宜大量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-140",
+      "name": "大葱",
+      "pinyin": "dacong",
+      "initials": "dc",
+      "category": "蔬菜",
+      "kcal": 30,
+      "nutrients": "钾 144mg",
+      "tags": [],
+      "serving": "每次少量作调味",
+      "preparation": "炒菜、蘸酱少用",
+      "benefit": "调味",
+      "caution": "无特殊禁忌",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-141",
+      "name": "竹笋",
+      "pinyin": "zhusun",
+      "initials": "zs",
+      "category": "蔬菜",
+      "kcal": 23,
+      "nutrients": "膳食纤维 2.8g，钾 389mg",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100g",
+      "preparation": "焯水后炒",
+      "benefit": "低能量高纤维",
+      "caution": "胃肠病者少吃；高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-142",
+      "name": "芦笋尖",
+      "pinyin": "lusunjian",
+      "initials": "lsj",
+      "category": "蔬菜",
+      "kcal": 22,
+      "nutrients": "钾 220mg，叶酸较多",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "白灼",
+      "benefit": "低能量蔬菜",
+      "caution": "痛风急性期适量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-143",
+      "name": "黄豆芽",
+      "pinyin": "huangdouya",
+      "initials": "hdy",
+      "category": "蔬菜",
+      "kcal": 44,
+      "nutrients": "钾 160mg，蛋白质 4.5g",
+      "tags": [
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100g",
+      "preparation": "炒熟食用",
+      "benefit": "豆类芽菜",
+      "caution": "充分加热",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-144",
+      "name": "金针菇",
+      "pinyin": "jinzhengu",
+      "initials": "jzg",
+      "category": "蔬菜",
+      "kcal": 32,
+      "nutrients": "钾 195mg，膳食纤维 2.7g",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "煮汤、涮煮，充分加热",
+      "benefit": "菌菇类",
+      "caution": "痛风急性期适量；高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-145",
+      "name": "杏鲍菇",
+      "pinyin": "xingbaogu",
+      "initials": "xbg",
+      "category": "蔬菜",
+      "kcal": 35,
+      "nutrients": "钾 242mg，膳食纤维 2.1g",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "清炒、烤制",
+      "benefit": "菌菇类",
+      "caution": "高钾风险者遵医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-146",
+      "name": "平菇",
+      "pinyin": "pinggu",
+      "initials": "pg",
+      "category": "蔬菜",
+      "kcal": 24,
+      "nutrients": "钾 258mg，膳食纤维 2.3g",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100g",
+      "preparation": "炖煮、清炒",
+      "benefit": "菌菇类",
+      "caution": "高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-147",
+      "name": "猴头菇",
+      "pinyin": "houtougu",
+      "initials": "htg",
+      "category": "蔬菜",
+      "kcal": 21,
+      "nutrients": "钾 200mg，膳食纤维 2.8g",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "炖汤",
+      "benefit": "菌菇类",
+      "caution": "高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-148",
+      "name": "银耳",
+      "pinyin": "yiner",
+      "initials": "ye",
+      "category": "蔬菜",
+      "kcal": 261,
+      "nutrients": "干品膳食纤维 30g，钾 1588mg",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "干品 5~10g",
+      "preparation": "泡发后煮汤，不加或少加糖",
+      "benefit": "菌藻类",
+      "caution": "高钾风险者遵医嘱；不吃变质泡发银耳",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-149",
+      "name": "紫菜（干）",
+      "pinyin": "zicai",
+      "initials": "zc",
+      "category": "蔬菜",
+      "kcal": 207,
+      "nutrients": "碘和钾丰富，钠也较高",
+      "tags": [
+        "HIGH_K",
+        "HIGH_NA"
+      ],
+      "serving": "干品每次 2~3g",
+      "preparation": "煮汤，少放盐",
+      "benefit": "海藻类",
+      "caution": "甲亢患者遵医嘱；高血压者注意钠",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-150",
+      "name": "上海青苗",
+      "pinyin": "shanghaiqingmiao",
+      "initials": "shqm",
+      "category": "蔬菜",
+      "kcal": 15,
+      "nutrients": "钾 180mg，钙 50mg",
+      "tags": [
+        "HIGH_K",
+        "HIGH_CA"
+      ],
+      "serving": "每次 100~200g",
+      "preparation": "清炒",
+      "benefit": "绿叶菜",
+      "caution": "服华法林者保持稳定",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-151",
+      "name": "荠菜",
+      "pinyin": "jicai",
+      "initials": "jc",
+      "category": "蔬菜",
+      "kcal": 27,
+      "nutrients": "钙 294mg，钾 280mg",
+      "tags": [
+        "HIGH_CA",
+        "HIGH_K"
+      ],
+      "serving": "每次 100g",
+      "preparation": "焯水后做馅或炒食",
+      "benefit": "含钙较高的野菜",
+      "caution": "草酸较高，焯水；高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-152",
+      "name": "香椿",
+      "pinyin": "xiangchun",
+      "initials": "xc",
+      "category": "蔬菜",
+      "kcal": 47,
+      "nutrients": "钾 172mg，胡萝卜素丰富",
+      "tags": [],
+      "serving": "每次 50g",
+      "preparation": "焯水后炒蛋或拌食",
+      "benefit": "时令蔬菜",
+      "caution": "亚硝酸盐较高，必须焯水且少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-153",
+      "name": "莲藕",
+      "pinyin": "lianou",
+      "initials": "lo",
+      "category": "蔬菜",
+      "kcal": 73,
+      "nutrients": "碳水化合物 16.4g，钾 243mg",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "每次 100g，计入部分主食",
+      "preparation": "炖汤、凉拌",
+      "benefit": "淀粉较高的蔬菜",
+      "caution": "糖友计入主食",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-154",
+      "name": "荸荠",
+      "pinyin": "biji",
+      "initials": "bj",
+      "category": "蔬菜",
+      "kcal": 61,
+      "nutrients": "碳水化合物 14g，钾 306mg",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "煮熟食用",
+      "benefit": "薯类蔬菜",
+      "caution": "生吃不洁，需洗净煮熟",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-155",
+      "name": "百合（鲜）",
+      "pinyin": "baihe",
+      "initials": "bh",
+      "category": "蔬菜",
+      "kcal": 166,
+      "nutrients": "碳水化合物 38g，钾 510mg",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次 30~50g",
+      "preparation": "煮粥、炒食",
+      "benefit": "传统食养食材",
+      "caution": "高钾风险者注意；不能替代安眠药",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-156",
+      "name": "菱角",
+      "pinyin": "lingjiao",
+      "initials": "lj",
+      "category": "蔬菜",
+      "kcal": 98,
+      "nutrients": "碳水化合物 21g，钾 437mg",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "煮熟食用",
+      "benefit": "淀粉类",
+      "caution": "高钾风险者遵医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-157",
+      "name": "黄花菜（干）",
+      "pinyin": "huanghuacai",
+      "initials": "hhc",
+      "category": "蔬菜",
+      "kcal": 199,
+      "nutrients": "钾 610mg，膳食纤维 7g",
+      "tags": [
+        "HIGH_K",
+        "HIGH_FIBER"
+      ],
+      "serving": "干品每次 10~20g",
+      "preparation": "充分泡发并煮熟",
+      "benefit": "干制蔬菜",
+      "caution": "鲜黄花菜有毒，需充分处理",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-158",
+      "name": "榨菜",
+      "pinyin": "zhacai",
+      "initials": "zc",
+      "category": "蔬菜",
+      "kcal": 29,
+      "nutrients": "钠 4252mg/100g",
+      "tags": [
+        "HIGH_NA"
+      ],
+      "serving": "尽量少吃",
+      "preparation": "腌制食品",
+      "benefit": "高盐",
+      "caution": "高血压、肾病者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-159",
+      "name": "酸菜",
+      "pinyin": "suancai",
+      "initials": "sc",
+      "category": "蔬菜",
+      "kcal": 16,
+      "nutrients": "钠含量高",
+      "tags": [
+        "HIGH_NA"
+      ],
+      "serving": "尽量少吃",
+      "preparation": "腌制食品",
+      "benefit": "高盐",
+      "caution": "高血压、肾病者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-160",
+      "name": "腌黄瓜",
+      "pinyin": "yanguanggua",
+      "initials": "yhg",
+      "category": "蔬菜",
+      "kcal": 12,
+      "nutrients": "钠含量高",
+      "tags": [
+        "HIGH_NA"
+      ],
+      "serving": "尽量少吃",
+      "preparation": "腌制食品",
+      "benefit": "高盐",
+      "caution": "高血压、肾病者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-161",
+      "name": "香蕉（大）",
+      "pinyin": "xiangjiao",
+      "initials": "xj",
+      "category": "水果",
+      "kcal": 93,
+      "nutrients": "钾 256mg，碳水化合物 22g",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每次半根",
+      "preparation": "直接食用",
+      "benefit": "富含钾",
+      "caution": "肾功能不全者遵医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-162",
+      "name": "柑橘",
+      "pinyin": "ganju",
+      "initials": "gj",
+      "category": "水果",
+      "kcal": 44,
+      "nutrients": "维生素 C 28mg，钾 154mg",
+      "tags": [
+        "LOW_GI",
+        "HIGH_K"
+      ],
+      "serving": "每天 1~2 个",
+      "preparation": "直接吃果肉",
+      "benefit": "低 GI 水果",
+      "caution": "高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-163",
+      "name": "芦柑",
+      "pinyin": "lugan",
+      "initials": "lg",
+      "category": "水果",
+      "kcal": 43,
+      "nutrients": "钾 154mg，胡萝卜素较高",
+      "tags": [
+        "LOW_GI",
+        "HIGH_K"
+      ],
+      "serving": "每天 1 个",
+      "preparation": "直接食用",
+      "benefit": "柑橘类水果",
+      "caution": "高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-164",
+      "name": "砂糖橘",
+      "pinyin": "shatangju",
+      "initials": "stj",
+      "category": "水果",
+      "kcal": 42,
+      "nutrients": "碳水化合物 10.5g，钾 150mg",
+      "tags": [
+        "HIGH_GI",
+        "HIGH_K"
+      ],
+      "serving": "每次 2~3 个",
+      "preparation": "直接食用",
+      "benefit": "含糖较高的柑橘",
+      "caution": "糖友少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-165",
+      "name": "柠檬",
+      "pinyin": "ningmeng",
+      "initials": "nm",
+      "category": "水果",
+      "kcal": 37,
+      "nutrients": "维生素 C 22mg，钾 209mg",
+      "tags": [
+        "LOW_GI",
+        "HIGH_K"
+      ],
+      "serving": "泡水 1~2 片",
+      "preparation": "泡水不加糖",
+      "benefit": "调味水果",
+      "caution": "胃酸多者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-166",
+      "name": "桃子",
+      "pinyin": "taozi",
+      "initials": "tz",
+      "category": "水果",
+      "kcal": 42,
+      "nutrients": "钾 166mg，膳食纤维 1.3g",
+      "tags": [
+        "LOW_GI",
+        "HIGH_K"
+      ],
+      "serving": "每天 1 个",
+      "preparation": "洗净直接吃",
+      "benefit": "低 GI 水果",
+      "caution": "高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-167",
+      "name": "油桃",
+      "pinyin": "youtao",
+      "initials": "yt",
+      "category": "水果",
+      "kcal": 44,
+      "nutrients": "钾 170mg",
+      "tags": [
+        "LOW_GI",
+        "HIGH_K"
+      ],
+      "serving": "每天 1 个",
+      "preparation": "直接食用",
+      "benefit": "低 GI 水果",
+      "caution": "高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-168",
+      "name": "李子",
+      "pinyin": "lizi",
+      "initials": "lz",
+      "category": "水果",
+      "kcal": 38,
+      "nutrients": "钾 144mg，膳食纤维 0.9g",
+      "tags": [
+        "LOW_GI"
+      ],
+      "serving": "每次 2~3 个",
+      "preparation": "洗净食用",
+      "benefit": "低能量水果",
+      "caution": "胃酸多者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-169",
+      "name": "杏",
+      "pinyin": "xing",
+      "initials": "x",
+      "category": "水果",
+      "kcal": 38,
+      "nutrients": "钾 226mg，胡萝卜素丰富",
+      "tags": [
+        "LOW_GI",
+        "HIGH_K"
+      ],
+      "serving": "每次 2~3 个",
+      "preparation": "直接食用",
+      "benefit": "低 GI 水果",
+      "caution": "苦杏仁有毒不可吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-170",
+      "name": "葡萄",
+      "pinyin": "putao",
+      "initials": "pt",
+      "category": "水果",
+      "kcal": 45,
+      "nutrients": "钾 127mg，碳水化合物 10.3g",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "每次 10 颗左右",
+      "preparation": "洗净食用",
+      "benefit": "含糖水果",
+      "caution": "糖友少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-171",
+      "name": "提子",
+      "pinyin": "tizi",
+      "initials": "tz",
+      "category": "水果",
+      "kcal": 54,
+      "nutrients": "钾 130mg，碳水化合物 13g",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "每次 8~10 颗",
+      "preparation": "洗净食用",
+      "benefit": "含糖较高",
+      "caution": "糖友少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-172",
+      "name": "西瓜皮",
+      "pinyin": "xiguapi",
+      "initials": "xgp",
+      "category": "水果",
+      "kcal": 25,
+      "nutrients": "钾 100mg",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "炒食或煮汤少量",
+      "preparation": "去外皮后炒食",
+      "benefit": "传统食材",
+      "caution": "不能代替药物",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-173",
+      "name": "哈密瓜",
+      "pinyin": "hamigua",
+      "initials": "hmg",
+      "category": "水果",
+      "kcal": 34,
+      "nutrients": "钾 190mg，碳水化合物 7.9g",
+      "tags": [
+        "HIGH_GI",
+        "HIGH_K"
+      ],
+      "serving": "每次 1 小块（约 150g）",
+      "preparation": "直接食用",
+      "benefit": "瓜类水果",
+      "caution": "糖友少量；高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-174",
+      "name": "甜瓜",
+      "pinyin": "tiangua",
+      "initials": "tg",
+      "category": "水果",
+      "kcal": 26,
+      "nutrients": "钾 139mg，碳水化合物 6.2g",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "每次 1 小块",
+      "preparation": "直接食用",
+      "benefit": "低能量瓜果",
+      "caution": "糖友少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-175",
+      "name": "菠萝",
+      "pinyin": "boluo",
+      "initials": "bl",
+      "category": "水果",
+      "kcal": 44,
+      "nutrients": "钾 113mg，维生素 C 18mg",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "每次 1~2 块",
+      "preparation": "盐水浸泡后少吃",
+      "benefit": "热带水果",
+      "caution": "糖友少量；过敏者不吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-176",
+      "name": "芒果",
+      "pinyin": "mangguo",
+      "initials": "mg",
+      "category": "水果",
+      "kcal": 35,
+      "nutrients": "胡萝卜素丰富，钾 168mg",
+      "tags": [
+        "HIGH_GI",
+        "HIGH_K"
+      ],
+      "serving": "每次半个小芒果",
+      "preparation": "直接食用",
+      "benefit": "胡萝卜素丰富",
+      "caution": "糖友少量；过敏者不吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-177",
+      "name": "木瓜",
+      "pinyin": "mugua",
+      "initials": "mg",
+      "category": "水果",
+      "kcal": 30,
+      "nutrients": "维生素 C 43mg，钾 182mg",
+      "tags": [
+        "LOW_GI",
+        "HIGH_K"
+      ],
+      "serving": "每次 1/4 个",
+      "preparation": "直接食用",
+      "benefit": "低 GI 水果",
+      "caution": "高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-178",
+      "name": "石榴",
+      "pinyin": "shiliu",
+      "initials": "sl",
+      "category": "水果",
+      "kcal": 72,
+      "nutrients": "钾 231mg，膳食纤维 4.8g",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FIBER",
+        "HIGH_K"
+      ],
+      "serving": "每次 半个",
+      "preparation": "剥籽直接吃",
+      "benefit": "含膳食纤维",
+      "caution": "高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-179",
+      "name": "柿子",
+      "pinyin": "shizi",
+      "initials": "sz",
+      "category": "水果",
+      "kcal": 74,
+      "nutrients": "碳水化合物 18.5g，钾 151mg",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "每次 半个至一个，不空腹吃",
+      "preparation": "熟透后食用，不连皮吃",
+      "benefit": "含糖较高",
+      "caution": "空腹大量吃可致胃结石；糖友少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-180",
+      "name": "山楂",
+      "pinyin": "shanzha",
+      "initials": "sz",
+      "category": "水果",
+      "kcal": 102,
+      "nutrients": "维生素 C 53mg，有机酸丰富",
+      "tags": [
+        "LOW_GI"
+      ],
+      "serving": "每次 2~3 个",
+      "preparation": "直接食用或煮水不加糖",
+      "benefit": "酸味水果",
+      "caution": "胃酸多者少量；不能替代降脂药",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-181",
+      "name": "桑葚",
+      "pinyin": "sangshen",
+      "initials": "ss",
+      "category": "水果",
+      "kcal": 57,
+      "nutrients": "钾 32mg，花青素丰富",
+      "tags": [
+        "LOW_GI"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "洗净食用",
+      "benefit": "浆果类",
+      "caution": "高钾风险者适量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-182",
+      "name": "无花果",
+      "pinyin": "wuhuaguo",
+      "initials": "whg",
+      "category": "水果",
+      "kcal": 65,
+      "nutrients": "膳食纤维 3g，钾 232mg，钙 67mg",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FIBER",
+        "HIGH_K",
+        "HIGH_CA"
+      ],
+      "serving": "每次 1~2 个",
+      "preparation": "直接食用",
+      "benefit": "含钙和纤维",
+      "caution": "糖友少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-183",
+      "name": "牛油果",
+      "pinyin": "niuyouguo",
+      "initials": "nyg",
+      "category": "水果",
+      "kcal": 171,
+      "nutrients": "脂肪 15g，钾 599mg，膳食纤维 6.7g",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FAT",
+        "HIGH_FIBER",
+        "HIGH_K"
+      ],
+      "serving": "每次 1/4 个",
+      "preparation": "直接食用",
+      "benefit": "不饱和脂肪丰富",
+      "caution": "能量高，肥胖和高钾风险者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-184",
+      "name": "百香果",
+      "pinyin": "baixiangguo",
+      "initials": "bxg",
+      "category": "水果",
+      "kcal": 97,
+      "nutrients": "钾 348mg，膳食纤维 10.4g",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FIBER",
+        "HIGH_K"
+      ],
+      "serving": "每次 1 个",
+      "preparation": "泡水不加糖或直接挖食",
+      "benefit": "含膳食纤维",
+      "caution": "高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-185",
+      "name": "榴莲",
+      "pinyin": "liulian",
+      "initials": "ll",
+      "category": "水果",
+      "kcal": 150,
+      "nutrients": "脂肪 3.3g，碳水化合物 28g，钾 436mg",
+      "tags": [
+        "HIGH_GI",
+        "HIGH_FAT",
+        "HIGH_K"
+      ],
+      "serving": "每次 1 小块",
+      "preparation": "直接食用",
+      "benefit": "高能量水果",
+      "caution": "肥胖、糖友、高钾风险者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-186",
+      "name": "椰子肉",
+      "pinyin": "yezirou",
+      "initials": "yzr",
+      "category": "水果",
+      "kcal": 354,
+      "nutrients": "脂肪 33g，钾 356mg",
+      "tags": [
+        "HIGH_FAT",
+        "HIGH_K"
+      ],
+      "serving": "每次 20~30g",
+      "preparation": "直接食用",
+      "benefit": "高脂肪水果",
+      "caution": "高血脂、肥胖者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-187",
+      "name": "甘蔗",
+      "pinyin": "ganzhe",
+      "initials": "gz",
+      "category": "水果",
+      "kcal": 64,
+      "nutrients": "碳水化合物 16g，钾 95mg",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "少量",
+      "preparation": "嚼汁，不喝甘蔗汁",
+      "benefit": "高糖",
+      "caution": "糖友避免；霉变甘蔗有毒",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-188",
+      "name": "青枣",
+      "pinyin": "qingzao",
+      "initials": "qz",
+      "category": "水果",
+      "kcal": 122,
+      "nutrients": "维生素 C 243mg，钾 375mg",
+      "tags": [
+        "HIGH_GI",
+        "HIGH_K"
+      ],
+      "serving": "每次 2~3 个",
+      "preparation": "洗净食用",
+      "benefit": "维生素 C 丰富",
+      "caution": "糖友少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-189",
+      "name": "葡萄干",
+      "pinyin": "putaogan",
+      "initials": "ptg",
+      "category": "水果",
+      "kcal": 344,
+      "nutrients": "碳水化合物 83g，钾 995mg",
+      "tags": [
+        "HIGH_GI",
+        "HIGH_K"
+      ],
+      "serving": "每次 10 粒以内",
+      "preparation": "直接食用或煮粥",
+      "benefit": "浓缩水果干",
+      "caution": "糖友和高钾风险者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-190",
+      "name": "红枣（干）",
+      "pinyin": "hongzao",
+      "initials": "hz",
+      "category": "水果",
+      "kcal": 276,
+      "nutrients": "碳水化合物 67g，钾 524mg",
+      "tags": [
+        "HIGH_GI",
+        "HIGH_K"
+      ],
+      "serving": "每次 2~3 颗",
+      "preparation": "直接食用或煮粥",
+      "benefit": "传统食材",
+      "caution": "糖友少量；不能代替补铁药",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-191",
+      "name": "枸杞",
+      "pinyin": "gouqi",
+      "initials": "gq",
+      "category": "水果",
+      "kcal": 258,
+      "nutrients": "胡萝卜素丰富，钾 434mg",
+      "tags": [
+        "HIGH_K"
+      ],
+      "serving": "每天 5~10g",
+      "preparation": "泡水或煮粥",
+      "benefit": "药食同源食材",
+      "caution": "正在服华法林者保持稳定；不能替代药物",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-192",
+      "name": "鸡腿肉",
+      "pinyin": "jituirou",
+      "initials": "jtr",
+      "category": "肉蛋奶",
+      "kcal": 181,
+      "nutrients": "蛋白质 16g，脂肪 13g",
+      "tags": [],
+      "serving": "每次 50~75g，去皮更好",
+      "preparation": "去皮炖煮或烤制",
+      "benefit": "优质蛋白",
+      "caution": "高血脂者去皮少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-193",
+      "name": "鸭肉",
+      "pinyin": "yarou",
+      "initials": "yr",
+      "category": "肉蛋奶",
+      "kcal": 240,
+      "nutrients": "蛋白质 15.5g，脂肪 19.7g",
+      "tags": [
+        "HIGH_FAT"
+      ],
+      "serving": "每次 50~75g，去皮",
+      "preparation": "炖汤去皮，少喝油汤",
+      "benefit": "优质蛋白",
+      "caution": "高血脂者去皮少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-194",
+      "name": "鹅肉",
+      "pinyin": "erou",
+      "initials": "er",
+      "category": "肉蛋奶",
+      "kcal": 251,
+      "nutrients": "蛋白质 17.9g，脂肪 19.9g",
+      "tags": [
+        "HIGH_FAT"
+      ],
+      "serving": "每次 50g",
+      "preparation": "炖煮",
+      "benefit": "优质蛋白",
+      "caution": "高血脂者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-195",
+      "name": "瘦猪肉",
+      "pinyin": "shouzhurou",
+      "initials": "szr",
+      "category": "肉蛋奶",
+      "kcal": 143,
+      "nutrients": "蛋白质 20.3g，脂肪 6.2g",
+      "tags": [],
+      "serving": "每餐 50~75g",
+      "preparation": "炖、煮、炒，少油炸",
+      "benefit": "优质蛋白和铁",
+      "caution": "痛风缓解期适量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-196",
+      "name": "里脊肉",
+      "pinyin": "lijirou",
+      "initials": "ljr",
+      "category": "肉蛋奶",
+      "kcal": 155,
+      "nutrients": "蛋白质 20g，脂肪 8g",
+      "tags": [],
+      "serving": "每餐 50~75g",
+      "preparation": "炒、煮，少油炸",
+      "benefit": "较嫩的瘦肉",
+      "caution": "控制总量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-197",
+      "name": "牛肉（肥）",
+      "pinyin": "niuroufei",
+      "initials": "nrf",
+      "category": "肉蛋奶",
+      "kcal": 190,
+      "nutrients": "脂肪 12g，蛋白质 18g",
+      "tags": [
+        "HIGH_FAT",
+        "HIGH_PURINE"
+      ],
+      "serving": "少量",
+      "preparation": "炖煮",
+      "benefit": "蛋白质和铁",
+      "caution": "高血脂、痛风者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-198",
+      "name": "鸡翅",
+      "pinyin": "jichi",
+      "initials": "jc",
+      "category": "肉蛋奶",
+      "kcal": 194,
+      "nutrients": "蛋白质 17.4g，脂肪 11.8g",
+      "tags": [
+        "HIGH_FAT"
+      ],
+      "serving": "每次 2~3 个",
+      "preparation": "烤或炖，少油炸",
+      "benefit": "蛋白质",
+      "caution": "高血脂者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-199",
+      "name": "鸭血",
+      "pinyin": "yaxue",
+      "initials": "yx",
+      "category": "肉蛋奶",
+      "kcal": 108,
+      "nutrients": "蛋白质 13g，铁丰富",
+      "tags": [
+        "HIGH_PURINE",
+        "HIGH_NA"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "煮汤、涮煮，彻底煮熟",
+      "benefit": "含铁",
+      "caution": "痛风急性期少量；高血脂者适量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-200",
+      "name": "猪血",
+      "pinyin": "zhuxue",
+      "initials": "zx",
+      "category": "肉蛋奶",
+      "kcal": 55,
+      "nutrients": "蛋白质 12g，铁丰富",
+      "tags": [
+        "HIGH_PURINE"
+      ],
+      "serving": "每次 50~100g",
+      "preparation": "彻底煮熟",
+      "benefit": "含铁",
+      "caution": "痛风急性期少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-201",
+      "name": "鹌鹑蛋",
+      "pinyin": "anchundan",
+      "initials": "acd",
+      "category": "肉蛋奶",
+      "kcal": 160,
+      "nutrients": "蛋白质 12.8g，脂肪 11g",
+      "tags": [],
+      "serving": "每天 3~5 个",
+      "preparation": "水煮",
+      "benefit": "优质蛋白",
+      "caution": "高胆固醇者按医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-202",
+      "name": "咸鸭蛋",
+      "pinyin": "xianyadan",
+      "initials": "xyd",
+      "category": "肉蛋奶",
+      "kcal": 190,
+      "nutrients": "钠含量高",
+      "tags": [
+        "HIGH_NA",
+        "HIGH_FAT"
+      ],
+      "serving": "尽量少吃",
+      "preparation": "腌制蛋类",
+      "benefit": "高盐",
+      "caution": "高血压、肾病者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-203",
+      "name": "皮蛋",
+      "pinyin": "pidan",
+      "initials": "pd",
+      "category": "肉蛋奶",
+      "kcal": 171,
+      "nutrients": "钠 542mg，蛋白质 14g",
+      "tags": [
+        "HIGH_NA"
+      ],
+      "serving": "偶尔少量",
+      "preparation": "凉拌少放酱油",
+      "benefit": "蛋制品",
+      "caution": "高血压、肾病者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-204",
+      "name": "鱿鱼",
+      "pinyin": "youyu",
+      "initials": "yy",
+      "category": "肉蛋奶",
+      "kcal": 84,
+      "nutrients": "蛋白质 17g，钾 290mg",
+      "tags": [
+        "HIGH_PURINE",
+        "HIGH_K"
+      ],
+      "serving": "每次 50~75g",
+      "preparation": "白灼、清炒",
+      "benefit": "低脂高蛋白",
+      "caution": "痛风患者限制",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-205",
+      "name": "鲈鱼",
+      "pinyin": "luyu",
+      "initials": "ly",
+      "category": "肉蛋奶",
+      "kcal": 105,
+      "nutrients": "蛋白质 18.6g，脂肪 3.4g",
+      "tags": [],
+      "serving": "每次 75~100g",
+      "preparation": "清蒸",
+      "benefit": "优质蛋白",
+      "caution": "痛风缓解期适量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-206",
+      "name": "鲫鱼",
+      "pinyin": "jiyu",
+      "initials": "jy",
+      "category": "肉蛋奶",
+      "kcal": 108,
+      "nutrients": "蛋白质 17.1g，脂肪 2.7g",
+      "tags": [],
+      "serving": "每次 75~100g",
+      "preparation": "清蒸、炖汤，少喝浓汤",
+      "benefit": "优质蛋白",
+      "caution": "痛风患者少喝鱼汤",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-207",
+      "name": "草鱼",
+      "pinyin": "caoyu",
+      "initials": "cy",
+      "category": "肉蛋奶",
+      "kcal": 113,
+      "nutrients": "蛋白质 16.6g，脂肪 5.2g",
+      "tags": [],
+      "serving": "每次 75~100g",
+      "preparation": "清蒸、炖煮",
+      "benefit": "优质蛋白",
+      "caution": "痛风缓解期适量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-208",
+      "name": "鳕鱼",
+      "pinyin": "xueyu",
+      "initials": "xy",
+      "category": "肉蛋奶",
+      "kcal": 88,
+      "nutrients": "蛋白质 20.4g，脂肪 0.5g",
+      "tags": [],
+      "serving": "每次 75~100g",
+      "preparation": "清蒸",
+      "benefit": "低脂高蛋白",
+      "caution": "痛风缓解期适量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-209",
+      "name": "黄花鱼",
+      "pinyin": "huanghuayu",
+      "initials": "hhy",
+      "category": "肉蛋奶",
+      "kcal": 97,
+      "nutrients": "蛋白质 17.7g，脂肪 2.5g",
+      "tags": [],
+      "serving": "每次 75~100g",
+      "preparation": "清蒸",
+      "benefit": "优质蛋白",
+      "caution": "痛风缓解期适量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-210",
+      "name": "金枪鱼",
+      "pinyin": "jinqiangyu",
+      "initials": "jqy",
+      "category": "肉蛋奶",
+      "kcal": 132,
+      "nutrients": "蛋白质 28g，脂肪 1g",
+      "tags": [
+        "HIGH_PURINE"
+      ],
+      "serving": "每次 50~75g",
+      "preparation": "清蒸或少油煎",
+      "benefit": "高蛋白低脂",
+      "caution": "痛风患者限制",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-211",
+      "name": "虾皮",
+      "pinyin": "xiapi",
+      "initials": "xp",
+      "category": "肉蛋奶",
+      "kcal": 153,
+      "nutrients": "钙 991mg，钠 5057mg",
+      "tags": [
+        "HIGH_CA",
+        "HIGH_NA",
+        "HIGH_PURINE"
+      ],
+      "serving": "每次 5~10g 提味",
+      "preparation": "做汤、拌菜少放盐",
+      "benefit": "含钙很高但钠也高",
+      "caution": "高血压、肾病者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-212",
+      "name": "海参",
+      "pinyin": "haishen",
+      "initials": "hs",
+      "category": "肉蛋奶",
+      "kcal": 78,
+      "nutrients": "蛋白质 16.5g，脂肪 0.2g",
+      "tags": [],
+      "serving": "每次 50g",
+      "preparation": "炖煮",
+      "benefit": "低脂高蛋白",
+      "caution": "痛风急性期适量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-213",
+      "name": "生蚝",
+      "pinyin": "shenghao",
+      "initials": "sh",
+      "category": "肉蛋奶",
+      "kcal": 73,
+      "nutrients": "锌丰富，蛋白质 5.3g",
+      "tags": [
+        "HIGH_PURINE"
+      ],
+      "serving": "每次 2~3 只",
+      "preparation": "彻底蒸熟",
+      "benefit": "含锌",
+      "caution": "痛风患者避免；必须熟食",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-214",
+      "name": "扇贝",
+      "pinyin": "shanbei",
+      "initials": "sb",
+      "category": "肉蛋奶",
+      "kcal": 60,
+      "nutrients": "蛋白质 11g，钾 140mg",
+      "tags": [
+        "HIGH_PURINE"
+      ],
+      "serving": "每次 50g",
+      "preparation": "清蒸",
+      "benefit": "高蛋白",
+      "caution": "痛风患者限制",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-215",
+      "name": "蛤蜊",
+      "pinyin": "geli",
+      "initials": "gl",
+      "category": "肉蛋奶",
+      "kcal": 62,
+      "nutrients": "蛋白质 10g，钠 425mg",
+      "tags": [
+        "HIGH_PURINE",
+        "HIGH_NA"
+      ],
+      "serving": "每次 50g",
+      "preparation": "煮汤、蒸食",
+      "benefit": "高蛋白",
+      "caution": "痛风患者限制",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-216",
+      "name": "鸭蛋",
+      "pinyin": "yadan",
+      "initials": "yd",
+      "category": "肉蛋奶",
+      "kcal": 180,
+      "nutrients": "蛋白质 12.6g，脂肪 13g",
+      "tags": [],
+      "serving": "每天 1 个以内",
+      "preparation": "水煮",
+      "benefit": "优质蛋白",
+      "caution": "高胆固醇者按医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-217",
+      "name": "羊奶",
+      "pinyin": "yangnai",
+      "initials": "yn",
+      "category": "肉蛋奶",
+      "kcal": 59,
+      "nutrients": "钙 82mg，蛋白质 1.5g",
+      "tags": [
+        "HIGH_CA"
+      ],
+      "serving": "每天 200~300ml",
+      "preparation": "直接饮用或加热",
+      "benefit": "奶制品",
+      "caution": "过敏者不喝",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-218",
+      "name": "奶粉（全脂）",
+      "pinyin": "naifen",
+      "initials": "nf",
+      "category": "肉蛋奶",
+      "kcal": 478,
+      "nutrients": "钙 676mg，蛋白质 20g，脂肪 21g",
+      "tags": [
+        "HIGH_CA",
+        "HIGH_FAT"
+      ],
+      "serving": "每次 25~30g 冲 200ml",
+      "preparation": "温水冲调，不额外加糖",
+      "benefit": "奶制品",
+      "caution": "高血脂者选低脂或脱脂奶粉",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-219",
+      "name": "低脂酸奶",
+      "pinyin": "dizhisuannai",
+      "initials": "dzsn",
+      "category": "肉蛋奶",
+      "kcal": 60,
+      "nutrients": "钙 120mg，蛋白质 2.8g",
+      "tags": [
+        "HIGH_CA",
+        "LOW_GI"
+      ],
+      "serving": "每天 100~200g",
+      "preparation": "冷藏直接吃",
+      "benefit": "发酵乳制品",
+      "caution": "选少添加糖的产品",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-220",
+      "name": "奶酪棒",
+      "pinyin": "nailaobang",
+      "initials": "nlb",
+      "category": "肉蛋奶",
+      "kcal": 300,
+      "nutrients": "钙含量较高，钠和糖也较高",
+      "tags": [
+        "HIGH_CA",
+        "HIGH_NA",
+        "HIGH_GI"
+      ],
+      "serving": "尽量少吃",
+      "preparation": "零食直接吃",
+      "benefit": "奶制品零食",
+      "caution": "注意添加糖和钠，少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-221",
+      "name": "淡奶油",
+      "pinyin": "dannaiyou",
+      "initials": "dny",
+      "category": "肉蛋奶",
+      "kcal": 350,
+      "nutrients": "脂肪 36g",
+      "tags": [
+        "HIGH_FAT"
+      ],
+      "serving": "少量",
+      "preparation": "烘焙或咖啡调味",
+      "benefit": "高脂肪",
+      "caution": "高血脂、肥胖者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-222",
+      "name": "黄油",
+      "pinyin": "huangyou",
+      "initials": "hy",
+      "category": "肉蛋奶",
+      "kcal": 717,
+      "nutrients": "脂肪 81g，饱和脂肪高",
+      "tags": [
+        "HIGH_FAT"
+      ],
+      "serving": "尽量少吃",
+      "preparation": "烘焙调味",
+      "benefit": "高饱和脂肪",
+      "caution": "高血脂、冠心病者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-223",
+      "name": "豆腐干",
+      "pinyin": "doufugan",
+      "initials": "dfg",
+      "category": "肉蛋奶",
+      "kcal": 140,
+      "nutrients": "蛋白质 16.2g，钙 308mg，钠较高",
+      "tags": [
+        "HIGH_CA",
+        "HIGH_NA"
+      ],
+      "serving": "每次 50g",
+      "preparation": "凉拌或炒菜，少放盐",
+      "benefit": "植物蛋白和钙",
+      "caution": "注意钠含量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-224",
+      "name": "豆腐脑",
+      "pinyin": "doufunao",
+      "initials": "dfn",
+      "category": "肉蛋奶",
+      "kcal": 15,
+      "nutrients": "蛋白质 1.9g，钙 18mg",
+      "tags": [],
+      "serving": "每次 一小碗",
+      "preparation": "少放卤汁",
+      "benefit": "易消化豆制品",
+      "caution": "痛风急性期少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-225",
+      "name": "腐竹",
+      "pinyin": "fuzhu",
+      "initials": "fz",
+      "category": "肉蛋奶",
+      "kcal": 459,
+      "nutrients": "蛋白质 44.6g，脂肪 21.7g",
+      "tags": [
+        "HIGH_FAT",
+        "HIGH_PHOS"
+      ],
+      "serving": "每次 20~30g（干重）",
+      "preparation": "泡发后炖煮",
+      "benefit": "高蛋白豆制品",
+      "caution": "能量较高，肥胖者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-226",
+      "name": "千张（百叶）",
+      "pinyin": "qianzhang",
+      "initials": "qz",
+      "category": "肉蛋奶",
+      "kcal": 262,
+      "nutrients": "蛋白质 24.5g，钙 313mg",
+      "tags": [
+        "HIGH_CA",
+        "HIGH_PHOS"
+      ],
+      "serving": "每次 50g",
+      "preparation": "凉拌、煮汤",
+      "benefit": "植物蛋白和钙",
+      "caution": "高磷风险者遵医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-227",
+      "name": "素鸡",
+      "pinyin": "suji",
+      "initials": "sj",
+      "category": "肉蛋奶",
+      "kcal": 194,
+      "nutrients": "蛋白质 16.5g，脂肪 12g",
+      "tags": [
+        "HIGH_FAT",
+        "HIGH_PHOS"
+      ],
+      "serving": "每次 50g",
+      "preparation": "红烧少油或清炖",
+      "benefit": "豆制品",
+      "caution": "高血脂者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-228",
+      "name": "豆皮",
+      "pinyin": "doupi",
+      "initials": "dp",
+      "category": "肉蛋奶",
+      "kcal": 409,
+      "nutrients": "蛋白质 44.6g，钙 116mg",
+      "tags": [
+        "HIGH_FAT",
+        "HIGH_PHOS"
+      ],
+      "serving": "每次 20g",
+      "preparation": "煮汤、凉拌",
+      "benefit": "高蛋白豆制品",
+      "caution": "能量高，少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-229",
+      "name": "红豆",
+      "pinyin": "hongdou",
+      "initials": "hd",
+      "category": "肉蛋奶",
+      "kcal": 324,
+      "nutrients": "碳水化合物 63g，膳食纤维 7.7g，钾 860mg",
+      "tags": [
+        "HIGH_FIBER",
+        "HIGH_K"
+      ],
+      "serving": "每次干重 20~30g",
+      "preparation": "与米同煮成杂豆饭",
+      "benefit": "杂豆类",
+      "caution": "高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-230",
+      "name": "鹰嘴豆",
+      "pinyin": "yingzuidou",
+      "initials": "yzed",
+      "category": "肉蛋奶",
+      "kcal": 360,
+      "nutrients": "蛋白质 20g，膳食纤维 12g",
+      "tags": [
+        "LOW_GI",
+        "HIGH_FIBER",
+        "HIGH_K"
+      ],
+      "serving": "每次干重 20~30g",
+      "preparation": "泡发后煮熟",
+      "benefit": "低 GI 杂豆",
+      "caution": "高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-231",
+      "name": "芸豆",
+      "pinyin": "yundou",
+      "initials": "yd",
+      "category": "肉蛋奶",
+      "kcal": 296,
+      "nutrients": "蛋白质 21g，膳食纤维 10g，钾 1120mg",
+      "tags": [
+        "HIGH_FIBER",
+        "HIGH_K"
+      ],
+      "serving": "每次干重 20g",
+      "preparation": "充分泡发煮熟",
+      "benefit": "杂豆",
+      "caution": "必须煮熟；高钾风险者遵医嘱",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-232",
+      "name": "腰果",
+      "pinyin": "yaoguo",
+      "initials": "yg",
+      "category": "坚果",
+      "kcal": 559,
+      "nutrients": "脂肪 44g，蛋白质 18g，钾 503mg",
+      "tags": [
+        "HIGH_FAT",
+        "HIGH_K"
+      ],
+      "serving": "每天约 10g（6~8 粒）",
+      "preparation": "原味，不吃盐焗",
+      "benefit": "坚果",
+      "caution": "能量高，少量；高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-233",
+      "name": "开心果",
+      "pinyin": "kaixinguo",
+      "initials": "kxg",
+      "category": "坚果",
+      "kcal": 562,
+      "nutrients": "脂肪 45g，钾 1025mg",
+      "tags": [
+        "HIGH_FAT",
+        "HIGH_K"
+      ],
+      "serving": "每天约 10g（约 10 粒）",
+      "preparation": "原味",
+      "benefit": "坚果",
+      "caution": "选原味不加盐；高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-234",
+      "name": "松子",
+      "pinyin": "songzi",
+      "initials": "sz",
+      "category": "坚果",
+      "kcal": 673,
+      "nutrients": "脂肪 68g",
+      "tags": [
+        "HIGH_FAT"
+      ],
+      "serving": "每天约 10g",
+      "preparation": "原味少量",
+      "benefit": "坚果",
+      "caution": "能量高",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-235",
+      "name": "榛子",
+      "pinyin": "zhenzi",
+      "initials": "zz",
+      "category": "坚果",
+      "kcal": 628,
+      "nutrients": "脂肪 61g，维生素 E 丰富",
+      "tags": [
+        "HIGH_FAT"
+      ],
+      "serving": "每天约 10g",
+      "preparation": "原味少量",
+      "benefit": "坚果",
+      "caution": "能量高",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-236",
+      "name": "板栗",
+      "pinyin": "banli",
+      "initials": "bl",
+      "category": "坚果",
+      "kcal": 214,
+      "nutrients": "碳水化合物 46g，钾 560mg",
+      "tags": [
+        "HIGH_GI",
+        "HIGH_K"
+      ],
+      "serving": "每次 5~6 颗，计入主食",
+      "preparation": "糖炒栗子含糖高，选蒸煮",
+      "benefit": "淀粉类坚果",
+      "caution": "糖友少量；高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-237",
+      "name": "南瓜子",
+      "pinyin": "nanguazi",
+      "initials": "ngz",
+      "category": "坚果",
+      "kcal": 566,
+      "nutrients": "脂肪 46g，钾 1023mg",
+      "tags": [
+        "HIGH_FAT",
+        "HIGH_K"
+      ],
+      "serving": "每天约 10g",
+      "preparation": "原味",
+      "benefit": "坚果种子",
+      "caution": "高钾风险者注意",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-238",
+      "name": "亚麻籽",
+      "pinyin": "yamazi",
+      "initials": "ymz",
+      "category": "坚果",
+      "kcal": 534,
+      "nutrients": "脂肪 42g，膳食纤维 27g",
+      "tags": [
+        "HIGH_FAT",
+        "HIGH_FIBER"
+      ],
+      "serving": "每天 5~10g",
+      "preparation": "研磨后撒在粥或酸奶中",
+      "benefit": "富含膳食纤维",
+      "caution": "少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-239",
+      "name": "醋",
+      "pinyin": "cu",
+      "initials": "c",
+      "category": "调味品",
+      "kcal": 31,
+      "nutrients": "含有机酸",
+      "tags": [],
+      "serving": "适量",
+      "preparation": "凉拌、蘸食，减少用盐",
+      "benefit": "调味",
+      "caution": "胃酸多者少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-240",
+      "name": "葱姜蒜粉",
+      "pinyin": "congjiangsuanfen",
+      "initials": "cjsp",
+      "category": "调味品",
+      "kcal": 0,
+      "nutrients": "复合调味料，可能含盐",
+      "tags": [
+        "HIGH_NA"
+      ],
+      "serving": "少量",
+      "preparation": "替代部分食盐",
+      "benefit": "调味",
+      "caution": "看配料表是否含盐",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-241",
+      "name": "鸡精",
+      "pinyin": "jijing",
+      "initials": "jj",
+      "category": "调味品",
+      "kcal": 203,
+      "nutrients": "钠含量高",
+      "tags": [
+        "HIGH_NA"
+      ],
+      "serving": "尽量少吃",
+      "preparation": "调味",
+      "benefit": "高钠",
+      "caution": "高血压、肾病者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-242",
+      "name": "味精",
+      "pinyin": "weijing",
+      "initials": "wj",
+      "category": "调味品",
+      "kcal": 268,
+      "nutrients": "钠约 8160mg/100g",
+      "tags": [
+        "HIGH_NA"
+      ],
+      "serving": "少量",
+      "preparation": "出锅前放，减少食盐用量",
+      "benefit": "调味",
+      "caution": "高钠，控制总量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-243",
+      "name": "番茄酱",
+      "pinyin": "fanqiejiang",
+      "initials": "fqj",
+      "category": "调味品",
+      "kcal": 83,
+      "nutrients": "钠和添加糖较高",
+      "tags": [
+        "HIGH_NA",
+        "HIGH_GI"
+      ],
+      "serving": "少量",
+      "preparation": "选无添加糖的纯番茄酱",
+      "benefit": "调味",
+      "caution": "看配料表",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-244",
+      "name": "芝麻酱",
+      "pinyin": "zhimajiang",
+      "initials": "zmj",
+      "category": "调味品",
+      "kcal": 630,
+      "nutrients": "钙 1170mg，脂肪 53g",
+      "tags": [
+        "HIGH_CA",
+        "HIGH_FAT"
+      ],
+      "serving": "每次 5~10g",
+      "preparation": "拌菜调味，替代部分油",
+      "benefit": "含钙和脂肪",
+      "caution": "能量高，少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-245",
+      "name": "花生酱",
+      "pinyin": "huashengjiang",
+      "initials": "hsj",
+      "category": "调味品",
+      "kcal": 600,
+      "nutrients": "脂肪 50g，蛋白质 25g",
+      "tags": [
+        "HIGH_FAT"
+      ],
+      "serving": "每次 5~10g",
+      "preparation": "选无添加糖盐的纯花生酱",
+      "benefit": "高脂肪",
+      "caution": "能量高，少量",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-246",
+      "name": "辣椒油",
+      "pinyin": "lajiaoyou",
+      "initials": "ljy",
+      "category": "调味品",
+      "kcal": 900,
+      "nutrients": "脂肪 100g",
+      "tags": [
+        "HIGH_FAT"
+      ],
+      "serving": "尽量少吃",
+      "preparation": "少油辣",
+      "benefit": "高油",
+      "caution": "胃肠病、高血脂者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-247",
+      "name": "火锅底料",
+      "pinyin": "huoguodiliao",
+      "initials": "hgdl",
+      "category": "调味品",
+      "kcal": 500,
+      "nutrients": "脂肪和钠含量高",
+      "tags": [
+        "HIGH_FAT",
+        "HIGH_NA"
+      ],
+      "serving": "尽量少吃",
+      "preparation": "清汤锅底更好",
+      "benefit": "高油高盐",
+      "caution": "高血压、高血脂者少吃",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-248",
+      "name": "料酒",
+      "pinyin": "liaojiu",
+      "initials": "lj",
+      "category": "调味品",
+      "kcal": 50,
+      "nutrients": "含少量酒精",
+      "tags": [],
+      "serving": "烹调时少量",
+      "preparation": "加热挥发",
+      "benefit": "去腥",
+      "caution": "服头孢等药物期间注意总酒精摄入，烹调少量一般问题不大",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-249",
+      "name": "绿茶（茶水）",
+      "pinyin": "lvcha",
+      "initials": "lc",
+      "category": "饮品",
+      "kcal": 0,
+      "nutrients": "含茶多酚、咖啡因",
+      "tags": [],
+      "serving": "适量，不喝浓茶",
+      "preparation": "白天饮用",
+      "benefit": "补水",
+      "caution": "缺铁性贫血者不随餐喝浓茶；睡前少喝",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-250",
+      "name": "乌龙茶",
+      "pinyin": "wulongcha",
+      "initials": "wlc",
+      "category": "饮品",
+      "kcal": 0,
+      "nutrients": "含茶多酚、咖啡因",
+      "tags": [],
+      "serving": "适量",
+      "preparation": "白天饮用",
+      "benefit": "补水",
+      "caution": "同绿茶",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-251",
+      "name": "菊花茶（无糖）",
+      "pinyin": "juhuacha",
+      "initials": "jhc",
+      "category": "饮品",
+      "kcal": 0,
+      "nutrients": "传统代茶饮",
+      "tags": [],
+      "serving": "适量",
+      "preparation": "不加糖",
+      "benefit": "补水",
+      "caution": "过敏者不喝；不能代替降压药",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-252",
+      "name": "苏打水（无糖）",
+      "pinyin": "sudashui",
+      "initials": "sds",
+      "category": "饮品",
+      "kcal": 0,
+      "nutrients": "含碳酸氢钠，钠含量看标签",
+      "tags": [
+        "HIGH_NA"
+      ],
+      "serving": "适量",
+      "preparation": "选无糖苏打水",
+      "benefit": "补水",
+      "caution": "高血压者注意标签上的钠",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-253",
+      "name": "运动饮料",
+      "pinyin": "yundongyinliao",
+      "initials": "ydyl",
+      "category": "饮品",
+      "kcal": 24,
+      "nutrients": "添加糖和电解质",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "尽量不喝",
+      "preparation": "大量出汗后可少量",
+      "benefit": "含糖饮料",
+      "caution": "糖友、肥胖者避免",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-254",
+      "name": "果汁（100%）",
+      "pinyin": "guozhi",
+      "initials": "gz",
+      "category": "饮品",
+      "kcal": 45,
+      "nutrients": "游离糖较高，纤维少",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "尽量不喝，吃完整水果更好",
+      "preparation": "—",
+      "benefit": "不如完整水果",
+      "caution": "糖友、痛风患者避免",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-255",
+      "name": "奶茶",
+      "pinyin": "naicha",
+      "initials": "nc",
+      "category": "饮品",
+      "kcal": 70,
+      "nutrients": "添加糖和脂肪高",
+      "tags": [
+        "HIGH_GI",
+        "HIGH_FAT"
+      ],
+      "serving": "尽量不喝",
+      "preparation": "—",
+      "benefit": "高糖高脂饮品",
+      "caution": "糖友、肥胖、高血脂者避免",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-256",
+      "name": "白酒",
+      "pinyin": "baijiu",
+      "initials": "bj",
+      "category": "饮品",
+      "kcal": 298,
+      "nutrients": "酒精 52 度约 41g/100ml",
+      "tags": [],
+      "serving": "尽量不喝",
+      "preparation": "—",
+      "benefit": "含酒精饮品",
+      "caution": "服二甲双胍、磺脲类、阿司匹林、镇静药等期间避免",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-257",
+      "name": "红酒",
+      "pinyin": "hongjiu",
+      "initials": "hj",
+      "category": "饮品",
+      "kcal": 74,
+      "nutrients": "含酒精和多酚",
+      "tags": [],
+      "serving": "尽量不喝",
+      "preparation": "—",
+      "benefit": "含酒精饮品",
+      "caution": "不能靠红酒保护心血管",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    },
+    {
+      "id": "food-258",
+      "name": "黄酒",
+      "pinyin": "huangjiu",
+      "initials": "hj",
+      "category": "饮品",
+      "kcal": 66,
+      "nutrients": "含酒精和糖",
+      "tags": [
+        "HIGH_GI"
+      ],
+      "serving": "尽量不喝",
+      "preparation": "—",
+      "benefit": "含酒精饮品",
+      "caution": "痛风、糖尿病者避免",
+      "source": "《中国食物成分表（标准版第6版）》，北京大学医学出版社"
+    }
+  ],
+  "drugs": [
+    {
+      "name": "苯磺酸氨氯地平",
+      "aliases": "氨氯地平|络活喜",
+      "category": "钙通道阻滞剂（降压）",
+      "uses": "高血压、慢性稳定性心绞痛",
+      "sideEffects": "踝部水肿、头痛、面部潮红、心悸",
+      "cautions": "对二氢吡啶类过敏者禁用；避免大量吃西柚；肝功能不全者遵医嘱调整剂量",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "硝苯地平",
+      "aliases": "拜新同|心痛定",
+      "category": "钙通道阻滞剂（降压）",
+      "uses": "高血压、心绞痛",
+      "sideEffects": "头痛、面部潮红、踝部水肿、心悸",
+      "cautions": "避免西柚及西柚汁；控释片需整片吞服不可掰开",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "非洛地平",
+      "aliases": "波依定",
+      "category": "钙通道阻滞剂（降压）",
+      "uses": "高血压、稳定性心绞痛",
+      "sideEffects": "踝部水肿、头痛、潮红",
+      "cautions": "避免大量西柚；孕妇慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "左旋氨氯地平",
+      "aliases": "苯磺酸左旋氨氯地平",
+      "category": "钙通道阻滞剂（降压）",
+      "uses": "高血压",
+      "sideEffects": "头痛、水肿、疲劳",
+      "cautions": "过敏者禁用；肝功能不全者慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "缬沙坦",
+      "aliases": "代文",
+      "category": "ARB 血管紧张素受体拮抗剂",
+      "uses": "高血压、心力衰竭、心肌梗死后",
+      "sideEffects": "头晕、低血压、血钾升高",
+      "cautions": "妊娠禁用；避免大量高钾食物和含钾低钠盐；定期监测血钾和肾功能",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "氯沙坦",
+      "aliases": "科素亚",
+      "category": "ARB 血管紧张素受体拮抗剂",
+      "uses": "高血压、糖尿病肾病",
+      "sideEffects": "头晕、血钾升高、低血压",
+      "cautions": "妊娠禁用；注意高钾食物；肾动脉狭窄者慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "厄贝沙坦",
+      "aliases": "安博维",
+      "category": "ARB 血管紧张素受体拮抗剂",
+      "uses": "高血压、2 型糖尿病合并高血压",
+      "sideEffects": "头晕、高钾血症、体位性低血压",
+      "cautions": "妊娠禁用；注意血钾，避免含钾低钠盐",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "替米沙坦",
+      "aliases": "美卡素",
+      "category": "ARB 血管紧张素受体拮抗剂",
+      "uses": "高血压、心血管事件风险降低",
+      "sideEffects": "头晕、腹泻、血钾升高",
+      "cautions": "妊娠及胆道梗阻者禁用；注意高钾",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "坎地沙坦",
+      "aliases": "维尔亚",
+      "category": "ARB 血管紧张素受体拮抗剂",
+      "uses": "高血压、心力衰竭",
+      "sideEffects": "头晕、高钾、低血压",
+      "cautions": "妊娠禁用；肾功能不全者监测血钾",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "依那普利",
+      "aliases": "依苏",
+      "category": "ACEI 血管紧张素转换酶抑制剂",
+      "uses": "高血压、心力衰竭",
+      "sideEffects": "干咳、头晕、血钾升高、血管性水肿",
+      "cautions": "妊娠禁用；干咳明显时告知医生；注意高钾食物，慎用低钠高钾盐",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "卡托普利",
+      "aliases": "开博通",
+      "category": "ACEI 血管紧张素转换酶抑制剂",
+      "uses": "高血压、心力衰竭",
+      "sideEffects": "干咳、皮疹、味觉改变、血钾升高",
+      "cautions": "妊娠禁用；餐前 1 小时服用吸收更好；注意高钾",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "培哚普利",
+      "aliases": "雅施达",
+      "category": "ACEI 血管紧张素转换酶抑制剂",
+      "uses": "高血压、冠心病、心力衰竭",
+      "sideEffects": "干咳、头晕、血钾升高",
+      "cautions": "妊娠禁用；注意监测血钾和肾功能",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "贝那普利",
+      "aliases": "洛汀新",
+      "category": "ACEI 血管紧张素转换酶抑制剂",
+      "uses": "高血压、心力衰竭",
+      "sideEffects": "干咳、头晕、高钾",
+      "cautions": "妊娠禁用；避免高钾食物和含钾低钠盐",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "酒石酸美托洛尔",
+      "aliases": "倍他乐克",
+      "category": "β 受体阻滞剂",
+      "uses": "高血压、心绞痛、心律失常、心衰",
+      "sideEffects": "心动过缓、乏力、手脚发凉、睡眠差",
+      "cautions": "支气管哮喘、严重心动过缓、严重房室传导阻滞者禁用；不可突然停药",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "富马酸比索洛尔",
+      "aliases": "康忻",
+      "category": "β 受体阻滞剂",
+      "uses": "高血压、冠心病、心力衰竭",
+      "sideEffects": "心动过缓、疲倦、头晕",
+      "cautions": "严重心动过缓、哮喘急性发作期禁用；不可骤停",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "阿替洛尔",
+      "aliases": "氨酰心安",
+      "category": "β 受体阻滞剂",
+      "uses": "高血压、心绞痛、心律失常",
+      "sideEffects": "心动过缓、乏力、头晕",
+      "cautions": "哮喘、严重心动过缓者禁用；不可突然停药",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "氢氯噻嗪",
+      "aliases": "双氢克尿噻",
+      "category": "噻嗪类利尿剂",
+      "uses": "高血压、水肿",
+      "sideEffects": "低血钾、尿酸升高、血糖升高、光敏",
+      "cautions": "痛风、严重肾功能不全者慎用；监测电解质和尿酸",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "吲达帕胺",
+      "aliases": "寿比山",
+      "category": "噻嗪样利尿剂",
+      "uses": "高血压",
+      "sideEffects": "低血钾、头晕、尿酸升高",
+      "cautions": "磺胺过敏者禁用；痛风者慎用；监测电解质",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "呋塞米",
+      "aliases": "速尿",
+      "category": "袢利尿剂",
+      "uses": "心力衰竭、肾脏病及肝硬化水肿",
+      "sideEffects": "低血钾、脱水、电解质紊乱、听力影响",
+      "cautions": "监测电解质和体重；避免夜间服用影响睡眠；不可自行停药",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "螺内酯",
+      "aliases": "安体舒通",
+      "category": "保钾利尿剂",
+      "uses": "心力衰竭、水肿、高血压、醛固酮增多症",
+      "sideEffects": "高钾血症、男性乳房发育、胃肠道反应",
+      "cautions": "高钾血症、严重肾功能不全者禁用；避免高钾食物及含钾低钠盐；定期查血钾",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "盐酸特拉唑嗪",
+      "aliases": "高特灵",
+      "category": "α 受体阻滞剂",
+      "uses": "高血压、前列腺增生排尿困难",
+      "sideEffects": "体位性低血压、头晕、乏力",
+      "cautions": "首次服药易头晕，建议睡前服；避免突然起身",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "盐酸二甲双胍",
+      "aliases": "二甲双胍|格华止",
+      "category": "双胍类降糖药",
+      "uses": "2 型糖尿病，尤其超重者",
+      "sideEffects": "腹泻、恶心、腹胀、金属味",
+      "cautions": "严重肾功能不全、乳酸酸中毒史者禁用；造影检查前后按医嘱暂停；服药期间避免饮酒",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "格列美脲",
+      "aliases": "亚莫利",
+      "category": "磺脲类降糖药",
+      "uses": "2 型糖尿病",
+      "sideEffects": "低血糖、体重增加、恶心",
+      "cautions": "低血糖风险；避免饮酒；按时进餐，随身带糖；严重肝肾功能不全者慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "格列本脲",
+      "aliases": "优降糖",
+      "category": "磺脲类降糖药",
+      "uses": "2 型糖尿病",
+      "sideEffects": "低血糖（尤其老人）、体重增加",
+      "cautions": "老年人低血糖风险高，慎用；避免饮酒；按时进餐",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "格列齐特",
+      "aliases": "达美康",
+      "category": "磺脲类降糖药",
+      "uses": "2 型糖尿病",
+      "sideEffects": "低血糖、胃肠不适、体重增加",
+      "cautions": "避免饮酒；按时进餐；肝肾功能不全者慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "格列吡嗪",
+      "aliases": "美吡达",
+      "category": "磺脲类降糖药",
+      "uses": "2 型糖尿病",
+      "sideEffects": "低血糖、恶心、体重增加",
+      "cautions": "避免饮酒；按时进餐；老人注意低血糖",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "瑞格列奈",
+      "aliases": "诺和龙",
+      "category": "格列奈类降糖药",
+      "uses": "2 型糖尿病餐后血糖",
+      "sideEffects": "低血糖、体重增加",
+      "cautions": "餐前服药，不吃饭不服药；避免饮酒",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "那格列奈",
+      "aliases": "唐力",
+      "category": "格列奈类降糖药",
+      "uses": "2 型糖尿病餐后血糖",
+      "sideEffects": "低血糖、头晕",
+      "cautions": "餐前服用；避免饮酒",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "阿卡波糖",
+      "aliases": "拜唐苹",
+      "category": "α-糖苷酶抑制剂",
+      "uses": "2 型糖尿病餐后血糖",
+      "sideEffects": "腹胀、排气增多、腹泻",
+      "cautions": "与第一口饭同嚼服；出现低血糖时需服葡萄糖而非蔗糖；肠梗阻者禁用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "伏格列波糖",
+      "aliases": "倍欣",
+      "category": "α-糖苷酶抑制剂",
+      "uses": "2 型糖尿病餐后血糖",
+      "sideEffects": "腹胀、排气增多",
+      "cautions": "餐前服；与其他降糖药合用低血糖时纠正需用葡萄糖",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "磷酸西格列汀",
+      "aliases": "西格列汀|捷诺维",
+      "category": "DPP-4 抑制剂",
+      "uses": "2 型糖尿病",
+      "sideEffects": "鼻咽炎、头痛、上呼吸道不适",
+      "cautions": "胰腺炎病史者慎用；肾功能不全者需调整剂量",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "沙格列汀",
+      "aliases": "安立泽",
+      "category": "DPP-4 抑制剂",
+      "uses": "2 型糖尿病",
+      "sideEffects": "头痛、上呼吸道感染",
+      "cautions": "心衰患者慎用；胰腺炎病史者慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "维格列汀",
+      "aliases": "佳维乐",
+      "category": "DPP-4 抑制剂",
+      "uses": "2 型糖尿病",
+      "sideEffects": "头晕、头痛、便秘",
+      "cautions": "肝功能不全者慎用；避免与强效 CYP3A4 抑制剂合用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "达格列净",
+      "aliases": "安达唐",
+      "category": "SGLT2 抑制剂",
+      "uses": "2 型糖尿病、心衰、慢性肾脏病",
+      "sideEffects": "尿路感染、生殖器真菌感染、多尿、低血压风险",
+      "cautions": "注意会阴清洁、多饮水；围手术期或严重脱水时按医嘱暂停；1 型糖尿病不适用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "恩格列净",
+      "aliases": "欧唐静",
+      "category": "SGLT2 抑制剂",
+      "uses": "2 型糖尿病、心力衰竭",
+      "sideEffects": "尿路感染、口渴、多尿",
+      "cautions": "注意容量状态和会阴卫生；手术前遵医嘱暂停",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "卡格列净",
+      "aliases": "怡可安",
+      "category": "SGLT2 抑制剂",
+      "uses": "2 型糖尿病",
+      "sideEffects": "尿路感染、多尿",
+      "cautions": "既往下肢截肢史者慎用；注意足部护理",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "盐酸吡格列酮",
+      "aliases": "吡格列酮",
+      "category": "噻唑烷二酮类",
+      "uses": "2 型糖尿病胰岛素抵抗",
+      "sideEffects": "水肿、体重增加、心衰风险",
+      "cautions": "心衰患者禁用；骨折风险；遵医嘱监测",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "罗格列酮",
+      "aliases": "文迪雅",
+      "category": "噻唑烷二酮类",
+      "uses": "2 型糖尿病（限制使用）",
+      "sideEffects": "水肿、体重增加、心衰风险",
+      "cautions": "心衰、肝病患者禁用；需医生评估后使用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "利拉鲁肽",
+      "aliases": "诺和力",
+      "category": "GLP-1 受体激动剂",
+      "uses": "2 型糖尿病、肥胖体重管理",
+      "sideEffects": "恶心、呕吐、腹泻、食欲下降",
+      "cautions": "甲状腺髓样癌家族史者禁用；胰腺炎病史者慎用；注射剂需冷藏",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "司美格鲁肽",
+      "aliases": "诺和泰|诺和盈",
+      "category": "GLP-1 受体激动剂",
+      "uses": "2 型糖尿病、肥胖体重管理",
+      "sideEffects": "恶心、呕吐、便秘、腹泻",
+      "cautions": "甲状腺髓样癌家族史者禁用；胰腺炎病史者慎用；需冷藏保存",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "甘精胰岛素",
+      "aliases": "来得时",
+      "category": "长效胰岛素",
+      "uses": "1 型、2 型糖尿病",
+      "sideEffects": "低血糖、注射部位反应、体重增加",
+      "cautions": "需冷藏；每日固定时间皮下注射；低血糖时及时进食糖；遵医嘱调整剂量",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "门冬胰岛素",
+      "aliases": "诺和锐",
+      "category": "速效胰岛素",
+      "uses": "糖尿病餐时血糖控制",
+      "sideEffects": "低血糖、注射部位反应",
+      "cautions": "餐前即刻注射；忘记按时进餐可致低血糖；未开封需冷藏",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "德谷胰岛素",
+      "aliases": "诺和达",
+      "category": "超长效胰岛素",
+      "uses": "糖尿病",
+      "sideEffects": "低血糖、体重增加",
+      "cautions": "需冷藏；每日固定时间注射；遵医嘱调整剂量",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "阿托伐他汀钙",
+      "aliases": "阿托伐他汀|立普妥",
+      "category": "他汀类调脂药",
+      "uses": "高胆固醇血症、冠心病一级和二级预防",
+      "sideEffects": "肌肉酸痛、转氨酶升高、消化不良",
+      "cautions": "活动性肝病者禁用；避免大量西柚；出现不明原因肌痛、乏力、尿色加深及时就医；遵医嘱监测肝酶",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "瑞舒伐他汀钙",
+      "aliases": "瑞舒伐他汀|可定",
+      "category": "他汀类调脂药",
+      "uses": "高胆固醇血症、心血管预防",
+      "sideEffects": "肌痛、头痛、转氨酶升高",
+      "cautions": "活动性肝病、严重肾功能不全者慎用；出现肌痛及时就医",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "辛伐他汀",
+      "aliases": "舒降之",
+      "category": "他汀类调脂药",
+      "uses": "高胆固醇血症",
+      "sideEffects": "肌痛、转氨酶升高、消化不良",
+      "cautions": "避免大量西柚和柚子；活动性肝病者禁用；注意与其他药物相互作用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "普伐他汀钠",
+      "aliases": "普拉固",
+      "category": "他汀类调脂药",
+      "uses": "高胆固醇血症",
+      "sideEffects": "胃肠不适、肌痛、转氨酶升高",
+      "cautions": "活动性肝病者禁用；睡前服用；监测肝酶",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "氟伐他汀",
+      "aliases": "来适可",
+      "category": "他汀类调脂药",
+      "uses": "高胆固醇血症",
+      "sideEffects": "胃肠道不适、肌痛",
+      "cautions": "活动性肝病者禁用；监测肌酸激酶",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "匹伐他汀钙",
+      "aliases": "力清之",
+      "category": "他汀类调脂药",
+      "uses": "高胆固醇血症",
+      "sideEffects": "肌痛、转氨酶升高",
+      "cautions": "活动性肝病者禁用；避免与环孢素等合用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "非诺贝特",
+      "aliases": "力平之",
+      "category": "贝特类调脂药",
+      "uses": "高甘油三酯血症",
+      "sideEffects": "胃肠道不适、肝酶升高、胆结石",
+      "cautions": "与他汀合用增加肌病风险，需医生评估；胆囊病、严重肝肾功能不全者慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "吉非罗齐",
+      "aliases": "诺衡",
+      "category": "贝特类调脂药",
+      "uses": "高甘油三酯血症",
+      "sideEffects": "胃肠不适、肌病风险",
+      "cautions": "与他汀合用风险高，一般避免；监测肝肾功能",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "依折麦布",
+      "aliases": "益适纯",
+      "category": "胆固醇吸收抑制剂",
+      "uses": "高胆固醇血症",
+      "sideEffects": "头痛、腹泻、腹痛",
+      "cautions": "与他汀合用获益增加，需遵医嘱；活动性肝病者慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "普罗布考",
+      "aliases": "之乐",
+      "category": "抗氧化调脂药",
+      "uses": "高胆固醇血症",
+      "sideEffects": "腹泻、QT 间期延长",
+      "cautions": "心律失常、QT 延长者禁用；需医生评估",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "阿昔莫司",
+      "aliases": "乐脂平",
+      "category": "烟酸类调脂药",
+      "uses": "高脂血症",
+      "sideEffects": "面部潮红、皮肤瘙痒、胃肠不适",
+      "cautions": "消化性溃疡、严重肝功能不全者禁用；可能升高血糖和尿酸",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "阿司匹林肠溶片",
+      "aliases": "阿司匹林|拜阿司匹灵",
+      "category": "抗血小板药",
+      "uses": "心梗、脑梗二级预防，血栓预防",
+      "sideEffects": "胃肠道不适、出血风险、瘀斑",
+      "cautions": "活动性消化道溃疡、出血倾向者禁用；服药期间避免饮酒；肠溶片整片吞服；手术前需告知医生",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "硫酸氢氯吡格雷",
+      "aliases": "氯吡格雷|波立维",
+      "category": "抗血小板药",
+      "uses": "心梗、脑梗、支架术后抗血小板",
+      "sideEffects": "出血、瘀斑、腹泻、皮疹",
+      "cautions": "活动性出血者禁用；不可自行停药；手术前需告知医生",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "替格瑞洛",
+      "aliases": "倍林达",
+      "category": "抗血小板药",
+      "uses": "急性冠脉综合征、支架术后",
+      "sideEffects": "出血、呼吸困难、瘀斑",
+      "cautions": "活动性出血、明显心动过缓者慎用；避免与强效 CYP3A4 抑制剂合用；不可自行停药",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "华法林钠",
+      "aliases": "华法林",
+      "category": "维生素 K 拮抗剂抗凝药",
+      "uses": "房颤、静脉血栓、心脏瓣膜置换后抗凝",
+      "sideEffects": "出血、瘀斑、牙龈出血",
+      "cautions": "需定期监测 INR；保持富含维生素 K 蔬菜摄入稳定；避免大量饮酒；许多药物和食物影响药效；手术前告知医生",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "利伐沙班",
+      "aliases": "拜瑞妥",
+      "category": "直接 Xa 因子抑制剂",
+      "uses": "房颤卒中预防、静脉血栓治疗",
+      "sideEffects": "出血、瘀斑、贫血",
+      "cautions": "活动性出血、严重肝病者禁用；肾功能不全者调整剂量；不可自行停药",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "达比加群酯",
+      "aliases": "泰毕全",
+      "category": "直接凝血酶抑制剂",
+      "uses": "房颤卒中预防、静脉血栓",
+      "sideEffects": "出血、消化不良",
+      "cautions": "严重肾功能不全者禁用；整粒吞服不掰开；不可自行停药",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "阿哌沙班",
+      "aliases": "艾乐妥",
+      "category": "直接 Xa 因子抑制剂",
+      "uses": "房颤卒中预防、静脉血栓",
+      "sideEffects": "出血、瘀斑",
+      "cautions": "活动性出血者禁用；严重肝肾功能不全者慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "低分子肝素",
+      "aliases": "依诺肝素|那屈肝素",
+      "category": "抗凝药（注射）",
+      "uses": "静脉血栓预防和治疗",
+      "sideEffects": "注射部位瘀斑、出血",
+      "cautions": "有肝素诱导血小板减少史者禁用；需皮下注射；遵医嘱监测",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "硝酸甘油",
+      "aliases": "硝酸甘油片",
+      "category": "硝酸酯类抗心绞痛药",
+      "uses": "心绞痛急性发作急救",
+      "sideEffects": "头痛、面部潮红、头晕、低血压",
+      "cautions": "舌下含服；含服后坐下或躺下防跌倒；血压过低、近期服用西地那非者禁用；连续含服不缓解立即拨打 120",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "单硝酸异山梨酯",
+      "aliases": "欣康|鲁南欣康",
+      "category": "硝酸酯类抗心绞痛药",
+      "uses": "冠心病心绞痛长期治疗",
+      "sideEffects": "头痛、头晕、面部潮红",
+      "cautions": "不与西地那非等合用；青光眼、严重低血压者慎用；不可突然停药",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "地高辛",
+      "aliases": "地高辛片",
+      "category": "强心苷类",
+      "uses": "心力衰竭、房颤心室率控制",
+      "sideEffects": "恶心、食欲差、心率过慢、黄视",
+      "cautions": "治疗窗窄，须严格遵医嘱剂量并定期监测；低血钾增加中毒风险；出现恶心、心慌、视物异常及时就医",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "盐酸胺碘酮",
+      "aliases": "胺碘酮|可达龙",
+      "category": "抗心律失常药",
+      "uses": "房颤、室性心律失常",
+      "sideEffects": "甲状腺异常、肝功能异常、肺纤维化、光敏、心率慢",
+      "cautions": "需定期监测甲状腺、肝功能和胸片；避免自行加减量；与华法林等相互作用多",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "盐酸普罗帕酮",
+      "aliases": "心律平",
+      "category": "抗心律失常药",
+      "uses": "房性、室性心律失常",
+      "sideEffects": "口干、头晕、心率慢、传导阻滞",
+      "cautions": "心源性休克、严重传导阻滞、心衰者禁用；需医生评估",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "盐酸曲美他嗪",
+      "aliases": "万爽力",
+      "category": "心肌代谢改善药",
+      "uses": "心绞痛辅助治疗",
+      "sideEffects": "胃部不适、头晕、震颤",
+      "cautions": "帕金森病等运动障碍者禁用；不作为心绞痛首选药",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "别嘌醇",
+      "aliases": "别嘌醇片",
+      "category": "黄嘌呤氧化酶抑制剂",
+      "uses": "痛风、高尿酸血症",
+      "sideEffects": "皮疹、胃肠不适、肝酶升高，少见严重过敏",
+      "cautions": "出现皮疹立即停药就医；HLA-B*5801 阳性者高危；急性痛风发作期不宜开始使用；多饮水",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "非布司他",
+      "aliases": "优立通",
+      "category": "黄嘌呤氧化酶抑制剂",
+      "uses": "痛风患者高尿酸血症",
+      "sideEffects": "肝功能异常、恶心、心血管事件风险争议",
+      "cautions": "心血管疾病患者慎用；定期监测肝功能；急性痛风发作期不宜开始使用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "苯溴马隆",
+      "aliases": "立加利仙",
+      "category": "促尿酸排泄药",
+      "uses": "痛风、高尿酸血症",
+      "sideEffects": "胃肠不适、尿酸结石风险、肝损伤",
+      "cautions": "肾结石、严重肾功能不全者慎用；服药期间大量饮水；定期查肝功能",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "碳酸氢钠",
+      "aliases": "小苏打片",
+      "category": "碱性药",
+      "uses": "碱化尿液、缓解胃酸过多",
+      "sideEffects": "嗳气、腹胀、钠负荷增加",
+      "cautions": "高血压、心衰、肾病者慎用；长期服用需监测；不能代替降尿酸药",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "秋水仙碱",
+      "aliases": "秋水仙碱片",
+      "category": "抗痛风急性发作药",
+      "uses": "痛风急性发作",
+      "sideEffects": "腹泻、腹痛、恶心、骨髓抑制",
+      "cautions": "出现腹泻等反应及时减量或停药；肝肾功能不全者慎用；避免大量西柚；需按医嘱短期使用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "碳酸钙D3",
+      "aliases": "钙尔奇",
+      "category": "钙与维生素 D 补充剂",
+      "uses": "骨质疏松预防和治疗、补钙",
+      "sideEffects": "便秘、嗳气、腹胀",
+      "cautions": "高钙血症、含钙肾结石者慎用；随餐或餐后服吸收更好；与左甲状腺素、铁剂、双膦酸盐间隔服用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "柠檬酸钙",
+      "aliases": "枸橼酸钙",
+      "category": "钙补充剂",
+      "uses": "补钙，胃酸少者可选",
+      "sideEffects": "便秘、胃肠不适",
+      "cautions": "高钙血症者禁用；与左甲状腺素等间隔服用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "骨化三醇",
+      "aliases": "罗盖全",
+      "category": "活性维生素 D",
+      "uses": "骨质疏松、甲旁减、肾性骨病",
+      "sideEffects": "高钙血症、恶心、口渴",
+      "cautions": "服药期间监测血钙；避免同时大量补钙；需医生调整剂量",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "阿法骨化醇",
+      "aliases": "法能",
+      "category": "活性维生素 D",
+      "uses": "骨质疏松、肾性骨病",
+      "sideEffects": "高钙血症、胃肠道不适",
+      "cautions": "监测血钙和尿钙；遵医嘱使用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "阿仑膦酸钠",
+      "aliases": "福善美",
+      "category": "双膦酸盐",
+      "uses": "骨质疏松症",
+      "sideEffects": "食管刺激、腹痛、反酸、罕见下颌骨坏死",
+      "cautions": "晨起空腹一大杯白水送服，服后 30~60 分钟保持直立且不进食；食管动力障碍者禁用；服后不喝牛奶、不吃钙剂；注意口腔卫生",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "利塞膦酸钠",
+      "aliases": "安妥",
+      "category": "双膦酸盐",
+      "uses": "骨质疏松症",
+      "sideEffects": "食管刺激、肌肉骨骼痛",
+      "cautions": "服法同阿仑膦酸钠；食管病变者禁用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "唑来膦酸",
+      "aliases": "密固达",
+      "category": "双膦酸盐（静脉）",
+      "uses": "骨质疏松症（每年一次输注）",
+      "sideEffects": "输注后发热、肌肉痛、低钙",
+      "cautions": "需医生在医院输注；用药前纠正低钙；注意肾功能和口腔健康",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "雷洛昔芬",
+      "aliases": "易维特",
+      "category": "选择性雌激素受体调节剂",
+      "uses": "绝经后妇女骨质疏松",
+      "sideEffects": "潮热、腿抽筋、静脉血栓风险",
+      "cautions": "有静脉血栓史者禁用；不能用于男性；需医生评估",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "维生素D滴剂",
+      "aliases": "维生素 D3",
+      "category": "维生素 D 补充剂",
+      "uses": "维生素 D 缺乏、骨质疏松辅助",
+      "sideEffects": "过量可致高钙血症",
+      "cautions": "按推荐剂量服用，避免重复补充；高钙血症者禁用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "奥美拉唑",
+      "aliases": "洛赛克",
+      "category": "质子泵抑制剂",
+      "uses": "胃食管反流、消化性溃疡",
+      "sideEffects": "头痛、腹泻、便秘、长期用可影响钙镁吸收",
+      "cautions": "长期使用需医生评估；与氯吡格雷合用需咨询医生；餐前服",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "泮托拉唑",
+      "aliases": "潘妥洛克",
+      "category": "质子泵抑制剂",
+      "uses": "反流性食管炎、胃溃疡",
+      "sideEffects": "头痛、腹泻、恶心",
+      "cautions": "长期使用需评估；餐前服用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "雷贝拉唑",
+      "aliases": "波利特",
+      "category": "质子泵抑制剂",
+      "uses": "胃溃疡、反流性食管炎",
+      "sideEffects": "头痛、腹泻、皮疹",
+      "cautions": "长期使用需评估；餐前服",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "法莫替丁",
+      "aliases": "高舒达",
+      "category": "H2 受体拮抗剂",
+      "uses": "胃酸过多、反流、胃溃疡",
+      "sideEffects": "头痛、头晕、便秘",
+      "cautions": "肾功能不全者调整剂量；长期使用需评估",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "铝碳酸镁",
+      "aliases": "达喜",
+      "category": "抗酸药",
+      "uses": "胃酸过多、反流性食管炎",
+      "sideEffects": "便秘、腹泻、口干",
+      "cautions": "餐后 1~2 小时嚼服；与其他药物间隔 1~2 小时；严重肾功能不全者慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "多潘立酮",
+      "aliases": "吗丁啉",
+      "category": "促胃肠动力药",
+      "uses": "腹胀、恶心、呕吐、胃排空慢",
+      "sideEffects": "口干、腹泻、QT 间期延长风险",
+      "cautions": "心脏传导异常者慎用；避免与西柚及强效 CYP3A4 抑制剂合用；小剂量短期使用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "枸橼酸莫沙必利",
+      "aliases": "莫沙必利",
+      "category": "促胃肠动力药",
+      "uses": "功能性消化不良、腹胀便秘",
+      "sideEffects": "腹泻、腹痛、口干",
+      "cautions": "餐前服用；胃肠出血者慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "蒙脱石散",
+      "aliases": "思密达",
+      "category": "止泻药",
+      "uses": "急慢性腹泻",
+      "sideEffects": "便秘",
+      "cautions": "腹泻停止后及时停药；与其他药物间隔 1~2 小时；多饮水防脱水",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "乳果糖",
+      "aliases": "杜密克",
+      "category": "渗透性泻药",
+      "uses": "慢性便秘、肝性脑病",
+      "sideEffects": "腹胀、排气、腹泻",
+      "cautions": "肠梗阻者禁用；从小剂量开始；起效需 1~2 天；糖尿病患者注意剂量",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "双歧杆菌三联活菌",
+      "aliases": "培菲康",
+      "category": "益生菌制剂",
+      "uses": "肠道菌群失调、腹泻便秘",
+      "sideEffects": "少见腹胀",
+      "cautions": "用温水送服，避免与抗菌药同服，需间隔 2 小时；冷藏保存按说明书",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "阿莫西林",
+      "aliases": "阿莫西林胶囊",
+      "category": "青霉素类抗菌药",
+      "uses": "细菌性呼吸道、泌尿道等感染",
+      "sideEffects": "皮疹、腹泻、恶心",
+      "cautions": "青霉素过敏者禁用；需按疗程服用，不可自行用于感冒",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "头孢呋辛",
+      "aliases": "西力欣",
+      "category": "头孢菌素类抗菌药",
+      "uses": "细菌性呼吸道、泌尿道感染",
+      "sideEffects": "腹泻、皮疹、恶心",
+      "cautions": "对头孢过敏者禁用；用药期间及停药后数日避免饮酒",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "头孢克肟",
+      "aliases": "世福素",
+      "category": "头孢菌素类抗菌药",
+      "uses": "细菌性呼吸道、泌尿道感染",
+      "sideEffects": "腹泻、腹痛、皮疹",
+      "cautions": "头孢过敏者禁用；避免饮酒；按医嘱完成疗程",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "阿奇霉素",
+      "aliases": "希舒美",
+      "category": "大环内酯类抗菌药",
+      "uses": "呼吸道、皮肤软组织感染",
+      "sideEffects": "腹泻、腹痛、恶心",
+      "cautions": "空腹或饭后 2 小时服吸收更好；QT 延长者慎用；避免与含铝镁抗酸药同服",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "左氧氟沙星",
+      "aliases": "可乐必妥",
+      "category": "喹诺酮类抗菌药",
+      "uses": "呼吸道、泌尿道感染",
+      "sideEffects": "恶心、头晕、光敏、肌腱炎风险",
+      "cautions": "18 岁以下、孕妇禁用；避免与牛奶、钙铁锌同服（间隔 2 小时）；避免日晒；出现肌腱疼痛停药就医",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "莫西沙星",
+      "aliases": "拜复乐",
+      "category": "喹诺酮类抗菌药",
+      "uses": "呼吸道感染",
+      "sideEffects": "恶心、腹泻、头晕、QT 延长",
+      "cautions": "QT 延长、严重肝病者禁用；避免与含铝镁抗酸药同服；注意光敏",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "甲硝唑",
+      "aliases": "灭滴灵",
+      "category": "硝基咪唑类抗菌药",
+      "uses": "厌氧菌感染、牙周和妇科感染",
+      "sideEffects": "恶心、金属味、头痛",
+      "cautions": "用药期间及停药后 3 天内避免饮酒（双硫仑样反应）；孕妇禁用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "克林霉素",
+      "aliases": "克林霉素胶囊",
+      "category": "林可酰胺类抗菌药",
+      "uses": "皮肤、口腔、骨感染",
+      "sideEffects": "腹泻、腹痛、口苦",
+      "cautions": "有艰难梭菌肠炎病史者慎用；出现严重腹泻停药就医",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "多西环素",
+      "aliases": "强力霉素",
+      "category": "四环素类抗菌药",
+      "uses": "呼吸道、皮肤、蜱传感染",
+      "sideEffects": "恶心、光敏、食管刺激",
+      "cautions": "用大量水送服，服后不要立即躺下；避免日晒；孕妇、8 岁以下儿童禁用；与钙铁剂间隔",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "复方磺胺甲噁唑",
+      "aliases": "复方新诺明",
+      "category": "磺胺类抗菌药",
+      "uses": "泌尿道、呼吸道感染等",
+      "sideEffects": "皮疹、恶心、光敏、白血球减少",
+      "cautions": "磺胺过敏者禁用；肾功能不全者慎用；多饮水；孕妇及新生儿禁用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "氯雷他定",
+      "aliases": "开瑞坦",
+      "category": "第二代抗组胺药",
+      "uses": "过敏性鼻炎、荨麻疹",
+      "sideEffects": "头痛、口干、乏力",
+      "cautions": "肝功能不全者减量；按说明书剂量，避免与其他抗组胺药重复",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "西替利嗪",
+      "aliases": "仙特明",
+      "category": "第二代抗组胺药",
+      "uses": "过敏性鼻炎、荨麻疹",
+      "sideEffects": "嗜睡、口干、头痛",
+      "cautions": "驾驶或操作机器时注意嗜睡；肾功能不全者调整剂量；避免饮酒",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "孟鲁司特钠",
+      "aliases": "顺尔宁",
+      "category": "白三烯受体拮抗剂",
+      "uses": "哮喘、过敏性鼻炎",
+      "sideEffects": "头痛、腹痛，少见情绪和行为改变",
+      "cautions": "按医嘱长期规律服用；出现情绪或行为异常告知医生；不能用于哮喘急性发作急救",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "硫酸沙丁胺醇",
+      "aliases": "万托林",
+      "category": "短效 β2 受体激动剂",
+      "uses": "哮喘、慢阻肺急性喘息",
+      "sideEffects": "手抖、心悸、头痛",
+      "cautions": "气雾剂正确吸入；反复大量使用需就医；心律失常者慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "布地奈德",
+      "aliases": "普米克",
+      "category": "吸入性糖皮质激素",
+      "uses": "哮喘、慢阻肺维持治疗",
+      "sideEffects": "口腔念珠菌感染、声音嘶哑、咽部不适",
+      "cautions": "吸入后漱口；需规律使用，不用于急性发作急救；不可突然停药",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "盐酸氨溴索",
+      "aliases": "沐舒坦",
+      "category": "祛痰药",
+      "uses": "痰液黏稠不易咳出",
+      "sideEffects": "恶心、胃部不适、皮疹",
+      "cautions": "按医嘱服用；多饮水；胃溃疡者慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "氢溴酸右美沙芬",
+      "aliases": "右美沙芬",
+      "category": "中枢性镇咳药",
+      "uses": "干咳",
+      "sideEffects": "头晕、嗜睡、恶心",
+      "cautions": "痰多者慎用；避免与单胺氧化酶抑制剂合用；按说明书短期使用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "左甲状腺素钠",
+      "aliases": "优甲乐",
+      "category": "甲状腺激素",
+      "uses": "甲状腺功能减退、甲减替代治疗",
+      "sideEffects": "过量可致心悸、失眠、体重下降、手抖",
+      "cautions": "早晨空腹服用，与牛奶、豆浆、钙剂、铁剂间隔至少 4 小时；与咖啡间隔 30~60 分钟；定期复查甲功；不可自行增减量",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "叶酸",
+      "aliases": "叶酸片",
+      "category": "B 族维生素",
+      "uses": "叶酸缺乏、备孕及孕期补充、高同型半胱氨酸",
+      "sideEffects": "少见胃肠不适",
+      "cautions": "按医嘱剂量；长期大量服用需评估；不能代替维生素 B12 治疗恶性贫血",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "甲钴胺",
+      "aliases": "弥可保",
+      "category": "维生素 B12 活性形式",
+      "uses": "周围神经病变、维生素 B12 缺乏",
+      "sideEffects": "食欲不振、恶心、皮疹",
+      "cautions": "服用 1 个月无效应咨询医生；长期服用需监测",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "硫酸亚铁",
+      "aliases": "硫酸亚铁片",
+      "category": "铁剂",
+      "uses": "缺铁性贫血",
+      "sideEffects": "恶心、便秘、黑便、胃部不适",
+      "cautions": "餐后服用减少胃肠刺激；与浓茶、咖啡、牛奶、钙剂间隔 1~2 小时；黑便属正常；避免过量",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "琥珀酸亚铁",
+      "aliases": "速力菲",
+      "category": "铁剂",
+      "uses": "缺铁性贫血",
+      "sideEffects": "胃肠不适、便秘、黑便",
+      "cautions": "与茶、咖啡、钙剂间隔；血红蛋白正常后仍需遵医嘱继续补铁",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "多糖铁复合物",
+      "aliases": "力蜚能",
+      "category": "铁剂",
+      "uses": "缺铁性贫血",
+      "sideEffects": "胃肠刺激较少，偶有便秘",
+      "cautions": "与浓茶、咖啡间隔；遵医嘱疗程",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "对乙酰氨基酚",
+      "aliases": "扑热息痛|泰诺林",
+      "category": "解热镇痛药",
+      "uses": "发热、轻中度疼痛",
+      "sideEffects": "过量可致严重肝损伤；偶有皮疹",
+      "cautions": "避免同时服用多种含对乙酰氨基酚的感冒药；服药期间不饮酒；每日总量不超过说明书上限；肝病者慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "布洛芬",
+      "aliases": "芬必得",
+      "category": "非甾体抗炎药",
+      "uses": "疼痛、发热、关节炎",
+      "sideEffects": "胃痛、消化道出血、水肿、血压升高",
+      "cautions": "活动性消化道溃疡、严重肾病、心衰者禁用；餐后服；避免与其他 NSAIDs 合用；避免饮酒；老年人慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "双氯芬酸钠",
+      "aliases": "扶他林",
+      "category": "非甾体抗炎药",
+      "uses": "疼痛、骨关节炎",
+      "sideEffects": "胃痛、消化道出血、心血管风险",
+      "cautions": "心血管病、消化道溃疡者慎用；避免长期大剂量；餐后服",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "塞来昔布",
+      "aliases": "西乐葆",
+      "category": "选择性 COX-2 抑制剂",
+      "uses": "骨关节炎、类风湿关节炎疼痛",
+      "sideEffects": "消化不良、水肿、心血管风险",
+      "cautions": "磺胺过敏、心血管病、胃溃疡者慎用；最低有效剂量短期使用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "阿普唑仑",
+      "aliases": "佳静安定",
+      "category": "苯二氮䓬类镇静抗焦虑药",
+      "uses": "焦虑、失眠",
+      "sideEffects": "嗜睡、乏力、头晕、依赖",
+      "cautions": "避免饮酒；避免驾驶；长期使用可依赖，需医生指导逐渐减停；老人跌倒风险",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "艾司唑仑",
+      "aliases": "舒乐安定",
+      "category": "苯二氮䓬类镇静催眠药",
+      "uses": "失眠、焦虑",
+      "sideEffects": "嗜睡、头晕、乏力、依赖性",
+      "cautions": "避免饮酒；睡前服后不再活动；老人慎用防跌倒；需医生指导停药",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "佐匹克隆",
+      "aliases": "三辰",
+      "category": "非苯二氮䓬类助眠药",
+      "uses": "失眠",
+      "sideEffects": "口苦、嗜睡、头晕",
+      "cautions": "避免饮酒；服后立即上床；长期使用需医生指导减停；严重呼吸功能不全者禁用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "舍曲林",
+      "aliases": "左洛复",
+      "category": "SSRI 抗抑郁药",
+      "uses": "抑郁症、焦虑症",
+      "sideEffects": "恶心、失眠、头晕、性功能障碍",
+      "cautions": "避免饮酒；起效需 2~4 周；不可突然停药；与单胺氧化酶抑制剂禁用；注意情绪变化",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "艾司西酞普兰",
+      "aliases": "来士普",
+      "category": "SSRI 抗抑郁药",
+      "uses": "抑郁症、焦虑症",
+      "sideEffects": "恶心、失眠、头痛、口干",
+      "cautions": "避免饮酒；QT 延长者慎用；不可骤停；与单胺氧化酶抑制剂禁用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "阿米替林",
+      "aliases": "阿米替林片",
+      "category": "三环类抗抑郁药",
+      "uses": "抑郁症、神经痛、失眠",
+      "sideEffects": "口干、便秘、视物模糊、嗜睡、尿潴留",
+      "cautions": "青光眼、前列腺肥大、心律失常者慎用；避免饮酒；老人低剂量起用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "醋酸泼尼松",
+      "aliases": "泼尼松",
+      "category": "糖皮质激素",
+      "uses": "炎症、过敏、免疫性疾病",
+      "sideEffects": "食欲增加、血糖升高、血压升高、骨质疏松、失眠",
+      "cautions": "需遵医嘱逐渐减量不可骤停；监测血糖血压；低盐饮食；早餐后服用；防感染",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "盐酸坦索罗辛",
+      "aliases": "哈乐",
+      "category": "α1 受体阻滞剂",
+      "uses": "前列腺增生排尿困难、输尿管结石辅助",
+      "sideEffects": "头晕、体位性低血压、逆行射精",
+      "cautions": "睡前服防跌倒；避免突然起身；白内障手术前告知眼科医生",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "非那雄胺",
+      "aliases": "保列治",
+      "category": "5α-还原酶抑制剂",
+      "uses": "良性前列腺增生",
+      "sideEffects": "性功能影响、乳房不适",
+      "cautions": "起效慢需长期服用；孕妇避免接触破碎药片；定期复查 PSA 前告知医生",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "硫酸羟氯喹",
+      "aliases": "羟氯喹",
+      "category": "抗疟/免疫调节药",
+      "uses": "类风湿关节炎、系统性红斑狼疮",
+      "sideEffects": "胃肠不适、皮疹、视网膜病变风险",
+      "cautions": "长期服用需定期眼科检查；避免自行停药；心脏传导异常者慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "甲氨蝶呤",
+      "aliases": "甲氨蝶呤片",
+      "category": "抗代谢/免疫抑制药",
+      "uses": "类风湿关节炎、银屑病等",
+      "sideEffects": "恶心、口腔溃疡、肝损害、骨髓抑制",
+      "cautions": "每周仅服一次（具体按医嘱），误服每日可致严重中毒；补充叶酸按医嘱；定期查血常规和肝功能；孕妇禁用；避免饮酒",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "碳酸镧",
+      "aliases": "福斯利诺",
+      "category": "磷结合剂",
+      "uses": "慢性肾脏病高磷血症",
+      "sideEffects": "恶心、呕吐、便秘",
+      "cautions": "随餐嚼服；低磷饮食配合；遵医嘱监测血磷",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "复方α-酮酸",
+      "aliases": "开同",
+      "category": "复方 α-酮酸",
+      "uses": "慢性肾脏病低蛋白饮食营养补充",
+      "sideEffects": "胃肠不适",
+      "cautions": "随餐服用；需配合低蛋白饮食和医生指导；高钙血症者慎用",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "百令胶囊",
+      "aliases": "百令胶囊",
+      "category": "中成药（虫草菌粉）",
+      "uses": "慢性肾病辅助治疗（说明书适应症）",
+      "sideEffects": "偶有胃肠不适",
+      "cautions": "按说明书使用；不能替代规范治疗；过敏者禁用；具体以说明书为准",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    },
+    {
+      "name": "银杏叶片",
+      "aliases": "银杏叶片",
+      "category": "中成药（银杏叶提取物）",
+      "uses": "活血化瘀通络（说明书适应症）",
+      "sideEffects": "胃肠不适、出血风险",
+      "cautions": "与抗凝/抗血小板药合用增加出血风险，需咨询医生；手术前告知；具体以说明书为准",
+      "source": "国家药监局核准的药品说明书（通用名整理，具体以实际药品说明书为准）"
+    }
+  ],
+  "interactions": [
+    {
+      "drugKeyword": "华法林",
+      "foodKeyword": "菠菜|油菜|西兰花|油麦菜|上海青|动物肝脏",
+      "severity": "moderate",
+      "advice": "这些食物富含维生素 K，会减弱华法林抗凝效果。不要突然大量增加或减少，保持每日摄入量稳定，并按医生要求监测凝血功能。",
+      "source": "《临床用药须知》，国家药典委员会"
+    },
+    {
+      "drugKeyword": "他汀",
+      "foodKeyword": "西柚|柚子|葡萄柚",
+      "severity": "high",
+      "advice": "大量吃西柚或喝西柚汁可升高部分他汀（如阿托伐他汀、辛伐他汀）的血药浓度，增加肌肉损伤风险。服药期间避免大量食用，具体咨询医生或药师。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "辛伐他汀",
+      "foodKeyword": "西柚|柚子|葡萄柚",
+      "severity": "high",
+      "advice": "避免大量食用西柚/柚子及果汁，以免增加横纹肌溶解风险。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "阿托伐他汀",
+      "foodKeyword": "西柚|柚子|葡萄柚",
+      "severity": "moderate",
+      "advice": "避免大量食用西柚/柚子及果汁。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "氨氯地平",
+      "foodKeyword": "西柚|柚子|葡萄柚",
+      "severity": "moderate",
+      "advice": "西柚汁可增强氨氯地平降压作用，导致血压偏低、头晕。服药期间避免大量食用。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "硝苯地平",
+      "foodKeyword": "西柚|柚子|葡萄柚",
+      "severity": "high",
+      "advice": "避免西柚及西柚汁，以免血压骤降。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "非洛地平",
+      "foodKeyword": "西柚|柚子|葡萄柚",
+      "severity": "high",
+      "advice": "避免西柚及西柚汁。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "二甲双胍",
+      "foodKeyword": "啤酒|白酒|红酒|酒精",
+      "severity": "high",
+      "advice": "服药期间避免饮酒，酒精会增加乳酸酸中毒和低血糖风险。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "格列美脲",
+      "foodKeyword": "啤酒|白酒|红酒|酒精",
+      "severity": "high",
+      "advice": "酒精可增强降糖作用或掩盖低血糖症状，服药期间避免饮酒。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "格列本脲",
+      "foodKeyword": "啤酒|白酒|红酒|酒精",
+      "severity": "high",
+      "advice": "避免饮酒，警惕低血糖。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "左甲状腺素",
+      "foodKeyword": "牛奶|豆浆|豆腐|钙|铁|咖啡",
+      "severity": "moderate",
+      "advice": "左甲状腺素宜早晨空腹服用，与牛奶、豆浆、钙剂、铁剂间隔至少 4 小时，与咖啡间隔至少 30~60 分钟。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "阿仑膦酸钠",
+      "foodKeyword": "牛奶|酸奶|奶酪|钙",
+      "severity": "moderate",
+      "advice": "晨起空腹用一大杯白开水送服，服药后至少 30 分钟（部分剂型 60 分钟）内不要进食、喝牛奶或服钙剂，保持直立。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "依那普利",
+      "foodKeyword": "低钠盐|香蕉|橙子|猕猴桃|土豆|菠菜",
+      "severity": "moderate",
+      "advice": "ACEI 类降压药可升高血钾；大量高钾食物或含钾低钠盐会增加高钾血症风险，尤其肾功能不全者。请定期复查血钾并咨询医生。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "卡托普利",
+      "foodKeyword": "低钠盐|香蕉|橙子|猕猴桃|土豆|菠菜",
+      "severity": "moderate",
+      "advice": "注意高钾食物和低钠高钾盐的摄入，遵医嘱监测血钾。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "缬沙坦",
+      "foodKeyword": "低钠盐|香蕉|橙子|猕猴桃|土豆|菠菜",
+      "severity": "moderate",
+      "advice": "ARB 类降压药可升高血钾，避免大量高钾食物，慎用含钾低钠盐，遵医嘱复查血钾。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "氯沙坦",
+      "foodKeyword": "低钠盐|香蕉|橙子|猕猴桃|土豆|菠菜",
+      "severity": "moderate",
+      "advice": "注意高钾食物和含钾低钠盐，遵医嘱监测血钾。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "螺内酯",
+      "foodKeyword": "低钠盐|香蕉|橙子|猕猴桃|土豆|菠菜",
+      "severity": "high",
+      "advice": "螺内酯为保钾利尿剂，与高钾食物或含钾低钠盐同用可致高钾血症，请遵医嘱监测血钾。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "阿司匹林",
+      "foodKeyword": "啤酒|白酒|红酒|酒精",
+      "severity": "moderate",
+      "advice": "饮酒会增加胃肠道出血风险，服药期间尽量不饮酒。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "硫酸亚铁|琥珀酸亚铁|铁剂",
+      "foodKeyword": "浓茶|茶|咖啡|牛奶|钙",
+      "severity": "moderate",
+      "advice": "铁剂与浓茶、咖啡、牛奶、钙剂同服会减少铁吸收，建议间隔 1~2 小时；可搭配富含维生素 C 的食物。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "左氧氟沙星",
+      "foodKeyword": "牛奶|酸奶|钙|铁|锌",
+      "severity": "moderate",
+      "advice": "牛奶、钙剂、铁剂等可影响喹诺酮类抗菌药吸收，服药前后间隔 2 小时以上。",
+      "source": "国家药监局核准的药品说明书（通用名整理）"
+    },
+    {
+      "drugKeyword": "二甲双胍",
+      "foodKeyword": "蜂蜜|白砂糖|含糖饮料|荔枝|龙眼",
+      "severity": "moderate",
+      "advice": "服用降糖药期间仍应限制添加糖和含糖饮料，以免血糖波动。",
+      "source": "《成人糖尿病食养指南（2023年版）》，国家卫生健康委"
+    },
+    {
+      "drugKeyword": "华法林",
+      "foodKeyword": "动物肝脏|菠菜|油菜|西兰花|卷心菜|芥蓝|空心菜|生菜",
+      "severity": "moderate",
+      "advice": "这些食物富含维生素 K，会减弱华法林抗凝作用。不要突然大量增减，保持每日摄入量稳定，并按医生要求监测凝血功能。",
+      "source": "《临床用药须知》"
+    },
+    {
+      "drugKeyword": "华法林",
+      "foodKeyword": "啤酒|白酒|红酒|黄酒|酒精",
+      "severity": "high",
+      "advice": "饮酒会影响华法林代谢并增加出血风险，服药期间应避免饮酒。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "华法林",
+      "foodKeyword": "芒果",
+      "severity": "low",
+      "advice": "少量食用一般影响不大，但大量食用可能影响凝血，建议保持稳定并监测 INR。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "华法林",
+      "foodKeyword": "鱼油|深海鱼",
+      "severity": "moderate",
+      "advice": "大量鱼油可能增加出血风险，服用华法林者补充鱼油前请咨询医生。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "阿司匹林",
+      "foodKeyword": "啤酒|白酒|红酒|黄酒|酒精",
+      "severity": "moderate",
+      "advice": "饮酒会增加胃肠道出血风险，服药期间尽量不饮酒。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "氯吡格雷",
+      "foodKeyword": "西柚|柚子|葡萄柚",
+      "severity": "moderate",
+      "advice": "西柚可能影响氯吡格雷活化，降低抗血小板效果，服药期间避免大量食用。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "利伐沙班",
+      "foodKeyword": "啤酒|白酒|红酒|酒精",
+      "severity": "moderate",
+      "advice": "饮酒会增加出血风险，服药期间应限制饮酒。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "达比加群酯",
+      "foodKeyword": "啤酒|白酒|红酒|酒精",
+      "severity": "moderate",
+      "advice": "饮酒增加出血风险，服药期间避免大量饮酒。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "地高辛",
+      "foodKeyword": "甘草|甘草片|甘草茶",
+      "severity": "high",
+      "advice": "甘草可导致低血钾，增加地高辛中毒风险，服药期间避免食用甘草制品。",
+      "source": "《临床用药须知》"
+    },
+    {
+      "drugKeyword": "地高辛",
+      "foodKeyword": "高纤维|燕麦|粗粮",
+      "severity": "low",
+      "advice": "大量高纤维食物可能减少地高辛吸收，建议固定饮食习惯，并与服药时间错开。",
+      "source": "《临床用药须知》"
+    },
+    {
+      "drugKeyword": "胺碘酮",
+      "foodKeyword": "西柚|柚子|葡萄柚",
+      "severity": "moderate",
+      "advice": "西柚可能影响胺碘酮代谢，增加不良反应风险，避免大量食用。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "螺内酯",
+      "foodKeyword": "低钠盐|香蕉|橙子|猕猴桃|土豆|菠菜|蘑菇|紫菜",
+      "severity": "high",
+      "advice": "螺内酯为保钾利尿剂，与高钾食物或含钾低钠盐同用可致高钾血症，请遵医嘱监测血钾。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "依那普利|卡托普利|培哚普利|贝那普利|缬沙坦|氯沙坦|厄贝沙坦|替米沙坦|坎地沙坦",
+      "foodKeyword": "低钠盐|香蕉|橙子|猕猴桃|土豆|菠菜|蘑菇|紫菜|豆类",
+      "severity": "moderate",
+      "advice": "ACEI/ARB 类降压药可升高血钾，大量高钾食物或含钾低钠盐会增加高钾风险，肾功能不全者尤需注意，请遵医嘱复查血钾。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "呋塞米|氢氯噻嗪|吲达帕胺",
+      "foodKeyword": "甘草|甘草片",
+      "severity": "moderate",
+      "advice": "利尿剂与甘草同用可加重低血钾风险，避免长期食用甘草制品。",
+      "source": "《临床用药须知》"
+    },
+    {
+      "drugKeyword": "呋塞米|氢氯噻嗪",
+      "foodKeyword": "酒精",
+      "severity": "low",
+      "advice": "饮酒可加重低血压和电解质紊乱，服药期间限制饮酒。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "阿托伐他汀|辛伐他汀|普伐他汀|氟伐他汀|匹伐他汀",
+      "foodKeyword": "西柚|柚子|葡萄柚",
+      "severity": "moderate",
+      "advice": "大量吃西柚或喝西柚汁可升高部分他汀血药浓度，增加肌肉损伤风险；服药期间避免大量食用，具体咨询医生或药师。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "非诺贝特|吉非罗齐",
+      "foodKeyword": "啤酒|白酒|红酒|酒精",
+      "severity": "moderate",
+      "advice": "贝特类与饮酒均可能影响血脂和肝功能，服药期间应限制饮酒并监测肝酶。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "左甲状腺素",
+      "foodKeyword": "牛奶|豆浆|豆腐|钙|铁|咖啡|浓茶",
+      "severity": "moderate",
+      "advice": "左甲状腺素宜早晨空腹服用，与牛奶、豆浆、钙剂、铁剂间隔至少 4 小时，与咖啡间隔至少 30~60 分钟。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "阿仑膦酸钠|利塞膦酸钠",
+      "foodKeyword": "牛奶|酸奶|奶酪|钙|咖啡|果汁",
+      "severity": "moderate",
+      "advice": "晨起空腹用一大杯白水送服，服药后至少 30 分钟（部分剂型 60 分钟）内不要进食、喝牛奶或服钙剂，也不喝咖啡和果汁，保持直立。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "骨化三醇|阿法骨化醇",
+      "foodKeyword": "牛奶|奶酪|钙",
+      "severity": "moderate",
+      "advice": "服用活性维生素 D 期间大量补钙可能引起高钙血症，是否同时补钙请遵医嘱并监测血钙。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "碳酸钙D3|柠檬酸钙|钙剂",
+      "foodKeyword": "浓茶|咖啡|菠菜|全谷物",
+      "severity": "low",
+      "advice": "浓茶、咖啡和部分高草酸/高纤维食物会影响钙吸收，建议钙剂与这些食物间隔 1~2 小时服用。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "别嘌醇|非布司他",
+      "foodKeyword": "啤酒|白酒|红酒|黄酒|酒精",
+      "severity": "moderate",
+      "advice": "酒精会升高血尿酸并影响降尿酸疗效，痛风患者应限制饮酒，急性发作期避免饮酒。",
+      "source": "《成人痛风及高尿酸血症食养指南（2024年版）》"
+    },
+    {
+      "drugKeyword": "秋水仙碱",
+      "foodKeyword": "西柚|柚子|葡萄柚",
+      "severity": "moderate",
+      "advice": "西柚可影响秋水仙碱代谢，增加不良反应风险，服药期间避免大量食用。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "苯溴马隆",
+      "foodKeyword": "啤酒|白酒|酒精",
+      "severity": "moderate",
+      "advice": "服药期间应大量饮水并限制饮酒，以免降低排尿酸效果。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "二甲双胍",
+      "foodKeyword": "啤酒|白酒|红酒|黄酒|酒精",
+      "severity": "high",
+      "advice": "服药期间避免饮酒，酒精会增加乳酸酸中毒和低血糖风险。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "格列美脲|格列本脲|格列齐特|格列吡嗪|瑞格列奈|那格列奈",
+      "foodKeyword": "啤酒|白酒|红酒|黄酒|酒精",
+      "severity": "high",
+      "advice": "酒精可增强降糖作用或掩盖低血糖症状，服药期间避免饮酒；按时进餐并随身携带糖果。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "胰岛素|甘精胰岛素|门冬胰岛素|德谷胰岛素",
+      "foodKeyword": "啤酒|白酒|红酒|酒精",
+      "severity": "high",
+      "advice": "饮酒可导致血糖波动和低血糖，使用胰岛素期间应避免空腹饮酒，并加强血糖监测。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "利拉鲁肽|司美格鲁肽",
+      "foodKeyword": "啤酒|白酒|红酒|酒精",
+      "severity": "low",
+      "advice": "饮酒可能加重胃肠道不适，治疗期间建议限制饮酒。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "甲硝唑",
+      "foodKeyword": "啤酒|白酒|红酒|黄酒|酒精",
+      "severity": "high",
+      "advice": "服药期间及停药后至少 3 天内避免饮酒，以免发生双硫仑样反应（面部潮红、心慌、恶心、呕吐）。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "头孢呋辛|头孢克肟|头孢类",
+      "foodKeyword": "啤酒|白酒|红酒|黄酒|酒精",
+      "severity": "high",
+      "advice": "使用头孢类抗菌药期间及停药后数日内避免饮酒，以减少双硫仑样反应风险。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "左氧氟沙星|莫西沙星",
+      "foodKeyword": "牛奶|酸奶|奶酪|钙|铁|锌",
+      "severity": "moderate",
+      "advice": "牛奶、钙剂、铁剂、锌剂等可影响喹诺酮类抗菌药吸收，服药前后间隔 2 小时以上；服药期间避免日晒。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "四环素|多西环素",
+      "foodKeyword": "牛奶|酸奶|奶酪|钙|铁|锌",
+      "severity": "moderate",
+      "advice": "牛奶和钙铁锌制剂会减少四环素类吸收，服药前后间隔 2 小时以上；用大量水送服，服后不要立即躺下。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "左氧氟沙星|莫西沙星",
+      "foodKeyword": "咖啡|浓茶",
+      "severity": "low",
+      "advice": "咖啡因可能加重心慌、失眠等不良反应，服药期间减少咖啡和浓茶摄入。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "阿普唑仑|艾司唑仑|佐匹克隆",
+      "foodKeyword": "啤酒|白酒|红酒|黄酒|酒精",
+      "severity": "high",
+      "advice": "酒精会增强镇静催眠作用，导致嗜睡、呼吸抑制和跌倒风险，服药期间禁止饮酒。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "舍曲林|艾司西酞普兰|阿米替林",
+      "foodKeyword": "啤酒|白酒|红酒|酒精",
+      "severity": "high",
+      "advice": "酒精可加重抑郁、嗜睡和肝功能损害，服药期间应避免饮酒。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "布洛芬|双氯芬酸钠|塞来昔布",
+      "foodKeyword": "啤酒|白酒|红酒|酒精",
+      "severity": "moderate",
+      "advice": "非甾体抗炎药与酒精同用会增加胃肠道出血风险，服药期间避免饮酒。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "泼尼松",
+      "foodKeyword": "食盐|咸菜|腌肉|加工食品",
+      "severity": "moderate",
+      "advice": "糖皮质激素可升高血压并引起水钠潴留，服药期间应低盐饮食，监测血压和血糖。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "泼尼松",
+      "foodKeyword": "啤酒|白酒|红酒|酒精",
+      "severity": "low",
+      "advice": "长期激素治疗者应限制饮酒，以免增加胃肠道和骨质疏松风险。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "甲氨蝶呤",
+      "foodKeyword": "啤酒|白酒|红酒|酒精",
+      "severity": "high",
+      "advice": "甲氨蝶呤有肝毒性，服药期间应避免饮酒，并遵医嘱监测肝功能和血常规。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "左氧氟沙星|莫西沙星",
+      "foodKeyword": "啤酒|白酒|酒精",
+      "severity": "low",
+      "advice": "服药期间饮酒可能加重头晕、失眠等不良反应，建议避免。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "多潘立酮",
+      "foodKeyword": "西柚|柚子|葡萄柚",
+      "severity": "moderate",
+      "advice": "西柚可抑制多潘立酮代谢，增加心律失常风险，服药期间避免大量食用。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "华法林",
+      "foodKeyword": "维生素K|维生素 K|绿叶蔬菜",
+      "severity": "moderate",
+      "advice": "维生素 K 及富含维生素 K 的绿叶菜会减弱华法林药效，不要自行补充维生素 K，保持饮食稳定并监测 INR。",
+      "source": "《临床用药须知》"
+    },
+    {
+      "drugKeyword": "左甲状腺素",
+      "foodKeyword": "豆制品|豆浆|豆腐|大豆",
+      "severity": "moderate",
+      "advice": "豆制品可减少左甲状腺素吸收，建议与服药时间间隔至少 4 小时，并定期复查甲功。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "二甲双胍",
+      "foodKeyword": "含糖饮料|果汁|蜂蜜|白砂糖",
+      "severity": "low",
+      "advice": "服药期间仍应限制添加糖和含糖饮料，以免血糖波动，影响降糖效果。",
+      "source": "《成人糖尿病食养指南（2023年版）》"
+    },
+    {
+      "drugKeyword": "阿卡波糖|伏格列波糖",
+      "foodKeyword": "白砂糖|蔗糖|蜂蜜|果汁",
+      "severity": "moderate",
+      "advice": "α-糖苷酶抑制剂会延缓蔗糖分解，若发生低血糖，需直接服用葡萄糖纠正，吃蔗糖或甜食起效慢。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "铁剂|硫酸亚铁|琥珀酸亚铁",
+      "foodKeyword": "浓茶|茶|咖啡|牛奶|钙",
+      "severity": "moderate",
+      "advice": "铁剂与浓茶、咖啡、牛奶、钙剂同服会减少铁吸收，建议间隔 1~2 小时；可搭配富含维生素 C 的食物。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "铁剂|硫酸亚铁|琥珀酸亚铁|多糖铁复合物",
+      "foodKeyword": "菠菜|浓茶|咖啡",
+      "severity": "low",
+      "advice": "菠菜中的草酸和茶咖啡中的多酚会影响铁吸收，补铁期间避免与铁剂同食，可错开 1~2 小时。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "坦索罗辛|特拉唑嗪",
+      "foodKeyword": "啤酒|白酒|酒精",
+      "severity": "moderate",
+      "advice": "这类药物可降低血压，饮酒可能加重体位性低血压和头晕，服药期间限制饮酒，起身时动作放缓。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "华法林",
+      "foodKeyword": "银杏叶片|银杏",
+      "severity": "moderate",
+      "advice": "银杏叶提取物可能增加出血风险，与华法林合用前请咨询医生。",
+      "source": "国家药监局核准的药品说明书"
+    },
+    {
+      "drugKeyword": "舍曲林|艾司西酞普兰",
+      "foodKeyword": "圣约翰草|贯叶连翘",
+      "severity": "high",
+      "advice": "贯叶连翘（圣约翰草）可影响抗抑郁药代谢并增加血清素综合征风险，避免同用。",
+      "source": "《临床用药须知》"
+    },
+    {
+      "drugKeyword": "地高辛",
+      "foodKeyword": "高钾|香蕉|橙子|低钠盐",
+      "severity": "moderate",
+      "advice": "低血钾会增加地高辛毒性，高血钾又会影响心脏，服用利尿剂或地高辛者应遵医嘱监测电解质，勿自行大量补钾。",
+      "source": "《临床用药须知》"
+    }
+  ],
+  "mealTemplates": [
+    {
+      "condition": "hypertension",
+      "breakfast": "燕麦牛奶粥 + 水煮蛋 1 个 + 凉拌黄瓜（少盐少油）",
+      "lunch": "糙米饭 + 清蒸鱼 + 蒜蓉西兰花 + 西红柿蛋汤（不放盐或少放盐）",
+      "dinner": "杂粮饭 + 香菇炒油菜（少油少盐）+ 北豆腐炖白菜",
+      "snack": "苹果 1 个或低脂无糖酸奶 1 杯",
+      "tips": "全天食盐 <5 克；用限盐勺；少喝汤底和菜汤。"
+    },
+    {
+      "condition": "diabetes_t2",
+      "breakfast": "纯燕麦片 40g + 无糖牛奶 250ml + 水煮蛋 1 个",
+      "lunch": "糙米杂粮饭（一拳）+ 清蒸鸡胸肉 + 清炒油麦菜 + 凉拌木耳",
+      "dinner": "荞麦面 + 瘦肉 + 青菜 + 豆腐",
+      "snack": "两餐之间：草莓 100g 或苹果半个",
+      "tips": "主食定量，先菜后肉再主食；不喝果汁和含糖饮料。"
+    },
+    {
+      "condition": "hyperlipidemia",
+      "breakfast": "全麦面包 1~2 片 + 低脂牛奶 + 水煮蛋（蛋黄按医嘱）",
+      "lunch": "糙米饭 + 清蒸三文鱼 + 蒜蓉西兰花 + 凉拌黄瓜",
+      "dinner": "小米粥 + 香菇青菜 + 北豆腐 + 瘦肉少量",
+      "snack": "原味坚果一小把（约 10g）或苹果",
+      "tips": "烹调油每天 20~25 克，少吃肥肉、油炸和糕点。"
+    },
+    {
+      "condition": "gout",
+      "breakfast": "低脂牛奶 250ml + 水煮蛋 1 个 + 馒头半个",
+      "lunch": "米饭 + 鸡胸肉炒青椒 + 清炒冬瓜 + 西红柿汤",
+      "dinner": "小米粥 + 蒸蛋羹 + 凉拌黄瓜 + 青菜",
+      "snack": "樱桃 100g 或苹果；每天饮水 2000~3000ml",
+      "tips": "避免动物内脏、浓肉汤、沙丁鱼、啤酒和含糖饮料。"
+    },
+    {
+      "condition": "ckd",
+      "breakfast": "低蛋白主食（遵医嘱）+ 藕粉或麦淀粉类主食 + 少量鸡蛋",
+      "lunch": "米饭 + 焯水青菜 + 清蒸鱼（量按医嘱）",
+      "dinner": "粉丝炖白菜 + 少量瘦肉（量按医嘱）",
+      "snack": "苹果半个（血钾高时遵医嘱）",
+      "tips": "此模板仅为示例，蛋白质、钾、磷的限量请严格按照医生或营养师方案。"
+    },
+    {
+      "condition": "chd",
+      "breakfast": "燕麦牛奶粥 + 水煮蛋 1 个 + 苹果",
+      "lunch": "糙米饭 + 清蒸鱼 + 清炒油菜 + 香菇豆腐",
+      "dinner": "杂粮饭 + 西红柿炒蛋（少油少盐）+ 凉拌芹菜",
+      "snack": "无糖酸奶或少量原味坚果",
+      "tips": "低盐低脂，每餐七八分饱，戒烟限酒。"
+    },
+    {
+      "condition": "osteoporosis",
+      "breakfast": "低脂牛奶 250ml + 全麦面包 + 水煮蛋 + 黑芝麻少量",
+      "lunch": "米饭 + 香煎豆腐 + 清炒油菜 + 芝麻拌菠菜",
+      "dinner": "小米粥 + 无糖酸奶 + 清蒸鱼 + 上海青",
+      "snack": "低脂奶或酸奶，必要时遵医嘱补钙和维生素 D",
+      "tips": "每天奶 300~500 克，多晒太阳，少盐戒烟限酒。"
+    },
+    {
+      "condition": "obesity",
+      "breakfast": "纯燕麦片 30g + 低脂牛奶 200ml + 鸡蛋 1 个",
+      "lunch": "杂粮饭半碗 + 清蒸鱼/鸡胸肉 + 两大份少油蔬菜",
+      "dinner": "蒸红薯 1 小块 + 豆腐 + 大份蔬菜 + 少量瘦肉",
+      "snack": "黄瓜或小番茄；饥饿时先喝水",
+      "tips": "调整进餐顺序为菜→肉→主食，细嚼慢咽，不吃夜宵。"
+    }
+  ],
+  "followupTemplates": [
+    {
+      "title": "糖化血红蛋白",
+      "dept": "内分泌科",
+      "advanceDays": 3,
+      "note": "反映近 2~3 个月平均血糖，一般每 3 个月复查一次。"
+    },
+    {
+      "title": "空腹及餐后血糖",
+      "dept": "内分泌科",
+      "advanceDays": 1,
+      "note": "按医生要求空腹抽血，携带血糖记录。"
+    },
+    {
+      "title": "血压复诊与监测",
+      "dept": "心血管内科",
+      "advanceDays": 3,
+      "note": "携带近一周早晚血压记录；测量前静坐 5 分钟。"
+    },
+    {
+      "title": "血脂四项",
+      "dept": "心血管内科",
+      "advanceDays": 3,
+      "note": "检查前 3 天清淡饮食，空腹 8~12 小时。"
+    },
+    {
+      "title": "肝肾功能",
+      "dept": "内科",
+      "advanceDays": 3,
+      "note": "空腹抽血；长期服药者按医生要求定期监测。"
+    },
+    {
+      "title": "尿常规 / 尿微量白蛋白",
+      "dept": "肾内科",
+      "advanceDays": 3,
+      "note": "留取晨尿中段，具体遵医嘱。"
+    },
+    {
+      "title": "血尿酸",
+      "dept": "内分泌科 / 风湿免疫科",
+      "advanceDays": 3,
+      "note": "空腹抽血；检查前避免大量饮酒和高嘌呤饮食。"
+    },
+    {
+      "title": "肾功能与电解质（含血钾）",
+      "dept": "肾内科",
+      "advanceDays": 3,
+      "note": "服用 ACEI/ARB、利尿剂或肾病者尤其重要。"
+    },
+    {
+      "title": "心电图 / 心脏彩超",
+      "dept": "心血管内科",
+      "advanceDays": 3,
+      "note": "携带既往报告对比。"
+    },
+    {
+      "title": "骨密度检查",
+      "dept": "骨科 / 内分泌科",
+      "advanceDays": 7,
+      "note": "一般每 1~2 年复查，遵医嘱。"
+    },
+    {
+      "title": "眼底检查",
+      "dept": "眼科",
+      "advanceDays": 3,
+      "note": "糖尿病、高血压患者建议每年检查一次。"
+    },
+    {
+      "title": "体重与腰围自测",
+      "dept": "自我监测",
+      "advanceDays": 0,
+      "note": "每月固定时间测量并记录。"
+    },
+    {
+      "title": "甲状腺功能",
+      "dept": "内分泌科",
+      "advanceDays": 3,
+      "note": "服用左甲状腺素者定期复查，抽血前是否服药遵医嘱；携带既往结果。"
+    },
+    {
+      "title": "血常规",
+      "dept": "内科 / 血液科",
+      "advanceDays": 3,
+      "note": "长期服药、贫血或抗凝治疗者按医嘱复查。"
+    },
+    {
+      "title": "便潜血",
+      "dept": "消化内科",
+      "advanceDays": 3,
+      "note": "检查前避免动物血、铁剂和大量维生素 C，具体遵医嘱。"
+    },
+    {
+      "title": "颈动脉超声",
+      "dept": "心血管内科 / 超声科",
+      "advanceDays": 3,
+      "note": "高血压、高血脂、糖尿病患者建议定期评估。"
+    },
+    {
+      "title": "糖尿病足筛查",
+      "dept": "内分泌科",
+      "advanceDays": 3,
+      "note": "检查足部皮肤、感觉和足背动脉搏动，每天自查双脚。"
+    },
+    {
+      "title": "口腔检查",
+      "dept": "口腔科",
+      "advanceDays": 3,
+      "note": "长期服用双膦酸盐者尤其注意口腔健康；每 6~12 个月检查一次。"
+    },
+    {
+      "title": "营养评估",
+      "dept": "临床营养科",
+      "advanceDays": 3,
+      "note": "慢性肾脏病、糖尿病、吞咽困难或体重明显变化者建议咨询营养师。"
+    },
+    {
+      "title": "肺功能检查",
+      "dept": "呼吸内科",
+      "advanceDays": 3,
+      "note": "慢阻肺、哮喘患者定期复查，携带吸入药物。"
+    },
+    {
+      "title": "颈腰椎 / 骨关节评估",
+      "dept": "骨科 / 康复科",
+      "advanceDays": 3,
+      "note": "骨质疏松、关节疼痛或步态不稳者按医嘱评估。"
+    }
+  ]
+}
